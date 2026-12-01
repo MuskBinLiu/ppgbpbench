@@ -1,0 +1,719 @@
+{
+  "schema": "ppgbpbench.unified-latency-plan.v1",
+  "models": [
+    {
+      "model_key": "baseline_cnn",
+      "display_name": "Baseline CNN",
+      "expected_checkpoint_sha256": "0353bc63b26e95ac2e4050f724790259caa61eb74839604411eb40a5f31a7cf2",
+      "record_class": "B",
+      "expected_epoch": 10,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_baseline_cnn/best.pt",
+      "model_config": {
+        "name": "baseline_cnn",
+        "params": {
+          "in_channels": 1,
+          "hidden_channels": 32,
+          "dropout": 0.1,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "bp_estimation_ppg_cnn",
+      "display_name": "BP-Estimation CNN",
+      "expected_checkpoint_sha256": "c74fc191bac9f4c9d6ec5f34e52268511a1770de1099abdfab54e215a364433a",
+      "record_class": "B",
+      "expected_epoch": 31,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_bp_estimation_ppg_cnn/best.pt",
+      "model_config": {
+        "name": "bp_estimation_ppg_cnn",
+        "params": {
+          "in_channels": 1,
+          "conv_channels": [
+            16,
+            32
+          ],
+          "pooled_length": 4,
+          "hidden_features": 56,
+          "dropout": 0.1,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "bpcrnn",
+      "display_name": "BP-CRNN",
+      "expected_checkpoint_sha256": "cc53a74d267ab3be41b1019908de98bb00a251457c30fc9bc2f954fdd25aefa7",
+      "record_class": "B",
+      "expected_epoch": 45,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_bpcrnn/best.pt",
+      "model_config": {
+        "name": "bpcrnn",
+        "params": {
+          "in_channels": 1,
+          "input_length": 1000,
+          "conv_channels": 50,
+          "kernel_size": 3,
+          "gru_hidden_size": 25,
+          "fc_dim": 64,
+          "groups": 1,
+          "dropout": 0.25,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "cnn_xlstm_xatt_ppg",
+      "display_name": "CNN-xLSTM-xAtt",
+      "expected_checkpoint_sha256": "903c34afaad4dd4e12ebe0f2aff24024750bc41e1a04fe1c873331a3dee5efa6",
+      "record_class": "B",
+      "expected_epoch": 2,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_cnn_xlstm_xatt_ppg/best.pt",
+      "model_config": {
+        "name": "cnn_xlstm_xatt_ppg",
+        "params": {
+          "in_channels": 1,
+          "seq_len": 1000,
+          "dropout": 0.1,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "deep_rnn_pytorch_bp",
+      "display_name": "DeepRNN",
+      "expected_checkpoint_sha256": "0a39e51f524c46bd9890e237a006ebf956a6f6d1edadfd87251a8e45266afdd3",
+      "record_class": "B",
+      "expected_epoch": 1,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_deep_rnn_pytorch_bp/best.pt",
+      "model_config": {
+        "name": "deep_rnn_pytorch_bp",
+        "params": {
+          "in_channels": 1,
+          "hidden_size": 128,
+          "num_bi_layers": 1,
+          "num_uni_layers": 3,
+          "dropout": 0.1,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "efficientnet",
+      "display_name": "EfficientNet-1D",
+      "expected_checkpoint_sha256": "5c37f3300ed2fdab5d15bd934eaf04392992fc81d29d43f95bdd3e5011c3a718",
+      "record_class": "B",
+      "expected_epoch": 20,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_efficientnet/best.pt",
+      "model_config": {
+        "name": "efficientnet",
+        "params": {
+          "in_channels": 1,
+          "layer_configs": [
+            [
+              1,
+              16,
+              1,
+              1
+            ],
+            [
+              6,
+              24,
+              2,
+              2
+            ],
+            [
+              6,
+              32,
+              3,
+              2
+            ],
+            [
+              6,
+              64,
+              4,
+              2
+            ],
+            [
+              6,
+              96,
+              3,
+              1
+            ],
+            [
+              6,
+              160,
+              3,
+              2
+            ],
+            [
+              6,
+              320,
+              1,
+              1
+            ]
+          ],
+          "feature_dim": 256,
+          "dropout": 0.0,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "hgctnet_ppg",
+      "display_name": "HGCTNet-PPG",
+      "expected_checkpoint_sha256": "2f14a20a3602d1d8eed9be9134c0eee8c491e1dd1c0db3c295ac704f55a86027",
+      "record_class": "B",
+      "expected_epoch": 11,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_hgctnet_ppg/best.pt",
+      "model_config": {
+        "name": "hgctnet_ppg",
+        "params": {
+          "in_channels": 1,
+          "input_length": 1000,
+          "depth": 2,
+          "num_heads": 2,
+          "use_transformer": true,
+          "dropout": 0.25,
+          "num_outputs": 2,
+          "max_pos_len": 512
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "imsfnet",
+      "display_name": "IMSF-Net",
+      "expected_checkpoint_sha256": "c5902140a95c1694e9392e2cc20e3ce12954ab924ea268da99c56b0b2c74bd56",
+      "record_class": "B",
+      "expected_epoch": 3,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_imsfnet/best.pt",
+      "model_config": {
+        "name": "imsfnet",
+        "params": {
+          "in_channels": 1,
+          "filter_list": [
+            8,
+            64
+          ],
+          "block_num_list": [
+            1,
+            1
+          ],
+          "fc_dim": 512,
+          "dropout": 0.25,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "mamba2",
+      "display_name": "Mamba2",
+      "expected_checkpoint_sha256": "e537efd9e3b3ea985199d6226cfbd2b4d63fc4648788698b34afec08926f7d2b",
+      "record_class": "B",
+      "expected_epoch": 9,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_mamba2/best.pt",
+      "model_config": {
+        "name": "mamba2",
+        "params": {
+          "d_model": 64,
+          "d_state": 64,
+          "d_conv": 4,
+          "expand": 2,
+          "n_layers": 2,
+          "headdim": 16,
+          "dropout": 0.1,
+          "num_outputs": 2,
+          "stem_kernel": 15,
+          "stem_stride": 4
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "mstnn",
+      "display_name": "MSTNN",
+      "expected_checkpoint_sha256": "21fc4d2154a4e761c1ceb2b724d1eb4db143fa6d732450b2d7e0630d0e3d2fab",
+      "record_class": "B",
+      "expected_epoch": 17,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_mstnn/best.pt",
+      "model_config": {
+        "name": "mstnn",
+        "params": {
+          "in_channels": 1,
+          "input_length": 1000,
+          "fc_dim": 64,
+          "dropout": 0.25,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "ppg_unet1d_ppg_bp",
+      "display_name": "PPG-UNet-1D",
+      "expected_checkpoint_sha256": "88e67231ec92aeefd738224a47a9a3eb8f93b34417dce028c2b016bc7c305342",
+      "record_class": "B",
+      "expected_epoch": 6,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_ppg_unet1d_ppg_bp/best.pt",
+      "model_config": {
+        "name": "ppg_unet1d_ppg_bp",
+        "params": {
+          "seq_len": 1000,
+          "base_channels": 32,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "resnet1d",
+      "display_name": "ResNet1D-8",
+      "expected_checkpoint_sha256": "ec70c2bc275ed78f2caea6edf062087157a0d47ce9bbfade166975098c5cb70e",
+      "record_class": "B",
+      "expected_epoch": 3,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_resnet1d/best.pt",
+      "model_config": {
+        "name": "resnet1d",
+        "params": {
+          "in_channels": 1,
+          "base_filters": 64,
+          "kernel_size": 5,
+          "stride": 2,
+          "groups": 1,
+          "n_block": 8,
+          "downsample_gap": 2,
+          "increasefilter_gap": 2,
+          "use_bn": true,
+          "use_do": false,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "ringbp_ppg_only",
+      "display_name": "Ring-BP (PPG-only)",
+      "expected_checkpoint_sha256": "82614a114f0b28f221dbf8c69fbe0b108e6a53e17267d853292e95595b2e8dec",
+      "record_class": "R",
+      "expected_epoch": 7,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/selected/best.pt",
+      "config_file": "ring_train.yaml",
+      "model_config_source": "Preserved reconstruction YAML, bound by five completion receipts",
+      "builder": "isolated_ring_adapter",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "ts_tcc_ppg_bp",
+      "display_name": "TS-TCC",
+      "expected_checkpoint_sha256": "619dc77cdf78ea11fa26f6bdaa0cdfcb85a4842d5b11c6f1fbd29baa507f534b",
+      "record_class": "B",
+      "expected_epoch": 19,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_ts_tcc_ppg_bp/best.pt",
+      "model_config": {
+        "name": "ts_tcc_ppg_bp",
+        "params": {
+          "seq_len": 1000,
+          "input_channels": 1,
+          "kernel_size": 8,
+          "stride": 1,
+          "final_out_channels": 128,
+          "dropout": 0.35,
+          "num_outputs": 2
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_autoformer",
+      "display_name": "Autoformer",
+      "expected_checkpoint_sha256": "03e7c767a97b7a2ad4a77d149615fab2d054f54711b7f512ca13bbfa5b3c6332",
+      "record_class": "B",
+      "expected_epoch": 55,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_autoformer/best.pt",
+      "model_config": {
+        "name": "tsl_autoformer",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "d_layers": 1,
+            "n_heads": 4,
+            "dropout": 0.1,
+            "moving_avg": 25,
+            "factor": 1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_dlinear",
+      "display_name": "DLinear",
+      "expected_checkpoint_sha256": "27329390afb9806fc663bb4995351c4892bfb0488558bfde82a05ca7c788e117",
+      "record_class": "B",
+      "expected_epoch": 33,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_dlinear/best.pt",
+      "model_config": {
+        "name": "tsl_dlinear",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "label_len": 0,
+            "dropout": 0.1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_fedformer",
+      "display_name": "FEDformer",
+      "expected_checkpoint_sha256": "beca604f47188999612457316b227754c3a49de3d0864b6f8077f73ab8da17e7",
+      "record_class": "B",
+      "expected_epoch": 33,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_fedformer/best.pt",
+      "model_config": {
+        "name": "tsl_fedformer",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "d_layers": 1,
+            "n_heads": 4,
+            "dropout": 0.1,
+            "moving_avg": 25
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_film",
+      "display_name": "FiLM",
+      "expected_checkpoint_sha256": "8c09edb37b10426ef8ab2078c818e28a3fb6735f85ae0b3fd1c7edbbc8f75965",
+      "record_class": "B",
+      "expected_epoch": 196,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_film/best.pt",
+      "model_config": {
+        "name": "tsl_film",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "dropout": 0.1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_frets",
+      "display_name": "FreTS",
+      "expected_checkpoint_sha256": "63b41dc20f54442a5c08f6c88113b7d8f044bf1b1435798aa4a4759b51866048",
+      "record_class": "B",
+      "expected_epoch": 198,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_frets/best.pt",
+      "model_config": {
+        "name": "tsl_frets",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "dropout": 0.1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_informer",
+      "display_name": "Informer",
+      "expected_checkpoint_sha256": "9abacee6af8d3b4b641faeb142f92f98f68657cb2a422075ec9ebc8951d9f23c",
+      "record_class": "B",
+      "expected_epoch": 25,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_informer/best.pt",
+      "model_config": {
+        "name": "tsl_informer",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "d_layers": 1,
+            "n_heads": 4,
+            "dropout": 0.1,
+            "factor": 3
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_itransformer",
+      "display_name": "iTransformer (corrected p20)",
+      "expected_checkpoint_sha256": "da4763ff60588f6459770ccb8232e5119a82afcc5a1ac34f7fe9b3b4ffa24de9",
+      "record_class": "E",
+      "expected_epoch": 27,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_itransformer_p20/best.pt",
+      "model_config": {
+        "name": "tsl_itransformer_patch",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patchify": 20,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "dropout": 0.1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": 152450
+    },
+    {
+      "model_key": "tsl_patchtst",
+      "display_name": "PatchTST",
+      "expected_checkpoint_sha256": "9b3c084cdd4c8f82bc96cc1197308695c638bee627692a4574780c4fbcc87705",
+      "record_class": "B",
+      "expected_epoch": 146,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_patchtst/best.pt",
+      "model_config": {
+        "name": "tsl_patchtst",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "n_heads": 4,
+            "dropout": 0.1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_timemixer",
+      "display_name": "TimeMixer",
+      "expected_checkpoint_sha256": "55a4c1ea6092a2c35c67f0a12308eed8530712344913c54a853fa098bbe509a3",
+      "record_class": "B",
+      "expected_epoch": 32,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_timemixer/best.pt",
+      "model_config": {
+        "name": "tsl_timemixer",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "dropout": 0.1,
+            "channel_independence": 0,
+            "decomp_method": "moving_avg",
+            "down_sampling_window": 2,
+            "down_sampling_layers": 3,
+            "use_norm": 1
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "tsl_timesnet",
+      "display_name": "TimesNet",
+      "expected_checkpoint_sha256": "3c4b357c3802101459fba685efef87c55ff9c54b09089595ab8766d57768f883",
+      "record_class": "B",
+      "expected_epoch": 22,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_tsl_timesnet/best.pt",
+      "model_config": {
+        "name": "tsl_timesnet",
+        "params": {
+          "adapter_params": {
+            "seq_len": 1000,
+            "patch_len": 10,
+            "label_len": 0,
+            "d_model": 64,
+            "d_ff": 128,
+            "e_layers": 2,
+            "dropout": 0.1,
+            "top_k": 3
+          }
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": null
+    },
+    {
+      "model_key": "vit1d",
+      "display_name": "ViT1D (retrained)",
+      "expected_checkpoint_sha256": "a85e68bb2a8568b0da7efa1468b1d24dc865f7edf10a2f7badca8f429946e9d3",
+      "record_class": "E",
+      "expected_epoch": 26,
+      "uniform_module_prefix_strip_allowed": false,
+      "checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_vit1d_retrained/best.pt",
+      "model_config": {
+        "name": "vit1d",
+        "params": {
+          "d_ff": 256,
+          "d_model": 128,
+          "dropout": 0.1,
+          "max_seq_len": 1000,
+          "n_heads": 4,
+          "num_layers": 4,
+          "num_outputs": 2,
+          "patch_size": 10
+        }
+      },
+      "model_config_source": "Configuration embedded in the authenticated saved best checkpoint",
+      "builder": "verified_A06_v2_factory",
+      "expected_parameter_count": 544898
+    }
+  ],
+  "remote_stage_default": "${DATA_ROOT}/package",
+  "expected_stage_snapshot_manifest_sha256": "873d77bef6d202d467fdf9f10c0c6aa23135230585018a1522e929e9f5e3a2a0",
+  "ring_shared_dependency": {
+    "stage_relative_path": "code_snapshot/src/models/adapters/efficientnet.py",
+    "sha256": "0c1b8740672935fcd665c2db1ee23f699009640799cb8de3298331c6ed131880"
+  },
+  "ring_runtime_deps_default": "${DATA_ROOT}/runtime_deps",
+  "protocol": {
+    "device": "one explicitly assigned CUDA GPU",
+    "batch_size": 1,
+    "shape": [
+      1,
+      1,
+      1000
+    ],
+    "input_dtype": "float32",
+    "input": "One fixed seeded CPU-generated normal tensor copied to CUDA before measurement; same bytes for all models",
+    "input_seed": 20261127,
+    "construction_and_forward_seed": 42,
+    "warmup_forward_calls": 50,
+    "primary_timed_forward_calls": 200,
+    "primary_timer": "perf_counter_ns around forward and a following cuda.synchronize; an additional synchronize precedes each timed call",
+    "transfer_and_model_construction_excluded": true,
+    "autocast": false,
+    "model_mode": "eval with torch.no_grad",
+    "model_floating_precision": "float32; native complex buffers preserved",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "supplemental_cuda_events": "Separate 200-forward pass after primary wall timing; no event recording contaminates the primary wall timer",
+    "raw_primary_repetitions_saved": true,
+    "statistics": [
+      "mean",
+      "sample_SD_ddof1",
+      "median",
+      "p10_linear",
+      "p90_linear",
+      "p95_linear"
+    ],
+    "source_or_model_files_modified": false,
+    "training_or_accuracy_evaluation": false
+  },
+  "evidence_inputs": {
+    "training_preprocessing_audit_sha256": "15a8d3b3151ea8ae3c057b84c898c1abcf1435407b47b67fb0c1d18130ca113c",
+    "Round38_supplementary_zip_sha256": "908104f8d822aa8e5d460885445e7e742ffc058173fe998a21ff25b647811dfe",
+    "ring_code_release_zip_sha256": "59e5cf0f2d00ab088f7dc125886b928cf3799467f6fe91e92dce53d529dab79e"
+  },
+  "interpretation": "New unified latency measurement only. It does not authenticate the old heterogeneous latency figures, historical prediction execution context, or device-level wearable energy/latency."
+}

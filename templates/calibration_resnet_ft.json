@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "model": {
+    "name": "resnet1d",
+    "params": {
+      "in_channels": 1,
+      "base_filters": 64,
+      "kernel_size": 5,
+      "stride": 2,
+      "groups": 1,
+      "n_block": 8,
+      "use_bn": true,
+      "use_do": false,
+      "num_outputs": 2
+    }
+  },
+  "calibration_scaling": {
+    "method": "finetune",
+    "base_checkpoint": "${CHECKPOINT_ROOT}/vitaldb_sharded_resnet1d/best.pt",
+    "expected_checkpoint_sha256": "ec70c2bc275ed78f2caea6edf062087157a0d47ce9bbfade166975098c5cb70e",
+    "dataset": {
+      "name": "ringconn_daily",
+      "params": {
+        "data_dir": "${DATA_ROOT}/100Hz_10s_overlap2s_slim"
+      }
+    },
+    "training": {
+      "epochs": 100,
+      "early_stopping": {
+        "patience": 20,
+        "min_delta": 0.005,
+        "min_epochs": 15,
+        "val_ratio": 0.15
+      },
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0
+    }
+  },
+  "revision_protocol_note": "Original fixed FT settings for manifest-bound C86 re-evaluation; this is not a D18-selected hyperparameter configuration. At k1 there is no validation and the fixed epoch limit is used. No later E68 test scores select settings."
+}

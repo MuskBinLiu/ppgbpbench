@@ -1,0 +1,962 @@
+{
+  "status": "external_prerequisite_not_redistributed",
+  "source_snapshot_manifest_sha256": "873d77bef6d202d467fdf9f10c0c6aa23135230585018a1522e929e9f5e3a2a0",
+  "upstream_commit_not_inferred": true,
+  "files": [
+    {
+      "path": "README.txt",
+      "sha256": "57699f933e43a29b6152c68c9586036dacc40244be580793adfb76908d75dac9",
+      "size": 6092
+    },
+    {
+      "path": "audit_outputs.py",
+      "sha256": "62ced1c67a8bf90fe09c67d59c9f005d797bc4786987a0a4bb1e25bf541391fb",
+      "size": 3544
+    },
+    {
+      "path": "base_configs/film.json",
+      "sha256": "68330a3415ee3e9092fd379858d227e354492c195dab283c07d7aab2a2341142",
+      "size": 1654
+    },
+    {
+      "path": "base_configs/film.yaml",
+      "sha256": "c9f27ef0d75b5fbee21b7f0ebd3a2c1d272aabf4741801ee7d2dfd6849a19a9d",
+      "size": 1225
+    },
+    {
+      "path": "base_configs/itransformer_p20.json",
+      "sha256": "9c76f592a5baa86ef85bd25fa3ae7f2f1e95672fbb18346a39d263d1ab61f854",
+      "size": 1334
+    },
+    {
+      "path": "base_configs/itransformer_p20.yaml",
+      "sha256": "41520d24da254599d22daa7546887290fdae9d9deb307bc5563a3a5d0d7ede91",
+      "size": 941
+    },
+    {
+      "path": "base_configs/resnet1d8.json",
+      "sha256": "4ae72f659f6f5f53bd6cba90b45209e28b1f081d6281241b614e0e75daf4c33b",
+      "size": 1762
+    },
+    {
+      "path": "base_configs/resnet1d8.yaml",
+      "sha256": "4a9eb24894164c607b3689aafc8ebbd85eaed33b9b02cba2d55af15a2560dd02",
+      "size": 1252
+    },
+    {
+      "path": "base_configs/vit1d.json",
+      "sha256": "e5428ac9fbca30633bbf8690815a635ff13a3ba1840a10a29dca715568ed61f2",
+      "size": 1297
+    },
+    {
+      "path": "base_configs/vit1d.yaml",
+      "sha256": "3a2cae485e81690d2854c7d179dd70be6daa80421f8e7d1cd0af5050ddc40e9e",
+      "size": 914
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/data_provider/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/data_provider/data_factory.py",
+      "sha256": "8034b4a9b624d358e0a33fe584b3575c9b61c8aff6ee30537a865a126b63ad9a",
+      "size": 2631
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/data_provider/data_loader.py",
+      "sha256": "3fcf59f01f1889a9d9436964ba0d1190e61453f82819049f85d2a58b4cae508f",
+      "size": 36439
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/data_provider/m4.py",
+      "sha256": "88cb5d523690142f4a3d68fbc92d783bb41fc1034f63849ba85c4fb3268dfad0",
+      "size": 5260
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/data_provider/uea.py",
+      "sha256": "49e011c8119fa791296dd930a688c075d05a1c13e2f37e06495e569521eb348e",
+      "size": 5036
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_anomaly_detection.py",
+      "sha256": "c7d85b45256fb6dbd7edb6ad76d09aa8be2306a0175036aa8d7804b5dbe4d1bc",
+      "size": 7805
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_basic.py",
+      "sha256": "694ac20676eab3c1a3778b972b503950887d7198db938bc40a58b4c74b00bdee",
+      "size": 3552
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_classification.py",
+      "sha256": "06f998de716b5920b549a0195bd4fe67e00e2438338c0699ce508932ca44d94b",
+      "size": 7456
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_imputation.py",
+      "sha256": "4c09815f1c38bd71bc0cb1308e4582e0f2afd6b355caae1113bae40c67861c77",
+      "size": 8631
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_long_term_forecasting.py",
+      "sha256": "0413d8670d75ae53e0a3950a9ff4c7192f1cb52c57c18c84dfeca60654f548f2",
+      "size": 11442
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_short_term_forecasting.py",
+      "sha256": "361fa90441e6076ea37a83f044273ea326ce486d357cd93b72d67d9e363af33f",
+      "size": 10325
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/exp/exp_zero_shot_forecasting.py",
+      "sha256": "85a6b1ce0a13b402bc5838e58b50325b633e602638f6b49c4915f97e297564c9",
+      "size": 5787
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/AutoCorrelation.py",
+      "sha256": "354b44e54bdd39380c9f5c2bfaaf3b967fdbe80dc7998741dbfdfa5d521a040c",
+      "size": 6462
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Autoformer_EncDec.py",
+      "sha256": "48745b4bb647355e9845792a855df9c59fd7df7fcc664c765351fec390c4073e",
+      "size": 6831
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Conv_Blocks.py",
+      "sha256": "16d9f2d9e4fa094dc357901e32beecda9839709bcca02625e6447186933ce4e1",
+      "size": 2376
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Crossformer_EncDec.py",
+      "sha256": "ee2cc5c8d3a44f4de67ce986e6b442488826a20fa4d8f87991941a75587936a1",
+      "size": 4333
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/DWT_Decomposition.py",
+      "sha256": "422af1eec77df1b9dcfdea3d457e545c8575da69da4f505f27ba54db0c9f7764",
+      "size": 46759
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/ETSformer_EncDec.py",
+      "sha256": "4ba2a0b76381602e32341fcc1a6a74ca86d2347905589fb34a74f8e54d7023e3",
+      "size": 11433
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Embed.py",
+      "sha256": "17e7c3577324c41a0da427a199c955b782fde905aabb1f7cbc3c4e15ebd4ae35",
+      "size": 7012
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/FourierCorrelation.py",
+      "sha256": "cea1095b3a94764f240e6ac67280d6ea7fac9f5ef54de137cd1f5e5adab1305f",
+      "size": 7523
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/MSGBlock.py",
+      "sha256": "01d3d446a214c33062ba098f251a1e49ed8a342dd4372e973a0a8c0dde5cd8c0",
+      "size": 9954
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/MambaBlock.py",
+      "sha256": "cbcbbd6cbb83366e40ffe5926da16b4ca0aa11b6649e2259750994b60527a390",
+      "size": 18260
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/MultiWaveletCorrelation.py",
+      "sha256": "cf0b8faf45a1b7fab4a3c1c521623c0762e2f9d7375b20ba9a9acd2142747342",
+      "size": 23039
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Pyraformer_EncDec.py",
+      "sha256": "ab92396677a9ad2e49c7bf171e15c96108d388b8898d29ee520d18dfe0bd5306",
+      "size": 7433
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/SelfAttention_Family.py",
+      "sha256": "6f6592aed0753e342fc04c01db70528c2eb191eeb067cd5fd4c8d348fddcb794",
+      "size": 12001
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/StandardNorm.py",
+      "sha256": "3f690dc5fc0e395d4f1ffe6396717548d18bd04f4518258308bbe5f392703f5f",
+      "size": 2184
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/TimeFilter_layers.py",
+      "sha256": "3441713bdb54de1153afe3d5e746de4e251c07b545492180a073c4f275df6b9f",
+      "size": 10046
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/Transformer_EncDec.py",
+      "sha256": "7b26f4459735c341f161011f6bc24b9deb8ecc3bcf61e4f15431998272a44fb4",
+      "size": 4929
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/layers/reformer_pytorch.py",
+      "sha256": "88b38ac8c43203dcd7d2b64790bb6c34bb584117de60a990014ec1203db16d01",
+      "size": 372
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Autoformer.py",
+      "sha256": "671af047edbf6a681cd32e43ae82e14739501340a26ae4219ca1073696dfcb95",
+      "size": 6801
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Chronos.py",
+      "sha256": "7386167682450aeaf40fd6faaf07444f4bc95348d7a59c4793451c9815e70965",
+      "size": 1420
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Chronos2.py",
+      "sha256": "093198a31974e720e72c1f438640334dabc5a8cfc88546e8b02e4ade85d80e5a",
+      "size": 1759
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Crossformer.py",
+      "sha256": "f5892f70eb3fc320f69fa0a9b2019b68537cc5a5e5aa2ec544c15127b19e36f0",
+      "size": 6363
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/DLinear.py",
+      "sha256": "e03acaf97e70c85ea6bda6776b3a62550f84470afa7bc53dffccb6121626e7eb",
+      "size": 4501
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/ETSformer.py",
+      "sha256": "3cd25f1ea4dc18e926720b2976d86820363dcc5db0436e490f2b794630086035",
+      "size": 4599
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/FEDformer.py",
+      "sha256": "759e85dcccbe1300879be8a0fe73ceb93e6995cf8c02c1e9e20440f32afa6dc2",
+      "size": 8573
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/FiLM.py",
+      "sha256": "a0d66eaed309ca04a181d7eb9ad293466672e737049e3b285b13739cabc321fb",
+      "size": 11457
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/FreTS.py",
+      "sha256": "bc24eb35f26c8597de948ffeed1ed239fa3b609ebecc6ddeed5fb9600eb9fe42",
+      "size": 5405
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Informer.py",
+      "sha256": "49905e92b954c15c3e223ef5f0a53a103c784c80335b7d3b433d44567e6b4bf7",
+      "size": 6381
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/KANAD.py",
+      "sha256": "8503dc8fffb3c1c5212c60da9d645c28ecf590ef5846d37dea9bcc6568f7e95d",
+      "size": 3832
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Koopa.py",
+      "sha256": "056464ecec26ff00893f8ff4c372992c1c46c0563990d7c0593a945b8d7c4402",
+      "size": 13374
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/LightTS.py",
+      "sha256": "1de1583c4ee0bbfa0764fa9b158f09ac8bcd7ddf7f2d9f1b58ab1a03a7d13989",
+      "size": 5622
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/MICN.py",
+      "sha256": "a0cb59254e850bfd1d94114a73126c290e6baf2ea700132ede8aade680bbedbf",
+      "size": 9946
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/MSGNet.py",
+      "sha256": "e6f8f3fbd4e0bc9d77c78e2409969c4fe4b2fc6560e7c1f5cced2a809d8e9e59",
+      "size": 9560
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Mamba.py",
+      "sha256": "de6c2ce01371e8cc7b0524df8caffaf299b58d093c4096661ad4cc66d216595e",
+      "size": 1590
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/MambaSimple.py",
+      "sha256": "0d8251e73c4b74eff403bf913bb4277bbc9427f69a419767121dc7ea0d0f6a95",
+      "size": 5501
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/MambaSingleLayer.py",
+      "sha256": "32db2b9a7081c9bec00a0c882d94ca0959cef05d6a96a0b4ccbbf9b2499cd4bb",
+      "size": 5326
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Moirai.py",
+      "sha256": "f387c8ff2f06d37893d0c72bf93cf509e68e270c51da7887dbefbda02879ab41",
+      "size": 1791
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/MultiPatchFormer.py",
+      "sha256": "e8603a9d8b1e796a822171399a057bd3945cf51b38fb1661d91fe60ad79313b3",
+      "size": 12067
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Nonstationary_Transformer.py",
+      "sha256": "8c12c8bddbfe7414a87efee19f019079e62e9ad7cc4e7627cb25d2886ae60c33",
+      "size": 10251
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/PAttn.py",
+      "sha256": "04a11e5b15afd261e005982c76424b219303114a3b32bfe3da00d1df862dae88",
+      "size": 2500
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/PatchTST.py",
+      "sha256": "29835d4fedddd3cbee26cc60d6a54c04513f5a9ca32e4a0d08de2c9e059084e5",
+      "size": 9071
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Pyraformer.py",
+      "sha256": "6ec9a21d56fa47b81b706b05b7caf76f440daf3cb4ffe2dca9d2f149b02dd877",
+      "size": 4215
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Reformer.py",
+      "sha256": "d559a572111615a3a6c0b2ed25e29a2678997a6406d44814aba97b24c1c63517",
+      "size": 5090
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/SCINet.py",
+      "sha256": "06dcae9cfce5d3dc09e8db9b537479421848ee678ffbd1d3ca0b5c335a1baf25",
+      "size": 7357
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/SegRNN.py",
+      "sha256": "764d4ad950ee65162c70746248754942cfb4ba661162d515caab0a4eedd12252",
+      "size": 4215
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Sundial.py",
+      "sha256": "4acd97dbda41f644cda908c98178b9995b1853d707aba22dc21bbd9e56c74ae5",
+      "size": 1309
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TSMixer.py",
+      "sha256": "a82942ddc22cba59f4161f3ea480eb0e474eba6f0ab2d13f2bd949f100b2ce87",
+      "size": 1814
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TemporalFusionTransformer.py",
+      "sha256": "f1b348f304bcf8954059eaa356a2b2bafd73c2278e85bd62be5f794e73e59388",
+      "size": 14027
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TiDE.py",
+      "sha256": "4ab07dec4ae85f8b7c3062ff7d2fec00be342968d41cf09e48d599d8e40f6143",
+      "size": 7222
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TiRex.py",
+      "sha256": "7278b0b51d0cd085135f5fd21c930dd0e616919ec059b91c78c1e32605f7f851",
+      "size": 1643
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimeFilter.py",
+      "sha256": "6cbce92f112a9907fe6117ea23527bf1864c0ea00721a812d786e86e0a1b0724",
+      "size": 6769
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimeMixer.py",
+      "sha256": "9b1ae999f3385ed407b6c865248615582a6163ad766214d5f35eb5cca69f6e82",
+      "size": 20042
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimeMoE.py",
+      "sha256": "6be52df6633b9c2086bd1c002588b5801e917531ebebde8abcf9787005ead4d5",
+      "size": 1720
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimeXer.py",
+      "sha256": "b334d7869544d0a5de7a35501d0342d7bd0be4ebda06ccc045855a42819728c0",
+      "size": 9019
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimesFM.py",
+      "sha256": "f313b35e7f4a3e97d946c443381e0a7568f2d1222bb58889439a1662de78f2b2",
+      "size": 2187
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/TimesNet.py",
+      "sha256": "0a270e876a74791f060ed95d8fe4862d4cb45f43180321903c7dec7f455e3c93",
+      "size": 8750
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/Transformer.py",
+      "sha256": "46ded6c516fd03951bce0a82c3f4245f0247efd01fb5bde775145cfbb6d8435d",
+      "size": 5561
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/WPMixer.py",
+      "sha256": "5b549f5454864d19a230747f0060dc00732fb0de6b50a359173e0d7a6b04ce8f",
+      "size": 13212
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/__init__.py",
+      "sha256": "d97d758fc2ef4da5eb24a20e940538bb5b8f6ed81d9b2e6ecaf20a2b178daee2",
+      "size": 5
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/models/iTransformer.py",
+      "sha256": "7fdc721d041b0f8f63be8fa794ecd68422fd958c7c8d449026320fd9f368788e",
+      "size": 5735
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/reformer_pytorch.py",
+      "sha256": "88b38ac8c43203dcd7d2b64790bb6c34bb584117de60a990014ec1203db16d01",
+      "size": 372
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/run.py",
+      "sha256": "db6dfa215520ba193fe7095380f9005949a958efa9526975410cb5d97afe3fc4",
+      "size": 16328
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/ADFtest.py",
+      "sha256": "fcc30ead66778d2f70409740f8d54287fbeb032cd080695879a370722f7a4b26",
+      "size": 2490
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/augmentation.py",
+      "sha256": "17bac803a96fb6c98d0822052c1edc9f6bc72ae37eec5aa859e9e2918d537b69",
+      "size": 19234
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/dtw.py",
+      "sha256": "a12084ab35783e4c09ddfadb54b0253f1fa8a3499abd88c772f93f499bcffa2a",
+      "size": 7197
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/dtw_metric.py",
+      "sha256": "308c56507b01a945f38796f2f9b4bb104adc213ab574aa2693f93635c9748889",
+      "size": 5817
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/losses.py",
+      "sha256": "d7f924f9abdf9dbbf097b60329a25ad727b163111014954ebf5856370a1aa116",
+      "size": 3459
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/m4_summary.py",
+      "sha256": "bfc7ba06736c3919b4542b0e68a15280642d80989a7f837132121136e8a4e8a7",
+      "size": 6174
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/masking.py",
+      "sha256": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+      "size": 832
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/metrics.py",
+      "sha256": "0a565c3f64d7cd29d9a87dee0c22d48f4a6a329476f893458cc18a35fa46a5df",
+      "size": 866
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/print_args.py",
+      "sha256": "423454ec7e2cefe6d24a458903f6080e866efdbe78c0ac2481b2cf32d44c558a",
+      "size": 3141
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/timefeatures.py",
+      "sha256": "319b3da2ef15ccae95162b1b4f4a9a0b0da63fa0062a7f6006a06dd567258d85",
+      "size": 4369
+    },
+    {
+      "path": "code_snapshot/Time-Series-Library/utils/tools.py",
+      "sha256": "f47237f29d2a27570ef11871d9acdc51d1742b3bd1d8d09e5226e4140f4ad024",
+      "size": 3694
+    },
+    {
+      "path": "code_snapshot/src/benchmark/__init__.py",
+      "sha256": "44439316fb4bd17908c7b209228c674c9d2f5869df1eacbee5c6d22a077f7269",
+      "size": 42
+    },
+    {
+      "path": "code_snapshot/src/benchmark/generate_generalization_plan.py",
+      "sha256": "26843edcc1cd4d84308acba990051e4871b89fa275a12e7f6ae4a342ecf417c3",
+      "size": 3977
+    },
+    {
+      "path": "code_snapshot/src/benchmark/profile_compute.py",
+      "sha256": "ec0494893baee5f71ca8f1ac2492d1ada9f7e04a1672358790c0fa2da478352c",
+      "size": 15270
+    },
+    {
+      "path": "code_snapshot/src/benchmark/run_benchmark.py",
+      "sha256": "aca605d32c77e6d3d7a1c94a68f307b1a2ac60644c25a96145e1c9305cb8c219",
+      "size": 6546
+    },
+    {
+      "path": "code_snapshot/src/data/__init__.py",
+      "sha256": "010146d025b2a3913f1a4a505642afe8c0a2a6ea3e03cabc013818add812d683",
+      "size": 659
+    },
+    {
+      "path": "code_snapshot/src/data/base.py",
+      "sha256": "d9a51ebf8a56abb4beb657627db851f0d6dda51f13e4c0f70b201fae4ed38c23",
+      "size": 958
+    },
+    {
+      "path": "code_snapshot/src/data/build_manifest.py",
+      "sha256": "e31074d1d133087cdf7ec92a506423b8e6bed938ea8abc16c2698dcec78b2799",
+      "size": 9934
+    },
+    {
+      "path": "code_snapshot/src/data/build_shards.py",
+      "sha256": "bfc435d636f5035019886570436b4a0a20843ea1fa7df4463b51319fcbe48d84",
+      "size": 9365
+    },
+    {
+      "path": "code_snapshot/src/data/collate.py",
+      "sha256": "2759528b7cb55ac7c43718d44d6dd5335a75846ad2a45162f647ce0e73ae7695",
+      "size": 668
+    },
+    {
+      "path": "code_snapshot/src/data/combined_dataset.py",
+      "sha256": "89c7863b9e448056e53764861b74732d17e2419aa6a4b73e759c9149f4d66e16",
+      "size": 2066
+    },
+    {
+      "path": "code_snapshot/src/data/flat_pkl_dataset.py",
+      "sha256": "e646dbca0ea68559ea366b5a1d8e1aa85f9ed3c1fb238eb7639f2a77881d068e",
+      "size": 3871
+    },
+    {
+      "path": "code_snapshot/src/data/manifest_dataset.py",
+      "sha256": "22eafe0309227d435b088c85bea6f174d403c3a1ca95a4baff04804bb1d7cab6",
+      "size": 4314
+    },
+    {
+      "path": "code_snapshot/src/data/preprocessing.py",
+      "sha256": "88e9db8525f68c8ff796c7dc9697808cdfe57729af9eb9616954fa1134982deb",
+      "size": 1176
+    },
+    {
+      "path": "code_snapshot/src/data/registry.py",
+      "sha256": "378a5e2479e6581482a068d58df130b165f607b9e66685bf102b93e6f230532f",
+      "size": 1237
+    },
+    {
+      "path": "code_snapshot/src/data/ringconn_daily.py",
+      "sha256": "1b50512986946747300d1596d4ea78fff24701cad4410246068bb982a7858be0",
+      "size": 15635
+    },
+    {
+      "path": "code_snapshot/src/data/ringconn_pooled.py",
+      "sha256": "6b1adc264d678b1bb8613f3dea2cda4e8b1cf80b5bfd008bb49ff275150ae010",
+      "size": 2394
+    },
+    {
+      "path": "code_snapshot/src/data/sharded_dataset.py",
+      "sha256": "f73f8729c8f7e5b8f57bdee30dfffe5861ca6216c945fef56ca81ee4934864bc",
+      "size": 4853
+    },
+    {
+      "path": "code_snapshot/src/data/splits.py",
+      "sha256": "453eced99a32aac7eca450c3d091b14cc9515d02a1e4cb4ebb4831b41ddb0917",
+      "size": 1553
+    },
+    {
+      "path": "code_snapshot/src/data/synthetic.py",
+      "sha256": "d53fb57ac08a282d0bcdaf4225948d64762d59bda73b15392b3a21e36d00314f",
+      "size": 1865
+    },
+    {
+      "path": "code_snapshot/src/data/vitaldb.py",
+      "sha256": "da8a74e10acc67085546035f6059c34de7d54422276a2aac0782582f33f83818",
+      "size": 6414
+    },
+    {
+      "path": "code_snapshot/src/inference/__init__.py",
+      "sha256": "128ba34f001a5a4a048eb9d50678422b2e8cfff31643ea6f0ebc1e4393475e12",
+      "size": 99
+    },
+    {
+      "path": "code_snapshot/src/inference/predictor.py",
+      "sha256": "477f399c3254a218d571f84ddeff768d196865d55e7b658b1218a0c6957e1a6d",
+      "size": 896
+    },
+    {
+      "path": "code_snapshot/src/models/__init__.py",
+      "sha256": "cc2eb9639b81625010b8cec1ba3b79774b29a26e156295448ef70e805706032a",
+      "size": 180
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/__init__.py",
+      "sha256": "d2a51b7ca5cc6737fdc9578c6ed327400e8624c2c1d2b8d63cb837c313f6807b",
+      "size": 150
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/_common_1d.py",
+      "sha256": "485f46e209e7bce49c841c6053cc56924501e3fd8bfc41c8428a61057706b95f",
+      "size": 3229
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/bp_estimation_ppg.py",
+      "sha256": "2b7510a69d1c0981b5676af86a3c5046a235ed043c28111222f8164eb593f0fb",
+      "size": 2840
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/bpcrnn.py",
+      "sha256": "143f5ae2dc531c1ca7e3dd2927975ee289bf89d96db1af794f65efe8609f3230",
+      "size": 3138
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/cnn_xlstm_xatt_ppg.py",
+      "sha256": "f37510ea08379dd61d69383ad03bd7bd9297fd8ebb7a02d233cf63486342d22e",
+      "size": 4478
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/deep_rnn_pytorch_bp.py",
+      "sha256": "07cef6e187ec0c47dfb2cf1a8c4851065606c681683a35dd7bef7ce2f9009287",
+      "size": 3705
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/efficientnet.py",
+      "sha256": "0c1b8740672935fcd665c2db1ee23f699009640799cb8de3298331c6ed131880",
+      "size": 4086
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/hgctnet_ppg.py",
+      "sha256": "f8e346ca41c70b6be707b7e31b6a41811e9f62f939d6820d65f32eef8ebeeed5",
+      "size": 10394
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/imsfnet.py",
+      "sha256": "21917507cf75a00d99205232fe9d03318348e88df46f33690c127a07bd8be3e5",
+      "size": 4805
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/mstnn.py",
+      "sha256": "6740847d867521dfc6829d3b48c270b7e464fbe7b6b929fc493ed0ffe7be124a",
+      "size": 3577
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/ppg_unet1d_ppg_bp.py",
+      "sha256": "5d1a11b44bc2b4a31b9d4bf8aa58d6e477f62715b5e8ef69a2c7782e3561d7bc",
+      "size": 4373
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/resnet1d.py",
+      "sha256": "63ca83e34156a5fb7fc7fbba3b6fbd53f46eaa344e283c8383a827d1005f7f05",
+      "size": 5545
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/ts2vec_ppg_bp.py",
+      "sha256": "440077cd379fe597a9943cdaeac04f0a7876ba0e4f2008aca9e067a278f4e0a1",
+      "size": 8122
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/ts_tcc_ppg_bp.py",
+      "sha256": "62e8e096c998ddd2e3f25d91b8ca99a1e84e831f24da033e02876c3a3e2c6a43",
+      "size": 3607
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/tsl_adapter.py",
+      "sha256": "3a7f412e58e202791e75254307670f479998eb1d50edddec80dc834299c86cd6",
+      "size": 15789
+    },
+    {
+      "path": "code_snapshot/src/models/adapters/vit1d.py",
+      "sha256": "2b17e665b3547ab90db78e8cd6271ff1be7d227b8c4403df7f0039c554fd72d0",
+      "size": 2791
+    },
+    {
+      "path": "code_snapshot/src/models/baseline_cnn.py",
+      "sha256": "ef8ceb8a6729951261f323d6224c18157fd128dae20f6f318b5dcebd09040dbf",
+      "size": 1943
+    },
+    {
+      "path": "code_snapshot/src/models/mamba2_adapter.py",
+      "sha256": "ecdf5ea87c9c143678776904a14ef441a033756f2a2434a08d1b52d559d0b75d",
+      "size": 8853
+    },
+    {
+      "path": "code_snapshot/src/models/mamba2_pure.py",
+      "sha256": "44e7d1b43fe5f22e4969d9d90514140212ed6b1951b59478c5a69d1af8ae5f29",
+      "size": 10216
+    },
+    {
+      "path": "code_snapshot/src/models/registry.py",
+      "sha256": "4d275ed9f6f04b14de6d186085e1969794c636fb4aaf92adadfd1ccb82957649",
+      "size": 1201
+    },
+    {
+      "path": "code_snapshot/src/reporting/__init__.py",
+      "sha256": "e1a16be5cf66ffc50d1ab8f3c1196f7c108e2108cf297bbbcf1d50c5c6bd7f1f",
+      "size": 50
+    },
+    {
+      "path": "code_snapshot/src/reporting/aggregate_test_leaderboard.py",
+      "sha256": "4ade6ae36a4a52456e5e2d9dee9d83a2b85204e6ae9c76758335e779698831ea",
+      "size": 10012
+    },
+    {
+      "path": "code_snapshot/src/reporting/bootstrap_metrics.py",
+      "sha256": "efb0458ef52e06650a2014f3670be79b561ac7e3a0505f48a8f7507101b958b1",
+      "size": 6354
+    },
+    {
+      "path": "code_snapshot/src/reporting/build_report.py",
+      "sha256": "1e1089dcc7b054d5fd0f74577f8286c6df84f91245e7ec51673a13927a98949f",
+      "size": 3695
+    },
+    {
+      "path": "code_snapshot/src/reporting/plot_analysis_figures.py",
+      "sha256": "f0f9e531a3c14fba6f42fd76e0a969b9e38502525347d710d75a9bfe7c5ea051",
+      "size": 11349
+    },
+    {
+      "path": "code_snapshot/src/reporting/plot_subject_extremes.py",
+      "sha256": "19f79c38cef50220ccdf8e8367b9592eb4dfadcd06e6c0a8cd4d629ec65ac268",
+      "size": 11374
+    },
+    {
+      "path": "code_snapshot/src/reporting/visualize_leaderboard.py",
+      "sha256": "b108fd4d3da6808d0522157c0782a853452f1ffe02aa44a7c356d73c422abbc2",
+      "size": 53851
+    },
+    {
+      "path": "code_snapshot/src/training/__init__.py",
+      "sha256": "fcc99f15d2016f8cb1828f3f24eb6b2ba2b1031c148bda68451bc4570ecfad4f",
+      "size": 42
+    },
+    {
+      "path": "code_snapshot/src/training/calibration_scaling/__init__.py",
+      "sha256": "a668f5b1a8aaf9d5954b783b4cc715923fe70967ef847d52ce8a2a124b8f66ae",
+      "size": 309
+    },
+    {
+      "path": "code_snapshot/src/training/calibration_scaling/train.py",
+      "sha256": "157673b0feb3cfbe180b4f316b5ac6d63dbc7574070e12827cdf22cc8b5d5b24",
+      "size": 21438
+    },
+    {
+      "path": "code_snapshot/src/training/continual/__init__.py",
+      "sha256": "2dedc61db73f36d9e6f0c467e13e3d96ea37b1f2aca20edddebf14ae887b6a06",
+      "size": 513
+    },
+    {
+      "path": "code_snapshot/src/training/continual/continual_train.py",
+      "sha256": "c2ffc4e32ff00676a7aa1c18ef783aed1ef172b3a92fcc94d98737cd159fa755",
+      "size": 20128
+    },
+    {
+      "path": "code_snapshot/src/training/continual/ewc.py",
+      "sha256": "fa88489c62105da84bcfb32ad238492251060aa39c7ade56ca0f21d4bab908f4",
+      "size": 4287
+    },
+    {
+      "path": "code_snapshot/src/training/continual/lora.py",
+      "sha256": "833fa31fc90128816a0f461ce48e2a5100bd78db8bdb385549df4401d0827204",
+      "size": 8110
+    },
+    {
+      "path": "code_snapshot/src/training/continual/lwf.py",
+      "sha256": "a01419367f64d3146818ae85542bc106eb6738c2a23411f29ab02ded1f2d391a",
+      "size": 2983
+    },
+    {
+      "path": "code_snapshot/src/training/dann_loss.py",
+      "sha256": "a67e0efad6a47f5e636537daeabec112e1df86059fd739c95d40539190b707b3",
+      "size": 1342
+    },
+    {
+      "path": "code_snapshot/src/training/dann_train.py",
+      "sha256": "45969dce6969242ca7c247f0f1fa21b194dc79b66b6d267d7857048b0c73e538",
+      "size": 17386
+    },
+    {
+      "path": "code_snapshot/src/training/domain_discriminator.py",
+      "sha256": "7fd4baad393bc8a7b85ba81ed07af65c6bc83c98fe641dc0cabde8b5367dc964",
+      "size": 1132
+    },
+    {
+      "path": "code_snapshot/src/training/evaluate.py",
+      "sha256": "de465f6e0c2e543990c3b4876ad07c2acf456e8c28a40ed91035be12aee7edb6",
+      "size": 6693
+    },
+    {
+      "path": "code_snapshot/src/training/factories.py",
+      "sha256": "1b2b5da6ddb534f32fbcdd7715f8a6ff7267ba5d3aa06e60d22d4ff50f3c3310",
+      "size": 4356
+    },
+    {
+      "path": "code_snapshot/src/training/finetune_train.py",
+      "sha256": "db13f9bc46ab5afaeb725d6ef7a6f689d4e0f89e342b9bad4dd726c50ff20828",
+      "size": 12564
+    },
+    {
+      "path": "code_snapshot/src/training/gradient_reversal.py",
+      "sha256": "e7a27674f7908d640650fa4c1ae9fe9e5b7fa5bd42c5c4929e4d56f220036e18",
+      "size": 1722
+    },
+    {
+      "path": "code_snapshot/src/training/losses.py",
+      "sha256": "6622ee05aac3a7c9310a847696e5f7dcd1f1ecd4c441212641553531fc92b513",
+      "size": 545
+    },
+    {
+      "path": "code_snapshot/src/training/run_test_eval.py",
+      "sha256": "e24aabf139ac7d726b3cba6581c62ec9571332b116429ab55c7f0a217b2db260",
+      "size": 3578
+    },
+    {
+      "path": "code_snapshot/src/training/train.py",
+      "sha256": "f7a0f13d8a1edd2100363ccb3805e44d1cd9ac11ccb746c4aa64d2bae9156b29",
+      "size": 19047
+    },
+    {
+      "path": "code_snapshot/src/utils/__init__.py",
+      "sha256": "6da52c15bbb98f945cce13e0968ca08ba42a4b50d2bb8c588a4129f30f1d9c5d",
+      "size": 53
+    },
+    {
+      "path": "code_snapshot/src/utils/config.py",
+      "sha256": "151bcc525ca9ed631eb3572a1b265a2b714b999dc49daabcc872334ce7f726fa",
+      "size": 1045
+    },
+    {
+      "path": "code_snapshot/src/utils/device.py",
+      "sha256": "706e1f753f74a14309805b6cfd093433dbb82e61f006fd4adba245da09812571",
+      "size": 910
+    },
+    {
+      "path": "code_snapshot/src/utils/distributed.py",
+      "sha256": "fe237d372b4d313ab3db7455fae37696a5931f0e8acdd0ec57939b92d91fb7aa",
+      "size": 2656
+    },
+    {
+      "path": "code_snapshot/src/utils/logging.py",
+      "sha256": "82c093866878a96f7bdcafadc1dfe54114e3c4e2553ba8238427a9643d05f272",
+      "size": 630
+    },
+    {
+      "path": "code_snapshot/src/utils/metrics.py",
+      "sha256": "82585601fc849d1334918a7ad354e3873259e8e7dbcbe840d4467054ecd4c588",
+      "size": 5950
+    },
+    {
+      "path": "code_snapshot/src/utils/seed.py",
+      "sha256": "2c8a646bff558e2d57a9c2d6736b784c7b008a4ae1498c00f5fbe87612179d47",
+      "size": 580
+    },
+    {
+      "path": "code_snapshot/src/utils/validation.py",
+      "sha256": "cb62439e063caa81d3773814a548f0c07448445b9a2f404cfdfda0d3f81506b8",
+      "size": 593
+    },
+    {
+      "path": "common.py",
+      "sha256": "296cf27eacca1e3ddc041fd9db16c921c889e54b4a70239ccbc99418de4b8784",
+      "size": 3022
+    },
+    {
+      "path": "configs/film_optimization_seed42_split42.json",
+      "sha256": "e151471caf72d70420b49156123f7fc5a83280de8a26bc93574200643c362f61",
+      "size": 2044
+    },
+    {
+      "path": "configs/film_optimization_seed43_split42.json",
+      "sha256": "8fed9ba92bc6243386b284869ed901c0d97ede9e0620f47fb1d709f69ad71a9b",
+      "size": 2044
+    },
+    {
+      "path": "configs/film_optimization_seed44_split42.json",
+      "sha256": "397af996aa6255533feee86a5f9a0a2ae1288bc5646457848728046fe4ac4994",
+      "size": 2044
+    },
+    {
+      "path": "configs/itransformer_p20_optimization_seed42_split42.json",
+      "sha256": "948e29fffbcdfd6a98a7469e369b2f560566e47d0b5c4f2ff1cc2da3e8433d97",
+      "size": 2147
+    },
+    {
+      "path": "configs/itransformer_p20_optimization_seed43_split42.json",
+      "sha256": "fd8bf2f0c02c977e3df43607698a33a35a9f158adce60fe5b4560212b1a329ec",
+      "size": 2147
+    },
+    {
+      "path": "configs/itransformer_p20_optimization_seed44_split42.json",
+      "sha256": "20481e521acca19da2a5737e383bc410e96ffb92a5bb9aa98358add0b242ce95",
+      "size": 2147
+    },
+    {
+      "path": "configs/resnet1d8_optimization_seed42_split42.json",
+      "sha256": "f9b8792657c7d6d55c2931271c3b341da9c914b642954f3e7ae0dea93a52c7c2",
+      "size": 2168
+    },
+    {
+      "path": "configs/resnet1d8_optimization_seed43_split42.json",
+      "sha256": "8f04929fe8ac851d6d9e1977fae686e5101c2116611a389913349122b78a94ab",
+      "size": 2168
+    },
+    {
+      "path": "configs/resnet1d8_optimization_seed44_split42.json",
+      "sha256": "7ccd2f781ea8b209ba108cbdbb0c8150c394838a446cd3f1bc4d0f3d9c97ef09",
+      "size": 2168
+    },
+    {
+      "path": "configs/vit1d_optimization_seed42_split42.json",
+      "sha256": "f8753fa44c84159607692506d77a6a1ac5899a77bd56082e6b467b5f25db5bd5",
+      "size": 2072
+    },
+    {
+      "path": "configs/vit1d_optimization_seed43_split42.json",
+      "sha256": "f0686bc9008cd057e40ebee6cdcaf4e77df5200312163e0458a0b3b35e9decc3",
+      "size": 2072
+    },
+    {
+      "path": "configs/vit1d_optimization_seed44_split42.json",
+      "sha256": "01b7845a728c6c8277fd7ed266b298fa8ce6d8e65fb015bc45eee5d3b5d4ca16",
+      "size": 2072
+    },
+    {
+      "path": "evidence/static_costs.json",
+      "sha256": "5340a1161c014f9aa92d6645631fe079a33f119f80c3c9e00ab1c07cf0a13675",
+      "size": 1536
+    },
+    {
+      "path": "probe_source_metadata.py",
+      "sha256": "d3a3f973c1ce78376618552fc89d25c4af8bacac4f5189e169a65aa3a5b3899d",
+      "size": 4841
+    },
+    {
+      "path": "run_queue.py",
+      "sha256": "cc9a72ac53a3b2cacfe39d8aba48faf907c55ffc6104c7224016e83013d4d0d5",
+      "size": 2335
+    },
+    {
+      "path": "run_seed_job.py",
+      "sha256": "fc661c0514ce09855e8cfc883733b4b37506a75609f2c830de0acd1b522d5181",
+      "size": 17905
+    },
+    {
+      "path": "source_spec.json",
+      "sha256": "33b5373484f2fe046c3ce2e6638fac8b69863fb83f1e9a8177b489df85ab956c",
+      "size": 2952
+    }
+  ]
+}

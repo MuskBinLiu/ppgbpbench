@@ -1,0 +1,275 @@
+{
+  "status": "passed",
+  "real_data_GPU_network_access_requested": false,
+  "tests": [
+    {
+      "group": "core",
+      "modules": [
+        "test_protocols",
+        "test_calibration_protocols",
+        "test_matched_ft_analysis"
+      ],
+      "exit_code": 0,
+      "tests_run": 22,
+      "skipped": 0,
+      "skip_reasons": [],
+      "stdout_stderr_sha256": "0587893fd9f978aa80d6ce30f24ad97d09f9a6588799d4bcca02429454d36110"
+    },
+    {
+      "group": "adaptation/methods_004",
+      "modules": [
+        "test_audit_synthetic",
+        "test_methods_cpu"
+      ],
+      "exit_code": 0,
+      "tests_run": 20,
+      "skipped": 8,
+      "skip_reasons": [
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke",
+        "PyTorch unavailable; run these CPU tests in the verified remote venv before any GPU smoke"
+      ],
+      "stdout_stderr_sha256": "cd14a21e851693fbd0d7883738d74a1eec2fd6729974be1fb6b0e9a84367c5a5"
+    },
+    {
+      "group": "adaptation",
+      "modules": [
+        "test_public_selection"
+      ],
+      "exit_code": 0,
+      "tests_run": 4,
+      "skipped": 0,
+      "skip_reasons": [],
+      "stdout_stderr_sha256": "5c5d65fcdf2f5e922b878c8af0596e5684670c790b31af3ae6b19df2b871b1c8"
+    },
+    {
+      "group": "latency",
+      "modules": [
+        "test_latency"
+      ],
+      "exit_code": 0,
+      "tests_run": 8,
+      "skipped": 1,
+      "skip_reasons": [
+        "Exact external implementation snapshot excluded; real factory-source binding is an external prerequisite"
+      ],
+      "stdout_stderr_sha256": "976de6730a5d2fac321b1a326e8d46e787ace65a9bb47047d0a17af9c987aec6"
+    },
+    {
+      "group": "source_v3",
+      "modules": [
+        "test_v3"
+      ],
+      "exit_code": 0,
+      "tests_run": 9,
+      "skipped": 1,
+      "skip_reasons": [
+        "Actual participant/case identity manifest excluded; synthetic identity guards still run"
+      ],
+      "stdout_stderr_sha256": "3bebe907391d2579a9374eb1be2fc24e6a423f702f09940afbda4354f0d5ecdf"
+    },
+    {
+      "group": "historical_source_patient",
+      "modules": [
+        "test_patient_cluster_statistics",
+        "test_identity_subset",
+        "test_historical_analysis_guards"
+      ],
+      "exit_code": 0,
+      "tests_run": 19,
+      "skipped": 0,
+      "skip_reasons": [],
+      "stdout_stderr_sha256": "96d7fe684f4e383190b7b0f6a2879801934aeb7aa978d040aa71aa6a0fc8cd40"
+    },
+    {
+      "group": "calibration_statistics",
+      "modules": [
+        "test_calibration_statistics"
+      ],
+      "exit_code": 0,
+      "tests_run": 11,
+      "skipped": 0,
+      "skip_reasons": [],
+      "stdout_stderr_sha256": "fe649d66c1acc52e470f3b0e93831c1ed20d1fd67d9859ce26ea7d7cdcb30423"
+    },
+    {
+      "group": "source_statistics_v3",
+      "modules": [
+        "test_v3_statistics"
+      ],
+      "exit_code": 0,
+      "tests_run": 12,
+      "skipped": 0,
+      "skip_reasons": [],
+      "stdout_stderr_sha256": "b54f4da1a1e4a99af570137e569e7964354a1f8bc9b04a6407014c804785c359"
+    }
+  ],
+  "smokes": [
+    {
+      "group": "core",
+      "file": "canonical_manifest.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "core",
+      "file": "validate_manifests.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "core",
+      "file": "run_ft_prepost.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "core",
+      "file": "audit_prepost_run.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "core",
+      "file": "run_calibration_ft.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "core",
+      "file": "audit_calibration_run.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "adaptation/methods_004",
+      "file": "run_adaptation.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "adaptation/methods_004",
+      "file": "audit_adaptation.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "adaptation",
+      "file": "campaign_tools.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "latency",
+      "file": "run_unified_latency.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_v3",
+      "file": "identity.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_v3",
+      "file": "materialize_windows.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_v3",
+      "file": "preflight.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_v3",
+      "file": "run_seed_job.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "historical_source_patient",
+      "file": "prepare_identity_subset.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "historical_source_patient",
+      "file": "analyze_historical_source_patient.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "calibration_statistics",
+      "file": "analyze_calibration_full.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_statistics_v3",
+      "file": "export_v3_reference_cpu.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "source_statistics_v3",
+      "file": "analyze_source12_v3.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "group": "portable",
+      "file": "configure_paths.py",
+      "args": [
+        "--self-test"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "local_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+}

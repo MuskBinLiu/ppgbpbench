@@ -1,0 +1,56 @@
+seed: 42
+device: cuda:0
+logging:
+  level: INFO
+dataset:
+  name: sharded_ppg_bp
+  params:
+    data_dir: ${DATA_ROOT}
+    split: train
+    cache_size: 2
+evaluation:
+  batch_size: 1024
+  dataset:
+    name: sharded_ppg_bp
+    params:
+      data_dir: ${DATA_ROOT}
+      split: val
+      cache_size: 2
+  final_datasets: []
+model:
+  name: ringbp_ppg_only
+  params:
+    in_channels: 1
+    num_outputs: 2
+    temporal_feature_dim: 256
+    mobile_width_mult: 1.0
+    attention_dim: 128
+    attention_heads: 4
+    attention_dropout: 0.0
+    head_dropout: 0.0
+    stft_n_fft: 128
+    stft_win_length: 128
+    stft_hop_length: 32
+    stft_center: true
+    spectrogram_size:
+    - 128
+    - 128
+    normalization_eps: 1.0e-05
+training:
+  epochs: 200
+  early_stopping_patience: 3
+  auto_resume: false
+  batch_size: 1024
+  shuffle: false
+  drop_last: true
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  log_every_batches: 50
+  output_dir: ${OUTPUT_ROOT}
+  loss:
+    name: mae
+  optimizer:
+    lr: 0.001
+    weight_decay: 0.0001
+  max_grad_norm: 1.0

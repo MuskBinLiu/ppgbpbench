@@ -1,0 +1,31 @@
+{
+  "schema": "ppgbpbench.latency-package.v1",
+  "candidate_copy_not_original_runtime_package": true,
+  "files": [
+    {
+      "path": "latency_plan.json",
+      "bytes": 24576,
+      "sha256": "5a1f682b5a8293f45b15430ffd7e5ef7e368546f58514fd2e459e71fd8009ae8"
+    },
+    {
+      "path": "ring_adapter.py",
+      "bytes": 12449,
+      "sha256": "9b6a7604aedbc2a2d3a0dfc9e0d7ffe5ddfa6e12de96f84117f72f8e14dda665"
+    },
+    {
+      "path": "ring_train.yaml",
+      "bytes": 1051,
+      "sha256": "7b5f7e82ebff438d58d3e29f5802748ae517039707a6e457d5020865a15525c1"
+    },
+    {
+      "path": "run_unified_latency.py",
+      "bytes": 23085,
+      "sha256": "de0ae666b767cd8af86a9b2db304ca2870bd5a0771ab993d67b945a5125626f1"
+    },
+    {
+      "path": "test_latency.py",
+      "bytes": 6042,
+      "sha256": "5e4ceb39bbebbd802aca22993cf9a8503f5f8c918062fedfd2716549904c7b4f"
+    }
+  ]
+}

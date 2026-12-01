@@ -1,0 +1,140 @@
+{
+  "schema": "ppgbpbench.d18-campaign-registry.v4",
+  "canonical_manifest_sha256": "ae5a73ab75caa2176fe6dc0e8ee96ddb6b57c695fb9358c8bd4b164ed8bff0bc",
+  "checkpoint_sha256": "ec70c2bc275ed78f2caea6edf062087157a0d47ce9bbfade166975098c5cb70e",
+  "seeds": {
+    "optimization_seed": 42,
+    "construction_seed": 42,
+    "inference_seed": 42,
+    "split_seed": 42
+  },
+  "tuned_methods": [
+    "finetune",
+    "ewc",
+    "lwf",
+    "lora"
+  ],
+  "calibration": {
+    "k_values": [
+      1,
+      3
+    ],
+    "participants": 18,
+    "configs_per_method": 4,
+    "total_configs": 16,
+    "fits_per_config": 36,
+    "primary_fits": 576,
+    "ft_grid": {
+      "lr": [
+        0.0001,
+        0.001
+      ],
+      "epoch_cap": [
+        25,
+        100
+      ]
+    },
+    "ewc_coefficients": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "lwf_coefficients": [
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "lora_grid": {
+      "rank": [
+        4,
+        8
+      ],
+      "lr": [
+        0.0001,
+        0.001
+      ],
+      "alpha_equals_rank": true
+    },
+    "regularizer_lr_and_epoch_anchor": "Calibration FT D18 winner; LoRA tunes its own registered LR and inherits the FT epoch cap.",
+    "score": "Equal participant weights: mean each participant across k1 and k3 Mean MAE on remaining_dates, then mean all18.",
+    "tie_break": "Lexicographic config file SHA256",
+    "holdout_k_values_not_used_for_selection": [
+      7,
+      14,
+      21,
+      30
+    ]
+  },
+  "continual": {
+    "participants": 18,
+    "candidates_per_method": 2,
+    "total_configs": 8,
+    "trajectories": 144,
+    "initial_epochs": 5,
+    "update_epochs": 5,
+    "all_recorded_dates": true,
+    "ft_lr": [
+      0.0001,
+      0.001
+    ],
+    "regularized_candidates": "Top2 calibration candidate settings within each EWC/LwF/LoRA method by the preregistered calibration score/tie-break; EWC/LwF retain coefficients and inherit continual FT winning LR; LoRA retains the selected rank/LR pairs; all inherit initial5/update5.",
+    "selection_phase": "pre_update",
+    "score": "Mean per-date pre_update Mean MAE within each participant, then equal-weight18 participant means.",
+    "post_update_used_for_selection": false
+  },
+  "bn_ablation": {
+    "task": "calibration",
+    "k_values": [
+      1
+    ],
+    "participants": 18,
+    "methods": [
+      "head_only",
+      "lora"
+    ],
+    "bn_modes": [
+      "frozen",
+      "update"
+    ],
+    "comparison_units_upper": 72,
+    "head_setting": "FT-winning calibration LR and epoch cap; only fc.weight/fc.bias optimized.",
+    "lora_fixed_setting": {
+      "rank": 8,
+      "alpha": 8,
+      "lr": 0.001,
+      "epoch_cap": "calibration FT winner"
+    },
+    "reuse": "Only exact same numerical LoRA-primary k1 fitting units already present in the full-grid source run may be referenced; retain complete source run and independent audit; no partial run is relabeled full.",
+    "new_fits_if_all18_exact_LoRA_primary_k1_units_verified": 54,
+    "not_hyperparameter_selection": true
+  },
+  "E68": {
+    "executed_by_this_campaign": false,
+    "requires_frozen_four_method_settings": true,
+    "calibration_required_k_values": [
+      1,
+      3,
+      7,
+      14,
+      21,
+      30
+    ],
+    "pre_and_post_reported": true,
+    "post_update_cannot_select_settings": true
+  },
+  "budget_max": {
+    "calibration_primary_fits": 576,
+    "bn_comparison_units": 72,
+    "bn_new_fits_after_exact_reuse": 54,
+    "total_new_calibration_fits_after_exact_reuse": 630,
+    "continual_trajectories": 144,
+    "continual_fitting_units": "8 * (18 + number_of_all_D18_rq4_steps); materialize from canonical identity-only tables before launch.",
+    "calibration_epoch_upper": "9000 + 486*selected_FT_calibration_cap; <=57600. Prefix k3 may legally stop early; k1 uses the fixed cap.",
+    "continual_epoch_upper": "8*5*(18 + all_D18_rq4_steps)"
+  },
+  "source_registry_sha256": "0d82b525e2cbcf6ddc276ddf991b5e3a874cfc0492a1422bfda41bb447c01371",
+  "membership_included": false,
+  "not_a_production_registry": true
+}

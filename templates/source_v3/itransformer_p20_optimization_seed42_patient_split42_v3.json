@@ -1,0 +1,80 @@
+{
+  "dataset": {
+    "name": "patient_grouped_ppg_bp",
+    "params": {
+      "materialized_dir": "${OUTPUT_ROOT}/materialized",
+      "legacy_data_dir": "${DATA_ROOT}/100Hz_10s_ppgBP_sharded_seed42",
+      "split": "train",
+      "cache_size": 2,
+      "identity_manifest_sha256": "ace092189cf0978110a5748fd36aae4550ceb8817f761637625fbbe6a352d00e"
+    }
+  },
+  "device": "cuda:0",
+  "evaluation": {
+    "batch_size": 2048,
+    "dataset": {
+      "name": "patient_grouped_ppg_bp",
+      "params": {
+        "materialized_dir": "${OUTPUT_ROOT}/materialized",
+        "legacy_data_dir": "${DATA_ROOT}/100Hz_10s_ppgBP_sharded_seed42",
+        "split": "val",
+        "cache_size": 2,
+        "identity_manifest_sha256": "ace092189cf0978110a5748fd36aae4550ceb8817f761637625fbbe6a352d00e"
+      }
+    },
+    "final_datasets": []
+  },
+  "logging": {
+    "level": "INFO"
+  },
+  "model": {
+    "name": "tsl_itransformer_patch",
+    "params": {
+      "adapter_params": {
+        "seq_len": 1000,
+        "patchify": 20,
+        "d_model": 64,
+        "d_ff": 128,
+        "e_layers": 2,
+        "n_heads": 4,
+        "dropout": 0.1
+      }
+    }
+  },
+  "seed": 42,
+  "training": {
+    "auto_resume": false,
+    "batch_size": 512,
+    "drop_last": true,
+    "early_stopping_patience": 3,
+    "epochs": 200,
+    "log_every_batches": 10,
+    "loss": {
+      "name": "mae"
+    },
+    "num_workers": 4,
+    "optimizer": {
+      "lr": 0.0001,
+      "weight_decay": 0.0001
+    },
+    "output_dir": "${OUTPUT_ROOT}/itransformer_p20_optimization_seed42_patient_split42_v3",
+    "persistent_workers": true,
+    "pin_memory": true,
+    "shuffle": false
+  },
+  "_revision": {
+    "campaign": "A06_v3_true_patient_grouped_source_repetitions",
+    "model_key": "itransformer_p20",
+    "optimization_seed": 42,
+    "split_seed": 42,
+    "initialization": "from_scratch",
+    "historical_weight_reuse": false,
+    "legacy_completed_or_partial_fit_reuse": false,
+    "base_config": "frozen_v2/base_configs/itransformer_p20.json",
+    "identity_manifest_sha256": "ace092189cf0978110a5748fd36aae4550ceb8817f761637625fbbe6a352d00e",
+    "test_stride": 4,
+    "test_count_policy": "Derived only from new patient-test membership; old193531/665 never required.",
+    "checkpoint_selection": "True-patient source validation mean SBP/DBP MAE, min improvement.005; unchanged archived trainer/epochs/patience.",
+    "source_test_used_for_selection": false
+  }
+}

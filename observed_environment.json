@@ -1,0 +1,47 @@
+{
+  "scope": "Observed unified25latency runtime, not authentication of every historical run",
+  "environment": {
+    "python": "3.8.10 (default, Mar 18 2025, 20:04:55) \n[GCC 9.4.0]",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+    "package_versions": {
+      "torch": "2.4.1",
+      "torchvision": null,
+      "numpy": "1.24.4",
+      "pandas": "2.0.3",
+      "scipy": "1.10.1",
+      "einops": "0.8.1",
+      "reformer-pytorch": "1.4.4",
+      "PyYAML": "6.0.3",
+      "mamba-ssm": "2.2.2",
+      "causal-conv1d": "1.4.0"
+    },
+    "torch_version_runtime": "2.4.1+cu121",
+    "torch_cuda": "12.1",
+    "cudnn_version": 90100,
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_total_memory_bytes": 25430786048,
+    "compute_capability": [
+      8,
+      6
+    ],
+    "logical_device": "cuda:0",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "42",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "cudnn_enabled": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms_enabled": false,
+    "autocast_enabled": false
+  },
+  "driver_version": "550.90.07",
+  "source_summary_sha256": "fedd5d2de35199ac88613374dd173988a17c1be23cb1c2ecb1e48eebcb08fbde",
+  "concurrent_other_GPU_source_training": true,
+  "full_system_load_isolation_claimed": false,
+  "local_CPU_validation_environment_recorded_separately": true
+}

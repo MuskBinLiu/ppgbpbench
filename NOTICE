@@ -1,0 +1,47 @@
+PPGBP-Bench: copyright, license scope and third-party components
+
+The MIT License in LICENSE covers original software and documentation that
+the PPGBP-Bench contributors have the right to license. It does not replace
+the licenses, copyright statements or notices attached to third-party code,
+including incorporated or adapted portions. Retain applicable original
+notices when distributing those portions.
+
+The reproducibility candidate's source-provenance inventory records file
+identities and transformations. A file hash or scholarly citation does not
+establish ownership of every component or replace an applicable license.
+The author-approved MIT choice does not relicense external implementations.
+
+External implementation snapshot
+The current code candidate excludes the 191 external implementation/training
+files recorded by its prerequisites/implementation_snapshot_files.json.
+These require their own authorized acquisition route and original notices.
+The observed Time-Series-Library checkout includes the MIT License with
+Copyright (c) 2021 THUML @ Tsinghua University, and also file-specific terms:
+
+  utils/timefeatures.py: Copyright 2018 Amazon.com, Inc. or affiliates;
+  Apache License 2.0.
+
+  utils/losses.py, utils/m4_summary.py, data_provider/m4.py:
+  Copyright 2020 Element AI Inc.; headers identifying CC BY-NC 4.0.
+
+Preserve and verify the original terms for each included component before
+redistributing a separately assembled implementation snapshot. The snapshot
+contains modified and additional files; cloning the observed upstream commit
+alone does not reproduce its exact bytes. The PPGBP-Bench MIT License does
+not remove any third-party attribution, noncommercial or other conditions.
+
+Ring-BP and runtime dependencies
+The PPG-only Ring-BP adapter documents a reconstruction of the method in
+DOI 10.1109/AICAS64808.2025.11173101. The MIT choice covers original code that
+the contributors can license; it grants no rights in third-party code or
+weights merely because the paper is cited.
+External packages such as PyTorch, torchvision, NumPy, pandas, SciPy, einops,
+PyYAML, reformer-pytorch, mamba-ssm and causal-conv1d retain their own terms.
+They are not relicensed by the PPGBP-Bench LICENSE.
+
+Data and model artifacts
+The software license grants no access to or reuse rights in waveforms,
+participant/case membership, clinical mappings, reference records,
+individual labels/predictions or trained checkpoints. Their custodian and
+source-specific access terms apply separately. De-identification alone is
+not permission to redistribute the ring recordings.
