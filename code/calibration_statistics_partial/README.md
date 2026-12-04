@@ -1,0 +1,32 @@
+# Partial matched-calibration statistics
+
+This directory contains the participant-cluster bootstrap and aggregate
+statistics core used in matched calibration comparisons. The functions and
+constants were extracted without changing their abstract syntax from the
+audited six-model summary implementation. The server-specific orchestration
+and private paths are not included.
+
+The `stats` function expects metrics and groups that have already passed
+independent audits for participant and window identities, labels, source
+models, and provenance. It does not train models, match windows, or perform
+those audits. It is deliberately specific to the reported cohort coverage
+and rejects inputs with different expected participant or window counts.
+The caller must protect any inputs used to run it.
+
+No recordings, labels, participant identities, predictions, checkpoints or
+manifest are supplied. The package does not reproduce all 25 architectures
+or the complete 13-model calibration analysis. Unfinished experiments and
+methods are not established by this directory. The synthetic tests verify
+the mathematical calculation and selected input validation; they do not
+establish the validity of protected data, model outputs, or published results.
+
+With Python and NumPy installed:
+
+```sh
+cd code/calibration_statistics_partial
+python -m unittest -v test_aggregate
+```
+
+Original author-owned code is covered by the repository's MIT license;
+third-party software and separately obtained data or artifacts remain subject
+to their own terms. See the root `LICENSE` and `NOTICE`.

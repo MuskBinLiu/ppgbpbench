@@ -1,0 +1,7 @@
+{
+  "schema": "ppgbpbench.partial-calibration-statistics-provenance.v1",
+  "source_summary_sha256": "f57d75bfe3fd1b654538936e892923483080c4a6468927db9293705efe95412c",
+  "extracted_aggregate_sha256": "daf90077a8d9cdcef5413c903f7ed9a52ad2b117650227f3542ef126dbe0a2b1",
+  "ast_identical_nodes": ["COUNTS", "KS", "METHODS", "TARGETS", "paired_bootstrap", "require", "stats"],
+  "scope": "Statistical core only; original source, raw inputs and private-run orchestration are not included."
+}

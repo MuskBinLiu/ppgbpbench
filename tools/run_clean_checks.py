@@ -9,6 +9,7 @@ GROUPS=[
  ('latency',['test_latency']),('source_v3',['test_v3']),
  ('historical_source_patient',['test_patient_cluster_statistics','test_identity_subset','test_historical_analysis_guards']),
  ('calibration_statistics',['test_calibration_statistics']),
+ ('calibration_statistics_partial',['test_aggregate']),
  ('source_statistics_v3',['test_v3_statistics'])]
 HELPS=[('core','canonical_manifest.py',['--help']),('core','validate_manifests.py',['--help']),
  ('core','run_ft_prepost.py',['--help']),('core','audit_prepost_run.py',['--help']),
