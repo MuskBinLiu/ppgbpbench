@@ -8,6 +8,8 @@ The package includes protocol construction, matched ResNet personalization evalu
 
 The partial matched-calibration statistics core and synthetic tests are in `code/calibration_statistics_partial/`. The core performs participant-weighted summaries and paired bootstrap calculations on metrics already independently audited by the caller. It does not run or audit models, match or verify windows, or establish a complete 13-model analysis; its limitations and input requirements are described in that directory. The earlier all-13 analyzer does not handle the separately recovered FEDformer output and should not be treated as an implementation of the eventual complete analysis.
 
+The scripts in `code/prepared_time_group/` and `code/ewc_history_audit/` support the timestamp-group sensitivity check and historical EWC log audit. Timestamp groups are proxies, not verified measurement sessions or cuff events. Restricted inputs are not included, and the coefficient used in the historical EWC runs cannot be established from the available logs.
+
 The historical C86 ResNet calibration replay and D18 development selection were completed. The separate all-13 calibration synthesis requires complete audited outputs before any results can be reported. Historical DANN is an offline retrospective condition with target-input and target-label selection limitations; it should not be interpreted as a deployment-ready, target-label-free experiment. See `protocol_status.json` for a dated progress snapshot.
 
 ## Inputs and access
@@ -18,7 +20,7 @@ Execution of historical analyses requires the exact authorized inputs, configura
 
 ## Checks
 
-With Python, NumPy, pandas and PyYAML installed, run `python tools/verify_candidate.py` followed by `python tools/run_clean_checks.py`. PyTorch is needed for the neural-network unit tests; checks may be skipped when it is absent. The checks use synthetic fixtures and do not verify scientific outputs or dataset access. Additional analysis scripts are hash-inventoried; their `--help` or syntax check does not establish numerical validity.
+The inventory verifier `tools/verify_candidate.py` applies only to the earlier, unmodified candidate and reports changed or additional files in this checkout; its historical receipt does not validate subsequent changes. With Python, NumPy, pandas and PyYAML installed, `python tools/run_clean_checks.py` runs the earlier synthetic checks; PyTorch-dependent checks may be skipped if PyTorch is absent. Run `python -m unittest discover -s code/prepared_time_group -p test_audit.py` and `python -m unittest discover -s code/ewc_history_audit -p test_audit.py` for the two newer audits. These tests use synthetic fixtures and do not verify scientific results, dataset access or historical provenance.
 
 ## License and reproducibility limitations
 
