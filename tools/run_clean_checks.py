@@ -10,6 +10,9 @@ GROUPS=[
  ('historical_source_patient',['test_patient_cluster_statistics','test_identity_subset','test_historical_analysis_guards']),
  ('calibration_statistics',['test_calibration_statistics']),
  ('calibration_statistics_partial',['test_aggregate']),
+ ('calibration_statistics_complete',['test_merge_tables','test_verify_fedformer']),
+ ('adaptation_loss_ratios',['test_loss_ratios']),
+ ('prepared_time_group',['test_audit']),('ewc_history_audit',['test_audit']),
  ('source_statistics_v3',['test_v3_statistics'])]
 HELPS=[('core','canonical_manifest.py',['--help']),('core','validate_manifests.py',['--help']),
  ('core','run_ft_prepost.py',['--help']),('core','audit_prepost_run.py',['--help']),
@@ -23,11 +26,14 @@ HELPS=[('core','canonical_manifest.py',['--help']),('core','validate_manifests.p
  ('calibration_statistics','analyze_calibration_full.py',['--help']),
  ('source_statistics_v3','export_v3_reference_cpu.py',['--help']),
  ('source_statistics_v3','analyze_source12_v3.py',['--help']),
- ('portable','configure_paths.py',['--self-test'])]
+ ('portable','configure_paths.py',['--self-test']),
+ ('calibration_statistics_complete','merge_tables.py',['--help']),
+ ('calibration_statistics_complete','verify_fedformer.py',['--help']),
+ ('adaptation_loss_ratios','loss_ratios.py',['--help'])]
 def main():
  report={'status':'passed','real_data_GPU_network_access_requested':False,'tests':[],'smokes':[],'local_python':sys.version}
  with tempfile.TemporaryDirectory(prefix='ppgbp_candidate_clean_') as tmp:
-  clean=Path(tmp)/'candidate';shutil.copytree(ROOT,clean,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+  clean=Path(tmp)/'candidate';shutil.copytree(ROOT,clean,ignore=shutil.ignore_patterns('.git','__pycache__','*.pyc'))
   env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1');env.pop('PYTHONPATH',None)
   for group,modules in GROUPS:
    cwd=clean/'code'/group

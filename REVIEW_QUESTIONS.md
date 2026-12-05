@@ -5,4 +5,4 @@
 - Review sanitized templates and provenance transformations against the intended release scope.
 - Verify the intended repository identity, access, public visibility and exact published commit after any authorized publication.
 - Protect participant identifiers, labels, predictions, waveforms and credentials; these are excluded from this candidate.
-- The 12-model calibration job remains in progress; do not represent partial fits as a complete model result or completed all-13 synthesis.
+- For the complete calibration comparison, distinguish the original ResNet replay, the additional native runs and the FEDformer result derived from verified recovered and newly completed fits. Coarse aggregate comparisons alone cannot certify the identity of the underlying windows.

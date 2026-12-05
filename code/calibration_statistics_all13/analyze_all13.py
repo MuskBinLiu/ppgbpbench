@@ -155,10 +155,11 @@ def expected_plan(queue, row, subjects, keys, remote_package, local_package):
     implementation['configs/' + row['calibration_config']] = row['calibration_config_sha256']
     paths = {kind: {'path': str(bundle / 'configs' / row[kind]), 'sha256': row[kind + '_sha256'], 'manifest_relative_path': row[kind]}
              for kind in ['calibration_config', 'saved_source_config']}
+    pilot_subject = queue['pilot']['subject']
     pilot = [queue['python'], str(bundle / 'run_calibration_ft.py'), '--repo', str(PurePosixPath(queue['source_stage']) / 'code_snapshot'),
              '--manifest-dir', queue['manifest_dir'], '--config', paths['calibration_config']['path'], '--checkpoint', row['checkpoint_path'],
-             '--output-dir', str(root / 'models' / key / 'pilot'), '--run-id', 'technical_' + key + '_D18_38352_k1k3_cap2',
-             '--cohort', 'D18', '--subjects', '38352', '--ks', '1', '3', '--epoch-cap', '2', '--pilot', '--device', 'cuda:0',
+             '--output-dir', str(root / 'models' / key / 'pilot'), '--run-id', 'technical_' + key + '_D18_' + pilot_subject + '_k1k3_cap2',
+             '--cohort', 'D18', '--subjects', pilot_subject, '--ks', '1', '3', '--epoch-cap', '2', '--pilot', '--device', 'cuda:0',
              '--optimization-seed', '42', '--construction-seed', '42', '--inference-seed', '42']
     unit = {'unit_id': 'job00_unit000', 'subjects': subjects, 'native_shard_index': 0, 'native_shard_count': 1,
             'run_dir': str(output / 'job_00/job00_unit000'), 'run_id': 'c86_v2_' + key + '_s42_job00_unit000', 'expected_fit_keys': [list(v) for v in keys]}

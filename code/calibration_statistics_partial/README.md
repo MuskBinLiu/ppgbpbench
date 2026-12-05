@@ -15,8 +15,8 @@ The caller must protect any inputs used to run it.
 
 No recordings, labels, participant identities, predictions, checkpoints or
 manifest are supplied. The package does not reproduce all 25 architectures
-or the complete 13-model calibration analysis. Unfinished experiments and
-methods are not established by this directory. The synthetic tests verify
+on its own. The [completed calibration analysis](../calibration_statistics_complete/README.md)
+uses these per-model aggregates to construct the two manuscript tables. The synthetic tests verify
 the mathematical calculation and selected input validation; they do not
 establish the validity of protected data, model outputs, or published results.
 

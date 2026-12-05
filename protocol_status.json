@@ -1,16 +1,21 @@
 {
-  "as_of_utc": "2026-12-01T07:03:51Z",
-  "scope": "Observed progress snapshot, not a guarantee of current run state or completed all-model results.",
-  "c86_resnet": "354 fits completed and audited",
-  "d18_development_search": "completed; E68 evaluation is not claimed here",
-  "c86_remaining_twelve": {
-    "audited_models": 5,
-    "completed_fits_including_partial_fedformer": 1856,
-    "planned_fits": 4248,
-    "current_model": "FEDformer",
-    "current_model_completed_fits": 86,
-    "all13_synthesis": "not complete"
+  "as_of_date": "2026-12-05",
+  "matched_calibration": {
+    "status": "complete",
+    "models": 13,
+    "fits_per_model": 354,
+    "total_fits": 4602,
+    "remaining_date_model_budget_rows": 78,
+    "fixed_test_model_budget_rows": 65,
+    "fixed_test_participants": 45,
+    "fixed_test_windows_per_budget": 26224,
+    "fedformer": {
+      "audited_recovered_fits": 276,
+      "newly_completed_fits": 78,
+      "original_interrupted_run_status_preserved": true
+    },
+    "scope": "VitalDB-initialized full fine-tuning, personal mean and frozen source; one optimization seed per model."
   },
-  "repository": "https://github.com/MuskBinLiu/ppgbpbench",
-  "package_scope": "Evaluation protocols and analysis tools; external implementations, data and checkpoints are separately required."
+  "adaptation": "Selection on 18 development participants was completed. The separate held-out comparison of four adaptation methods is outside this calibration result.",
+  "package_scope": "Evaluation protocols and analysis tools. External implementations, protected data and checkpoints require separate access."
 }
