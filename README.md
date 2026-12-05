@@ -10,7 +10,7 @@ The completed analysis combines the separately audited original ResNet replay wi
 
 The scripts in `code/prepared_time_group/` and `code/ewc_history_audit/` support the timestamp-group sensitivity check and historical EWC log audit. Timestamp groups are proxies, not verified measurement sessions or cuff events. Restricted inputs are not included, and the coefficient used in the historical EWC runs cannot be established from the available logs.
 
-The [adaptation loss-ratio analysis](code/adaptation_loss_ratios/) calculates each fit's coefficient-weighted penalty relative to its task loss and summarizes the ratios separately by method and fit stage for Reviewer 1, Comment 6.
+The [held-out E68 aggregation code](code/e68_aggregate/) provides paired participant-bootstrap estimates from independently audited inputs. Its availability does not itself establish a completed or independently reproduced evaluation. The [adaptation loss-ratio analysis](code/adaptation_loss_ratios/) calculates each fit's coefficient-weighted penalty relative to its task loss and summarizes the ratios separately by method and fit stage for Reviewer 1, Comment 6.
 
 The historical ResNet calibration replay and the 18-participant adaptation development selection were completed. The 13-model calibration results concern full fine-tuning from VitalDB weights. Historical DANN used offline target inputs and target-label selection. The separate held-out evaluation of four ResNet adaptation methods is outside this calibration analysis. See `protocol_status.json` for the scope of the reported results.
 
@@ -22,7 +22,7 @@ Execution of historical analyses requires the exact authorized inputs, configura
 
 ## Checks
 
-With Python, NumPy, pandas and PyYAML installed, `python tools/run_clean_checks.py` exercises the protocol, statistics and recovery implementations on synthetic inputs. It also runs the adaptation loss-ratio unit tests and command-line help checks. Install CPU PyTorch to exercise the optional CPU optimization tests. Run `python code/adaptation_loss_ratios/loss_ratios.py --help` for the expected inputs to the method- and stage-level summary. The [calibration provenance](code/calibration_statistics_complete/README.md) records the independent comparison against the tables used in the manuscript. The historical inventory `candidate_manifest.json`, its verifier `tools/verify_candidate.py`, and `validation/clean_validation.json` describe the earlier package. They do not certify this update.
+With Python, NumPy, pandas and PyYAML installed, `python tools/run_clean_checks.py` exercises the protocol, statistics and recovery implementations on synthetic inputs. It also runs the adaptation loss-ratio unit tests and command-line help checks. Install CPU PyTorch to exercise the optional CPU optimization tests. Run `python code/adaptation_loss_ratios/loss_ratios.py --help` for the expected inputs to the method- and stage-level summary. The [calibration provenance](code/calibration_statistics_complete/README.md) records the independent comparison against the tables used in the manuscript. Run `python tools/verify_candidate.py` to verify the current package inventory and Python syntax. The earlier `validation/clean_validation.json` is retained as historical evidence and does not certify this update.
 
 ## License and reproducibility limitations
 

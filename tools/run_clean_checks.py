@@ -12,6 +12,7 @@ GROUPS=[
  ('calibration_statistics_partial',['test_aggregate']),
  ('calibration_statistics_complete',['test_merge_tables','test_verify_fedformer']),
  ('adaptation_loss_ratios',['test_loss_ratios']),
+ ('e68_aggregate',['test_e68_aggregate']),
  ('prepared_time_group',['test_audit']),('ewc_history_audit',['test_audit']),
  ('source_statistics_v3',['test_v3_statistics'])]
 HELPS=[('core','canonical_manifest.py',['--help']),('core','validate_manifests.py',['--help']),
@@ -29,7 +30,8 @@ HELPS=[('core','canonical_manifest.py',['--help']),('core','validate_manifests.p
  ('portable','configure_paths.py',['--self-test']),
  ('calibration_statistics_complete','merge_tables.py',['--help']),
  ('calibration_statistics_complete','verify_fedformer.py',['--help']),
- ('adaptation_loss_ratios','loss_ratios.py',['--help'])]
+ ('adaptation_loss_ratios','loss_ratios.py',['--help']),
+ ('e68_aggregate','e68_aggregate.py',['--help'])]
 def main():
  report={'status':'passed','real_data_GPU_network_access_requested':False,'tests':[],'smokes':[],'local_python':sys.version}
  with tempfile.TemporaryDirectory(prefix='ppgbp_candidate_clean_') as tmp:
