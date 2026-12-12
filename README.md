@@ -31,7 +31,7 @@ The best-performing calibration method varied with the amount of personal histor
 
 ## Quick start
 
-Clone the repository and run the examples from its root with Python 3.11. Both run on CPU using the group summaries included here.
+Clone the repository and run the examples from its root with Python 3.11. All three run on CPU. The first two use the included group summaries. The third downloads public VitalDB waveforms to a separate local directory.
 
 ```sh
 git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
@@ -50,6 +50,8 @@ python examples/rank_transfer/reproduce.py
 ```sh
 python code/calibration_statistics_complete/merge_tables.py --output ../ppgbp_calibration_tables examples/matched_calibration/model_estimates.json
 ```
+
+**3. Train a small model from public VitalDB waveforms.** The [PPG-only baseline](examples/vitaldb_baseline/README.md) prepares paired PPG and arterial-pressure windows, splits by patient, fits a ridge regression on CPU, and compares it with a training-mean reference on held-out patients. The guide includes commands, the local run's results, and the distinction from the paper's architecture comparisons.
 
 To explore the longitudinal error calculation, run the synthetic two-participant example below. Its test checks that weighting each observed participant-date equally gives 4 mmHg, while weighting each participant equally gives 3 mmHg.
 

@@ -441,6 +441,36 @@
       "sha256": "521ee25fb00e5e884b0165468badeadb1a9d1693fa41ffbd9411d4240abfad62"
     },
     {
+      "path": "examples/vitaldb_baseline/prepare.py",
+      "bytes": 14173,
+      "sha256": "166adcaf49b1530b46566534b48cf6bb5f5d235d7dbe24f0ab2e67606b761de5"
+    },
+    {
+      "path": "examples/vitaldb_baseline/README.md",
+      "bytes": 5837,
+      "sha256": "8a2002d49ae52390ea338f8adff5694ad2bb6f26c8559350213509390e324ade"
+    },
+    {
+      "path": "examples/vitaldb_baseline/summary.json",
+      "bytes": 642,
+      "sha256": "c25aa5b8efe2511c957eec8519cf903a9f45163c75fb89ddd446c829766f8536"
+    },
+    {
+      "path": "examples/vitaldb_baseline/test_prepare.py",
+      "bytes": 4538,
+      "sha256": "4deb61794fb613ff0e627a6685af601c049f85992e5edc06e2dfb58c76e33b2f"
+    },
+    {
+      "path": "examples/vitaldb_baseline/test_train.py",
+      "bytes": 5839,
+      "sha256": "892e1c2fd031242bd5d81d7581c103afaa98412bdc2799240196e3e9f35b7a70"
+    },
+    {
+      "path": "examples/vitaldb_baseline/train.py",
+      "bytes": 8242,
+      "sha256": "1b18a1c7ccdb1cefa3d8d8e53e9fa8877be01ea2c4796ad371b42ac9b8e15fc1"
+    },
+    {
       "path": "LICENSE",
       "bytes": 1081,
       "sha256": "9d6d605d509f6788d9945ea7407776c3e9e35af09bd69b7a7ecff4159f34e519"
@@ -477,8 +507,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7179,
-      "sha256": "8e2de80840b1cae3c8e3e2ff47694e76066a6990570d210301bf3d8bf82da2df"
+      "bytes": 7676,
+      "sha256": "5c3911db1771673689c77503934e913fe85b56278c2b4f17aa34d856c7f21e53"
     },
     {
       "path": "REVIEW_QUESTIONS.md",

@@ -1,0 +1,40 @@
+{
+  "cohort": {
+    "patients": 36,
+    "cases": 36,
+    "windows": 684
+  },
+  "splits": {
+    "train": {
+      "patients": 24,
+      "cases": 24,
+      "windows": 453
+    },
+    "validation": {
+      "patients": 6,
+      "cases": 6,
+      "windows": 114
+    },
+    "test": {
+      "patients": 6,
+      "cases": 6,
+      "windows": 117
+    }
+  },
+  "patient_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "selected_alpha": 10,
+  "test_patient_macro_mae_mmhg": {
+    "ridge": {
+      "SBP": 21.84,
+      "DBP": 13.73
+    },
+    "training_mean": {
+      "SBP": 23.09,
+      "DBP": 14.38
+    }
+  }
+}
