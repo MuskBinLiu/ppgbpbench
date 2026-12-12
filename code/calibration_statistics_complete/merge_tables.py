@@ -87,12 +87,17 @@ def index_estimates(rows):
             if abs(delta - value[0]) > 1e-10:
                 raise ValueError("Paired estimate differs from the difference of method means")
         if protocol == "fixed22plus" and k == 21:
+            # Both test sets start at date 22 at this budget. Their random
+            # draws use different seeds, so only the point estimates must match.
             if abs(value[0] - cells[model, "remaining_dates", k, target, name][0]) > 1e-10:
                 raise ValueError("The two protocols use the same test set at k=21")
     return cells
 
 
 def direction_counts(cells, protocol, budgets):
+    # Count model–budget comparisons for the Mean endpoint (mmHg). Negative
+    # fine-tuning minus personal mean favors fine-tuning. A percentile bound
+    # exactly at zero belongs to the "includes zero" count.
     rows = [cells[model, protocol, k, "Mean", CONTRASTS[0]] for k in budgets for model in MODELS]
     points, lows, highs = zip(*rows)
     return {
@@ -133,6 +138,8 @@ def write_tables(cells, output):
             # Every budget in this table is evaluated on the same 45 participants
             # and windows from recorded date 22 onward.
             writer = csv.writer(stream)
+            # The fixed-test table shows intervals for each predictor and for
+            # fine-tuning versus each baseline, in a stable manuscript order.
             names = METHODS + CONTRASTS[:2]
             columns = [name.replace(" minus ", "_minus_") + "_" + stat + "_mmHg"
                        for name in names for stat in MEASURES]

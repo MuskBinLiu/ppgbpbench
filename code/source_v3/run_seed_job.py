@@ -42,6 +42,8 @@ def train(stage, queue, job):
     from training.train import run_training
     started = time.perf_counter()
     history = run_training(config, resume_path=None)
+    # Confirm the saved weights belong to the epoch selected by validation
+    # MAE. The separate score command reads this decision before opening test data.
     checkpoint = torch.load(output / 'best.pt', map_location='cpu', weights_only=False)
     epoch, metric = selected_epoch(history['val_mean_mae'])
     require(checkpoint['epoch'] == epoch and math.isclose(checkpoint['best_metric'], metric, rel_tol=0, abs_tol=1e-8), 'Selected checkpoint differs from validation-only history')
@@ -73,6 +75,8 @@ def score(stage, queue, job):
     from data.collate import collate_bp_samples
     params = dict(config['dataset']['params'], split='test')
     dataset = build_patient_dataset(params)
+    # Use every fourth window in the new patient-held-out partition's order.
+    # Running each model and seed on these same indices makes scores comparable.
     indices = range(0, len(dataset), 4)
     require(len(indices) == preflight['test_subset']['windows'], 'New test stride4 count differs')
     loader = DataLoader(Subset(dataset, indices), batch_size=config['evaluation']['batch_size'], shuffle=False,
@@ -82,6 +86,8 @@ def score(stage, queue, job):
     require(checkpoint['config'] == config, 'Scored checkpoint contains another config')
     model.load_state_dict(checkpoint['model_state_dict'], strict=True);model.eval()
     patient_errors, case_ids = {}, set()
+    # The two columns are SBP and DBP. Keep sums over all windows and a
+    # separate count and absolute-error sums per patient for equal-patient MAE.
     totals = np.zeros((3, 2), dtype=np.float64);key_hash = hashlib.sha256();n = offset = 0
     path = output / 'source_test_predictions.csv.gz'
     with gzip.open(path, 'xt', encoding='utf-8', newline='') as handle, torch.inference_mode():
@@ -97,11 +103,15 @@ def score(stage, queue, job):
                 patient, case = str(meta['patient_id']), str(meta['caseid']);case_ids.add(case)
                 identity = [(offset + i) * 4, int(meta['legacy_global_row']), patient, case, meta['window_uid'], str(meta.get('window_id', '')), *target[i].tolist()]
                 writer.writerow(identity + prediction[i].tolist())
+                # Hash identities and reference labels independently of predictions.
+                # All 12 fits should see an identical scoring stream.
                 key_hash.update((json.dumps(identity, separators=(',', ':')) + '\n').encode())
                 count, a, b = patient_errors.get(patient, (0, 0., 0.))
                 patient_errors[patient] = (count + 1, a + abs(error[i, 0]), b + abs(error[i, 1]))
             offset += len(prediction);n += len(prediction)
     require(n == preflight['test_subset']['windows'] and len(patient_errors) == preflight['test_subset']['patients'], 'Actual new patient test cohort differs')
+    # First divide each patient's error sums by that patient's window count.
+    # Averaging these rows gives each person one vote, even with multiple cases.
     patient_means = np.asarray([[a / count, b / count] for count, a, b in patient_errors.values()]);bias = totals[1] / n
     stats = {'window_weighted_mae': (totals[0] / n).tolist(), 'window_weighted_bias': bias.tolist(),
         'window_weighted_rmse': np.sqrt(totals[2] / n).tolist(), 'window_weighted_error_sd_ddof1': np.sqrt((totals[2] - n * bias ** 2) / (n - 1)).tolist(),

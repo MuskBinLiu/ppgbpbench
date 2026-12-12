@@ -42,6 +42,8 @@ def integer_identity(value):
 
 
 def clinical_mapping(path, expected_sha=None):
+    # A caseid identifies one operation. More than one caseid may map to the
+    # same clinical subjectid when the patient returns for another operation.
     if expected_sha is not None:
         require(sha(path) == expected_sha, 'Official clinical CSV differs')
     result = {}
@@ -72,6 +74,8 @@ def partition_patients(patients, seed=42):
 
 
 def identity_rows(clinical, audit):
+    # In these historical window files, "subject_id" actually held a caseid.
+    # Recover the clinical patient for every used case before splitting.
     require(audit['prepared_subject_id_matches_caseid_for_every_window'] is True, 'Legacy case identity not authenticated')
     result, used = [], set()
     for split in PARTITIONS:
@@ -93,6 +97,8 @@ def materialize(clinical_path, audit_path, output, expected_clinical_sha=CLINICA
     clinical, audit = clinical_mapping(clinical_path, expected_clinical_sha), read(audit_path)
     require(audit['clinical_csv_sha256'] == sha(clinical_path), 'Legacy audit refers to another clinical map')
     cases = identity_rows(clinical, audit)
+    # Assign patients once and look up that assignment for each of their cases.
+    # A patient with more windows or more operations gets one place in the draw.
     assignment = partition_patients([r['patient_id'] for r in cases])
     require(len(assignment) == 3203, 'Used cohort must contain3203 true clinical patients')
     summary = {}

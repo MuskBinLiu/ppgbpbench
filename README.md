@@ -6,7 +6,7 @@ Bin Liu · Jiarong Chen · Min Wang · Wenqi Shi · Siufung Sze · Cheng Chen ·
 
 Accepted for publication in *Sensors*.
 
-[Benchmark](#benchmark) · [Quick start](#quick-start) · [Data and code](#data-and-code) · [Citation](#citation)
+[Benchmark](#benchmark) · [Quick start](#quick-start) · [Data and code](#data-and-code) · [中文代码导读](docs/code-guide.zh-CN.md) · [Citation](#citation)
 
 How should we choose a model that estimates blood pressure from a photoplethysmogram (PPG)? PPGBP-Bench compares **25 model implementations** on VitalDB and four external datasets to see how model rankings change with the error metric and the population. In a separate longitudinal cohort of **86 ring wearers**, it asks how much personal data a model needs for calibration and what it retains as new measurements arrive.
 

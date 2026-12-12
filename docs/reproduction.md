@@ -16,6 +16,8 @@ The [loss-ratio analysis](../code/adaptation_loss_ratios/) summarizes each fit's
 
 ## Inputs and checks
 
+For a worked introduction to the array dimensions, weighting schemes and paired resampling, see the [Chinese code walkthrough](code-guide.zh-CN.md). Archived run manifests identify exact script and input bytes. For a replay that checks those historical files, use the versions recorded by that run. The [public code before the explanatory annotations](https://github.com/MuskBinLiu/ppgbpbench/tree/8f8b61dec5af4ec595d41276e36a63af14b48b23/code) is available for comparison.
+
 Historical execution requires authorized inputs, configurations, manifests, and model implementations at the recorded versions. The [implementation inventory](../prerequisites/implementation_snapshot_files.json) identifies 191 external files by path and hash. These files and their checkpoints must be obtained under their original terms. The [templates](../templates/) illustrate configuration and path conventions. The final matched-calibration tables can be assembled from audited aggregate estimates without raw waveforms or checkpoints.
 
 From a clean checkout, run `python tools/verify_candidate.py` to verify the release inventory, file hashes, and Python syntax. Keep virtual environments and generated analysis files outside the checkout when running that integrity check. [Protocol status](../protocol_status.json) records coverage, and [the validation record](../validation/clean_validation.json) describes the package version on which those checks were run.

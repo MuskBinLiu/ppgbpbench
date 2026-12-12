@@ -19,6 +19,8 @@ def require(condition, message):
         raise ValueError(message)
 
 def weights(n, stream):
+    # Each row is one bootstrap sample. Column j counts how often participant j was drawn.
+    # Repeated draws of a participant carry all of that person's dates and methods together.
     require(n > 0, 'Empty bootstrap cohort')
     return np.random.default_rng(np.random.SeedSequence([SEED, stream])).multinomial(n, np.full(n, 1.0 / n), size=B)
 
@@ -28,6 +30,9 @@ def estimate_cluster(numerators, denominators, draws):
     d = np.asarray(denominators, dtype=float)
     require(x.ndim == 2 and d.shape == (len(x),) and draws.shape[1] == len(x), 'Bootstrap shape mismatch')
     require(np.isfinite(x).all() and np.isfinite(d).all() and np.all(d > 0), 'Invalid participant-cluster totals')
+    # x has one row per participant and one column per endpoint (SBP, DBP, Mean).
+    # d gives the contribution of that participant to the denominator. Multiplying
+    # both arrays by the same counts preserves the ratio within each bootstrap sample.
     return x.sum(axis=0) / d.sum(), (draws @ x) / (draws @ d)[:, None]
 
 def summary_rows(point, replicates, context):
@@ -49,11 +54,14 @@ def calculate(metrics):
             require(len(keyed) == len(selected) == len(ids) * len(methods), 'Calibration participant/method matrix incomplete')
             if protocol == 'fixed22plus':
                 require(ids == fixed_ids and k != 30, 'Fixed22+ participants changed/k30 included')
+                # Every budget on the fixed test set has the same ordered patients. Reusing
+                # their draws pairs the estimates across both budgets and methods.
                 if fixed_draw is None:
                     fixed_draw = weights(len(ids), 220045)
                     draw_store['fixed22plus'] = fixed_draw
                 draw = fixed_draw
             else:
+                # Eligibility on remaining dates can change with k. Each budget gets its own draw stream.
                 draw = weights(len(ids), 100000 + k)
                 draw_store['remaining_k' + str(k)] = draw
             computed = {}
@@ -68,8 +76,12 @@ def calculate(metrics):
                 summaries += summary_rows(point, reps, context)
                 if protocol == 'fixed22plus':
                     fixed_samples[(k, method)] = (point, reps)
+            # Subtract corresponding bootstrap estimates first. Their percentiles give
+            # the interval for the paired difference, including the covariance of the methods.
             for a, b in itertools.combinations(methods, 2):
                 paired += summary_rows(computed[a][0] - computed[b][0], computed[a][1] - computed[b][1], dict(task='calibration', protocol=protocol, phase='post_calibration', aggregation='participant_equal', k=k, contrast=a + '_minus_' + b, n_participants=len(ids), n_test=n_test))
+    # Compare budgets only on the fixed test cohort. A negative high-minus-low
+    # MAE means the larger calibration budget had lower error.
     for low, high in itertools.combinations(FIXED_KS, 2):
         for method in list(METHODS) + ['frozen_source', 'personal_mean']:
             a, b = fixed_samples[(high, method)], fixed_samples[(low, method)]
@@ -106,6 +118,8 @@ def calculate(metrics):
                 participant_sum.append(np.asarray([[r[t] for t in TARGETS] for r in rows]).sum(axis=0))
                 n_dates.append(len(days))
             sums, counts = np.asarray(participant_sum), np.asarray(n_dates)
+            # A date-equal mean divides summed daily errors by the total observed dates.
+            # A participant-equal mean first averages each person's dates, then counts that person once.
             for aggregation in ('participant_date_equal', 'participant_equal'):
                 numerator, denominator = (sums, counts) if aggregation == 'participant_date_equal' else (sums / counts[:, None], np.ones(len(ids)))
                 point, reps = estimate_cluster(numerator, denominator, draw)
@@ -116,6 +130,8 @@ def calculate(metrics):
         for aggregation, data in computed.items():
             for a, b in itertools.combinations(methods, 2):
                 paired += summary_rows(data[a][0] - data[b][0], data[a][1] - data[b][1], dict(task='continual', protocol='rq4_prepost', phase=phase, aggregation=aggregation, contrast=a + '_minus_' + b, n_participants=len(ids), n_dates=len(expected_days)))
+    # Use matched dates for both changes. Post minus pre measures the immediate change.
+    # Final retention minus post measures the change in error on those dates after further updates.
     for method in METHODS:
         for aggregation in ('participant_date_equal', 'participant_equal'):
             for later, earlier in (('post_update', 'pre_update'), ('retention_final', 'post_update')):
@@ -204,6 +220,7 @@ def main():
     parser.add_argument('--fit-ratios', type=Path, help='Optional independently audited per-fit ratios CSV')
     args = parser.parse_args()
     try:
+        # The draw matrices index individual participants. Keep only cohort-level results in the CLI output.
         summary, paired, budgets, phases, _, omitted = calculate(load_metrics(args.metrics))
         ratios = aggregate_penalties(load_ratios(args.fit_ratios)) if args.fit_ratios else []
         result = {'schema': 'ppgbpbench.e68-aggregate-arithmetic.v1',

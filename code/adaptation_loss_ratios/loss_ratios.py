@@ -35,6 +35,9 @@ def penalty_units(path, run, completed):
             require(len(rows) == run['config']['training']['epochs'], 'k1 fixed epoch cap changed')
         else:
             require(1 <= len(rows) <= run['config']['training']['epochs'], 'Prefix validation fit exceeded its frozen epoch budget')
+        # In order: prediction loss, raw penalty, coefficient-weighted penalty,
+        # and the total objective. Each accumulator covers all training examples
+        # seen across the epochs of this fit.
         totals = np.zeros(4, dtype=np.float64)
         count = 0
         for r in rows:
@@ -49,6 +52,8 @@ def penalty_units(path, run, completed):
             require(np.isclose(values[0] + values[2], values[3], rtol=2e-5, atol=1e-5) and np.isclose(coefficient * values[1], values[2], rtol=2e-5, atol=1e-5), 'Objective decomposition/coefficient changed')
             totals += values
             count += n
+            # Divide accumulated sums only after counting this epoch. Averaging
+            # epoch-level ratios would give small and large task losses equal weight.
             ratio = float(totals[2] / totals[0]) if totals[0] else None
             declared = r['fit_cumulative_weighted_to_task_ratio']
             require(declared is None if ratio is None else declared is not None and math.isclose(declared, ratio, rel_tol=1e-12, abs_tol=1e-12), 'Cumulative weighted/task ratio disagrees')
@@ -84,6 +89,8 @@ def aggregate_penalties(penalties):
     output = []
     for (task, method, stage), group in sorted(groups.items()):
         values = group['values']
+        # Each defined ratio contributes one fit to these quartiles. A zero total
+        # task loss gives an undefined ratio; its fit stays in the coverage count.
         q = np.quantile(values, [.25, .5, .75]) if values else [None, None, None]
         output.append({'task': task, 'method': method, 'fit_stage': stage, 'fit_units': group['total'],
                        'nonmissing_fit_units': len(values), 'undefined_ratios': group['total'] - len(values),

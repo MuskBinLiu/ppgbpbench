@@ -269,6 +269,8 @@ def main():
                             'selected_state_sha256': state_digest(engine.model), 'declaration': engine.declaration(),
                             'state_changes': engine.audit_changes(before),
                             'fit_cumulative_weighted_to_task_ratio': cumulative_penalty / cumulative_task if cumulative_task else None}
+                # Calibration fits start fresh at each k (number of recorded dates). Both
+                # test protocols below reuse that fit, so a change in test coverage does not retrain it.
                 if config['task'] == 'calibration':
                     frozen_model = construct(False, args.optimization_seed)
                     source_predictions = predict(frozen_model, [row['window_uid'] for row in rows])
@@ -289,6 +291,8 @@ def main():
                         record = fit(engine, fitting, validation, seed, epochs, 'k' + str(k))
                         learned = predict(engine.model, test)
                         learned_map = {uid: learned[i] for i, uid in enumerate(test)}
+                        # The personal-mean baseline uses all reference labels observed in the prefix,
+                        # including validation windows. The frozen model uses only its source weights.
                         mean = reference_y[[lookup[uid] for uid in fitting + validation]].mean(axis=0)
                         record['test_protocols'] = {}
                         for protocol, membership in protocols.items():
@@ -311,6 +315,8 @@ def main():
                 else:
                     seed = int(hash_object(['optimization-seed-v1', args.optimization_seed, sid])[:8], 16)
                     engine = construct(True, seed)
+                    # Continual adaptation carries one model forward through this participant's
+                    # dates. Initial calibration, each later update, and final retention share it.
                     dates = memberships[sid]
                     calibration_dates = int(meta['protocol']['calibration_days'])
                     past_train = [dates[i]['calibration'] for i in range(1, calibration_dates + 1)]
@@ -344,6 +350,8 @@ def main():
                         if set(update) & all_test:
                             raise AssertionError('A held-out identity entered continual updating')
                         before = state_digest(engine.model)
+                        # Record the pre-update score before fitting on today's training windows.
+                        # The post-update score will use these same held-out window identities.
                         pre = predict(engine.model, test)
                         export(test, pre, config['method'], 'pre_update', 'rq4_prepost', state_seed, day_index=day_index)
                         history_mean = reference_y[[lookup[uid] for uid in seen_training]].mean(axis=0)
@@ -380,6 +388,8 @@ def main():
                         seen_training.extend(current_train)
                         processed.append((day_index, test))
                         state_seed = update_seed
+                    # Revisit each earlier test set with the final model to measure retention.
+                    # Comparing this result with its original post-update score keeps the test set fixed.
                     final_state = state_digest(engine.model)
                     for day_index, test in processed:
                         export(test, predict(engine.model, test), config['method'], 'retention_final', 'rq4_prepost', state_seed, day_index=day_index)

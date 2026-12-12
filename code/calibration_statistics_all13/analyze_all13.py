@@ -502,6 +502,9 @@ def require_shared_draws(reference_streams, reference_arrays, streams, arrays):
 def calculate_all13(metrics, models, math):
     require(list(metrics) == ALL_MODELS, 'Full13 mathematics cannot silently select a subset')
     result = {'summary': [], 'paired_method_differences': [], 'fixed_budget_differences': []}
+    # Use the first model to record the participant draws. Each subsequent
+    # model must use those same draws so differences reflect the predictions
+    # evaluated on the same people.
     shared_arrays = shared_streams = None
     for model in ALL_MODELS:
         values, arrays = math.calculate(metrics[model])

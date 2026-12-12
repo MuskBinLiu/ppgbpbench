@@ -15,10 +15,13 @@ def sha(path):
 
 def estimate(values,counts,draws,aggregation):
  """values holds per-participant sums of equally weighted date statistics."""
+ # Each row of values contains one person's summed daily errors for all three
+ # endpoints. counts gives the number of observed dates for each person.
  if aggregation=='participant_date_equal':
   point=values.sum(axis=0)/counts.sum()
   samples=values[draws].sum(axis=1)/counts[draws].sum(axis=1)[:,None]
  elif aggregation=='participant_equal':
+  # Normalize each person by their own number of dates before averaging people.
   means=values/counts[:,None]
   point=means.mean(axis=0);samples=means[draws].mean(axis=1)
  else:raise ValueError(aggregation)
@@ -47,6 +50,7 @@ def main():
   group[date]=row
  model=groups[('resnet_ft','pre_update')];keys=set(model)
  if any(set(group)!=keys for group in groups.values()):raise ValueError('Unmatched participant-date coverage')
+ # A method difference is paired only when both errors came from the same test windows.
  for key in keys:
   if len({(group[key]['n_test'],group[key]['test_keys_sha256']) for group in groups.values()})!=1:raise ValueError('Unmatched test windows')
  subjects=sorted({key[0] for key in keys});index={sid:i for i,sid in enumerate(subjects)}
@@ -58,6 +62,8 @@ def main():
   sums=np.zeros((len(subjects),len(METRICS)))
   for (sid,day),row in group.items():sums[index[sid]]+=[float(row[m]) for m in METRICS]
   values[group_key]=sums
+ # Each draw selects whole participants and reuses those indices for every method
+ # and phase, retaining dependence between repeated dates within a participant.
  rng=np.random.default_rng(SEED);draws=rng.integers(0,len(subjects),(REPLICATES,len(subjects)))
  summaries=[];contrasts=[]
  for aggregation in ('participant_date_equal','participant_equal'):

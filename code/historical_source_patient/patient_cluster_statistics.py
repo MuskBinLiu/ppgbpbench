@@ -17,6 +17,8 @@ ESTIMANDS = (
 
 
 def grouped_components(case_ids, patient_ids, n_windows, error_sum, abs_error_sum):
+    # Rows describe surgical cases; columns are SBP and DBP. Signed errors
+    # can cancel across windows; absolute errors retain every window's magnitude.
     cases = list(map(str, case_ids))
     patients = list(map(str, patient_ids))
     n = np.asarray(n_windows, dtype=np.float64)
@@ -33,6 +35,8 @@ def grouped_components(case_ids, patient_ids, n_windows, error_sum, abs_error_su
     unique = sorted(set(patients), key=lambda x: (int(x) if x.isdecimal() else 0, x))
     lookup = {p: i for i, p in enumerate(unique)}
     index = np.array([lookup[p] for p in patients])
+    # Merge cases belonging to the same patient before resampling. Keep
+    # both the case count and window count so each metric keeps its own denominator.
     count_cases = np.bincount(index, minlength=len(unique)).astype(np.float64)
     count_windows = np.bincount(index, weights=n, minlength=len(unique))
     patient_error = np.zeros((len(unique), 2))
@@ -56,6 +60,8 @@ def grouped_components(case_ids, patient_ids, n_windows, error_sum, abs_error_su
 
 
 def draw_weights(patients, draws=2000, seed=20261127):
+    # A row of weights counts how often each patient was drawn. Reusing that
+    # row for both models in a contrast keeps their patient samples paired.
     if len(patients) != len(set(patients)) or len(patients) < 2:
         raise ValueError('At least two unique patients required')
     rng = np.random.default_rng(seed)
@@ -102,6 +108,8 @@ def average_ranks(values):
         sorted_values = row[order]
         starts = np.r_[0, np.flatnonzero(sorted_values[1:] != sorted_values[:-1]) + 1]
         stops = np.r_[starts[1:], row.size]
+        # Ties share the midpoint of their one-based ranks. Compare unrounded
+        # errors so values that coincide only after display rounding remain distinct.
         for start, stop in zip(starts, stops):
             result[i, order[start:stop]] = (start + 1 + stop) / 2
     return result

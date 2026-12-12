@@ -15,6 +15,8 @@ def aggregates():
         for protocol, budgets in PROTOCOLS.items():
             for k, (people, windows) in budgets.items():
                 for target in ("SBP", "DBP", "Mean"):
+                    # Using the same errors for every model makes the intended
+                    # directions easy to check: 3 − 3 = 0 and 3 − 4 = −1 mmHg.
                     values = dict(zip(METHODS, (3.0, 3.0, 4.0)))
                     for field, names in (("method", METHODS), ("contrast", CONTRASTS)):
                         for name in names:
@@ -33,9 +35,13 @@ def aggregates():
 class TestTables(unittest.TestCase):
     def test_complete_files_order_and_zero_boundaries(self):
         rows = aggregates()
+        # The point estimate for FT minus personal mean is zero in this
+        # fixture. End its interval at zero to exercise the inclusive boundary.
         for row in rows:
             if row.get("contrast") == "finetune minus personal_mean":
                 row["ci_upper"] = 0.0
+        # Scramble the natural input order. Output tables should still list
+        # the manuscript's model order and contain every expected budget.
         cells = index_estimates(reversed(rows))
         self.assertEqual(direction_counts(cells, "remaining_dates", (1,))["point_ties"], 13)
         with tempfile.TemporaryDirectory() as tmp:
@@ -55,12 +61,17 @@ class TestTables(unittest.TestCase):
 
     def test_rejects_missing_duplicate_wrong_counts_and_invalid_intervals(self):
         rows = aggregates()
+        # Break one condition at a time: missing cell, duplicate cell,
+        # unexpected test-window coverage, or lower bound above upper bound.
         for bad in (rows[:-1], rows + rows[:1], [dict(rows[0], n_test_windows=1)] + rows[1:],
                     [dict(rows[0], ci_lower=99)] + rows[1:]):
             with self.subTest(size=len(bad)), self.assertRaises(ValueError):
                 index_estimates(bad)
 
     def test_rejects_unpaired_difference_or_changed_shared_mean(self):
+        # The stored difference must agree with its two method estimates.
+        # The personal-mean interval must also match across architectures
+        # because it uses the same reference labels and participant draws.
         for name, field, delta in (("finetune minus personal_mean", "estimate", .1),
                                    ("personal_mean", "ci_lower", .1)):
             rows = aggregates()
@@ -73,6 +84,9 @@ class TestTables(unittest.TestCase):
 
     def test_k21_requires_equal_point_estimates_even_with_consistent_contrasts(self):
         rows = aggregates()
+        # Shift the method and both of its contrasts together. Their arithmetic
+        # stays consistent, isolating the cross-protocol check: after 21 dates
+        # of calibration both protocols evaluate the same date-22-onward windows.
         for row in rows:
             if row["model"] == "mamba2" and row["k"] == 21 and row["protocol"] == "fixed22plus":
                 if row.get("method") == "finetune" or row.get("contrast", "").startswith("finetune minus"):
@@ -81,6 +95,8 @@ class TestTables(unittest.TestCase):
             index_estimates(rows)
 
     def test_original_resnet_field_names_and_paired_scope(self):
+        # The earlier ResNet output has different keys for counts and method
+        # contrasts. Normalize it only when it records the same paired design.
         data = dict(summary=[], paired_method_differences=[dict(
             aggregation="equal_participant_window_MAE", units="mmHg", resamples=2000,
             pairing="same_participant_budget_and_canonical_window_UID_labels",

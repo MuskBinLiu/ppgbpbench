@@ -77,6 +77,8 @@ def validate_preflight(path):
 
 
 def selected_complete_budget(values, maximum, patience):
+    # Reconstruct early stopping from validation history. A truncated run
+    # could otherwise look like a complete repeat with an unusually good epoch.
     require(bool(values) and 1 <= len(values) <= maximum, 'Missing/excess validation history')
     best, best_epoch, count, first_stop = math.inf, None, 0, None
     for epoch, value in enumerate(values, 1):
@@ -104,12 +106,16 @@ def patient_endpoints(counts, signed_sums, absolute_sums):
     require(np.isfinite(counts).all() and np.isfinite(signed).all() and np.isfinite(absolute).all() and (counts > 0).all(), 'Invalid patient sufficient statistics')
     require((absolute >= 0).all() and (np.abs(signed) <= absolute + 1e-7).all(), 'Signed/absolute error inconsistency')
     result = {}
+    # For each patient, abs(mean error) measures error in their mean BP.
+    # Mean(abs(error)) also counts window-level over- and underestimates that cancel.
     for metric, errors in [('patient_mean_BP_absolute_error', np.abs(signed / counts[:, None])), ('patient_macro_window_MAE', absolute / counts[:, None])]:
         result[metric] = np.column_stack([errors, errors.mean(axis=1)])
     return result
 
 
 def shared_patient_weights(patients, draws=B, seed=BOOTSTRAP_SEED):
+    # Each row gives the multiplicity of each patient in one bootstrap sample.
+    # All fits use the same patient order and draws to preserve paired comparisons.
     require(len(patients) == len(set(patients)) and len(patients) >= 2, 'Unique actual-patient units required')
     value = np.random.default_rng(seed).multinomial(len(patients), np.full(len(patients), 1 / len(patients)), size=draws)
     return value, hashlib.sha256(value.astype('<i8').tobytes()).hexdigest()
@@ -131,6 +137,8 @@ def summarize_three_fits(per_seed_patient_errors, weights):
     errors = np.asarray(per_seed_patient_errors, dtype=np.float64)
     require(errors.ndim == 3 and errors.shape[0] == 3 and errors.shape[1:] == (weights.shape[1], 3) and np.isfinite(errors).all(), 'Exactly3complete fits with common patient/components required')
     per_seed_points = errors.mean(axis=1)
+    # Keep one row per patient after averaging that patient's three fit errors.
+    # Bootstrap those rows; variation across seeds is summarized separately below.
     mean_errors = errors.mean(axis=0)
     point, ci, boot = conditional_summary(mean_errors, weights)
     return {'point': point, 'CI95': ci, 'bootstrap': boot, 'mean_patient_errors': mean_errors,

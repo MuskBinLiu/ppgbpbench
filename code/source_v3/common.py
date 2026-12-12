@@ -24,6 +24,8 @@ def packages():
 
 
 def load_campaign(stage):
+    # The queue lists the four architectures and all three optimization seeds.
+    # Its manifest identifies the exact files used in the patient-grouped rerun.
     stage = Path(stage).resolve()
     queue = read(stage / 'queue.json')
     require(sha(stage / 'package_manifest.json') == queue['package_manifest_sha256'], 'A06v3 package manifest changed')
@@ -45,6 +47,8 @@ def load_campaign(stage):
         require(sha(stage / job['config']) == job['config_sha256'], 'V3 config changed')
         config = read(stage / job['config'])
         expected = read(stage / job['base_config'])
+        # Start from the original model configuration and spell out each change
+        # for the rerun. Training and validation read different patient splits.
         expected['seed'], expected['device'] = job['optimization_seed'], 'cuda:0'
         expected['training']['auto_resume'], expected['training']['output_dir'] = False, job['output_dir']
         expected['evaluation']['final_datasets'] = []
@@ -63,6 +67,8 @@ def load_campaign(stage):
 
 
 def selected_epoch(values):
+    # Replay the training rule in chronological order. An improvement of
+    # exactly 0.005 mmHg keeps the earlier epoch because the inequality is strict.
     best, index = math.inf, None
     for epoch, value in enumerate(values, 1):
         require(math.isfinite(value), 'Nonfinite validation history')
@@ -73,6 +79,8 @@ def selected_epoch(values):
 
 
 def checked_preflight(stage, queue):
+    # Training and scoring reuse these checks only while the patient/window
+    # assignment, loader, and runtime still match the inspected experiment.
     result = read(Path(stage) / 'preflight.json')
     require(result['status'] == 'passed' and result['queue_sha256'] == sha(Path(stage) / 'queue.json') and result['package_manifest_sha256'] == queue['package_manifest_sha256'], 'Actual full V3 preflight required')
     require(result['identity_manifest_sha256'] == queue['identity_manifest_sha256'] and result['windows_manifest_sha256'] == sha(Path(queue['materialized_dir']) / 'windows_manifest.json'), 'Materialized patient data changed')

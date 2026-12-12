@@ -88,6 +88,8 @@ def main():
     expected_predictions = {}
     for step in steps:
         subject, j = step["subject_id"], int(step["day_index"])
+        # The first three recorded dates initialize the model. Update step 1
+        # therefore corresponds to recorded date 4, even if calendar dates have gaps.
         index = j + 3
         assert step["recorded_date"] == days[subject][index]
         ev = events[(subject, j)]
@@ -108,6 +110,9 @@ def main():
         if j > 1:
             prior_post = [e for e in events[(subject, j - 1)] if e["event"] == "post_update_predictions_locked"]
             assert len(prior_post) == 1 and prior_post[0]["state_sha256"] == pre["state_sha256"]
+        # Different window IDs can share a prepared measurement timestamp. Before
+        # the update, compare test times with earlier fits. After the update,
+        # include the current date’s training windows in that comparison.
         prior_times = {by_uid[key]["source_measure_utc"] for key in prior}
         post_times = prior_times | {by_uid[key]["source_measure_utc"] for key in current}
         gap = (date.fromisoformat(days[subject][index]) - date.fromisoformat(days[subject][index - 1])).days
@@ -120,6 +125,8 @@ def main():
                 result["total"] += len(test)
                 for key in test:
                     source_time = by_uid[key]["source_measure_utc"]
+                    # Count windows whose prepared timestamp is new to this patient’s fit
+                    # history. The set counts distinct groups even if several windows survive.
                     if source_time not in fit_times:
                         result["subjects"].add(subject)
                         result["steps"].add((subject, j))

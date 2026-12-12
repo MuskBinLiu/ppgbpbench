@@ -36,6 +36,8 @@ class LoRALinear(nn.Module):
     def __init__(self, base, rank, alpha):
         super().__init__()
         self.base, self.rank, self.scale = base, rank, float(alpha) / rank
+        # The correction is B(A(x)). Zero-initializing B starts from exactly the
+        # pretrained prediction while leaving the two low-rank factors trainable.
         self.lora_A = nn.Parameter(base.weight.new_empty(rank, base.in_features))
         self.lora_B = nn.Parameter(base.weight.new_zeros(base.out_features, rank))
         nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
@@ -59,6 +61,8 @@ class LoRAConv1d(nn.Module):
             parameter.requires_grad_(False)
 
     def forward(self, value):
+        # A uses the original temporal kernel and stride. B mixes the rank channels
+        # at each output time. The correction has the same shape as the frozen convolution.
         low = F.conv1d(value, self.lora_A, None, self.base.stride, self.base.padding, self.base.dilation, 1)
         return self.base(value) + self.scale * F.conv1d(low, self.lora_B)
 
@@ -161,6 +165,8 @@ class Adaptation:
         return torch.optim.AdamW([p for p in self.model.parameters() if p.requires_grad], lr=lr, weight_decay=weight_decay)
 
     def start_fit(self):
+        # Learning without Forgetting (LwF) freezes a teacher at the start of each fit. Later updates
+        # therefore use the immediately preceding state as their teacher.
         if self.method == 'lwf':
             self.teacher = copy.deepcopy(self.model).eval()
             self.teacher.zero_grad(set_to_none=True)
@@ -173,6 +179,8 @@ class Adaptation:
         task = F.l1_loss(prediction, target)
         penalty = task.new_zeros(())
         if self.method == 'ewc':
+            # Elastic Weight Consolidation (EWC) penalizes movement away from saved weights,
+            # more strongly for parameters with greater gradient sensitivity on that fit.
             parameters = dict(self.model.named_parameters())
             for reference in self.references:
                 for name, theta in reference['theta'].items():
@@ -183,6 +191,8 @@ class Adaptation:
             self.teacher.eval()
             with torch.no_grad():
                 teacher_prediction = self.teacher(inputs)
+            # For each window sum the squared SBP and DBP deviations from the teacher,
+            # then average across windows. The task loss still uses the measured pressures.
             penalty = .5 * (prediction - teacher_prediction).square().sum(dim=1).mean()
         weighted = self.coefficient * penalty
         return {'task': task, 'unweighted': penalty, 'weighted': weighted, 'total': task + weighted}
@@ -201,6 +211,8 @@ class Adaptation:
             for inputs, target in loader:
                 inputs, target = inputs.to(device), target.to(device)
                 self.model.zero_grad(set_to_none=True)
+                # Sensitivity uses gradients of batch-mean MSE. The fitting task above uses L1.
+                # Weight squared batch gradients by the number of windows before averaging.
                 mse = F.mse_loss(self.model(inputs), target, reduction='mean')
                 gradients = torch.autograd.grad(mse, [p for _, p in parameters], allow_unused=True)
                 for (name, _), gradient in zip(parameters, gradients):

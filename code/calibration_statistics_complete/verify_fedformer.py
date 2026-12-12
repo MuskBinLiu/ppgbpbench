@@ -47,6 +47,8 @@ def fit_keys(pairs):
 def check_partition(salvaged, pending, sources, expected):
     require(not salvaged & pending and salvaged | pending == expected,
             "Salvaged and pending fits differ from the canonical partition")
+    # Each fit is one participant at one calibration budget. Counting rows alone
+    # could hide a repeated fit and a missing one in the merged run.
     seen = set()
     for keys in sources:
         require(keys and not keys & seen, "Empty or overlapping source units")
@@ -60,6 +62,8 @@ def compare_rows(merged, originals, merged_id, count):
     n = 0
     for row, source in zip_longest(merged, originals):
         require(row is not None and source is not None, "Derived CSV length changed")
+        # The derived run gets its own run ID. All other CSV fields must still
+        # match the corresponding source row, including prediction and reference values.
         expected = dict(source, run_id=merged_id)
         require(list(row) == list(expected) and row == expected, "Derived CSV fields or order changed")
         n += 1
@@ -83,6 +87,8 @@ def canonical_groups(directory, plan):
             selected = {s: group["test"] for (p, s, budget), group in groups.items() if p == protocol and budget == k}
             required = COUNTS[k] if protocol == "remaining_dates" else (45, 26224)
             require((len(selected), sum(map(len, selected.values()))) == required, "Canonical test coverage differs")
+            # Every fixed-test budget must reuse the exact test windows in the same
+            # order. Equal window counts alone would miss a patient or window swap.
             if protocol == "fixed22plus":
                 baseline = {s: group["test"] for (p, s, b), group in groups.items() if p == protocol and b == 1}
                 require(selected == baseline, "Fixed test participants or ordered windows differ")
@@ -210,6 +216,8 @@ def verify(args):
     require(file_sha256(args.reference_metrics) == args.reference_sha256 and
             file_sha256(args.merged_run / "participant_k_metrics.csv") == run["output_hashes"]["participant_k_metrics.csv"],
             "Metric input changed during verification")
+    # The personal-mean baseline ignores model weights. FEDformer and the
+    # reference model must therefore reproduce it on the same participant and windows.
     compare_personal(fed, reference)
     return fed, groups
 
