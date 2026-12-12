@@ -10,7 +10,7 @@ Accepted for publication in *Sensors*.
 
 How should we choose a model that estimates blood pressure from a photoplethysmogram (PPG)? PPGBP-Bench compares **25 model implementations** on VitalDB and four external datasets to see how model rankings change with the error metric and the population. In a separate longitudinal cohort of **86 ring wearers**, it asks how much personal data a model needs for calibration and what it retains as new measurements arrive.
 
-This repository provides the evaluation protocols, analysis code, configuration templates, and synthetic tests used to study those questions.
+This repository includes the model-level scores and calibration summaries needed to reproduce two paper results, along with evaluation protocols, analysis code, configuration templates, and synthetic tests.
 
 ## Benchmark
 
@@ -31,16 +31,31 @@ The best-performing calibration method varied with the amount of personal histor
 
 ## Quick start
 
-Try the longitudinal error calculation with two synthetic participants. The example runs on CPU with Python 3.11 and NumPy.
+Clone the repository and run the examples from its root with Python 3.11. Both run on CPU using the group summaries included here.
 
 ```sh
 git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
 cd ppgbpbench
-python -m pip install numpy
-python code/e68_aggregate/test_e68_aggregate.py -v SyntheticTests.test_weighting_paired_and_shared_draws
 ```
 
-The test prints `OK` when the expected values match. One participant has an SBP error of 1 mmHg on one date. The other has errors of 3, 5, and 7 mmHg on three dates. Giving each observed participant-date equal weight yields **4 mmHg**. Averaging within each participant first gives the two people equal weight and yields **3 mmHg**.
+**1. Recompute the four cross-dataset rank correlations.** The [rank-transfer example](examples/rank_transfer/README.md) starts from 25 models’ SBP errors on five datasets. It prints Spearman’s ρ and a 95% interval for each external dataset.
+
+```sh
+python -m pip install numpy scipy
+python examples/rank_transfer/reproduce.py
+```
+
+**2. Rebuild the two 13-model calibration tables.** The [matched-calibration example](examples/matched_calibration/README.md) uses only the Python standard library. Choose a new output directory. The two CSVs contain 78 model–budget comparisons on remaining dates and 65 on a fixed test set. The example lists the SHA-256 checksums of the manuscript analysis tables.
+
+```sh
+python code/calibration_statistics_complete/merge_tables.py --output ../ppgbp_calibration_tables examples/matched_calibration/model_estimates.json
+```
+
+To explore the longitudinal error calculation, run the synthetic two-participant example below. Its test checks that weighting each observed participant-date equally gives 4 mmHg, while weighting each participant equally gives 3 mmHg.
+
+```sh
+python code/e68_aggregate/test_e68_aggregate.py -v SyntheticTests.test_weighting_paired_and_shared_draws
+```
 
 Run the full suite of synthetic tests and command-line checks with the additional dependencies below.
 

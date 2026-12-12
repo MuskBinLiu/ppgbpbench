@@ -25,6 +25,7 @@ REMAINING_HEADER = ("model", "k", "participants", "test_windows", "ft_mmHg",
 
 
 def input_rows(path):
+    """Read model-level estimates, normalizing the field names of the original ResNet run."""
     with Path(path).open(encoding="utf-8-sig") as stream:
         data = json.load(stream)
     if isinstance(data, list):
@@ -46,6 +47,7 @@ def input_rows(path):
 
 
 def index_estimates(rows):
+    """Index each estimate by model, protocol, calibration budget, endpoint and method or contrast."""
     cells = {}
     for row in rows:
         model, protocol, k, target = (row[name] for name in ("model", "protocol", "k", "target"))
@@ -66,15 +68,19 @@ def index_estimates(rows):
         if key in cells:
             raise ValueError(f"Duplicate aggregate cell {key}")
         cells[key] = value
-    # The allowed distinct keys span exactly 198 cells per model.
+    # Per model: 11 protocol/budget pairs × 3 endpoints × (3 methods + 3 paired contrasts).
     if len(cells) != len(MODELS) * 198:
         raise ValueError("Incomplete thirteen-model estimate and contrast matrix")
     for (model, protocol, k, target, name), value in cells.items():
         if name == "personal_mean":
+            # This baseline uses only a participant's past reference values.
+            # Holding the cohort and windows fixed makes it identical across models.
             reference = cells["resnet1d", protocol, k, target, name]
             if any(abs(a - b) > 1e-10 for a, b in zip(value, reference)):
                 raise ValueError("Personal-mean estimate or interval differs across models")
         if name in CONTRASTS:
+            # Paired point estimates equal the difference of the two means. The
+            # interval comes from paired resampling and must be read from its own cell.
             left, right = name.split(" minus ")
             prefix = (model, protocol, k, target)
             delta = cells[prefix + (left,)][0] - cells[prefix + (right,)][0]
@@ -105,6 +111,7 @@ def direction_counts(cells, protocol, budgets):
 
 
 def write_tables(cells, output):
+    """Write the manuscript's two Mean-MAE tables and a count of comparison directions."""
     output = Path(output)
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
@@ -113,6 +120,8 @@ def write_tables(cells, output):
         complete = Path(tmp) / "tables"
         complete.mkdir()
         with (complete / "remaining_dates.csv").open("w", encoding="utf-8", newline="") as stream:
+            # Later-date eligibility changes with k. Keep the matching group and
+            # window counts next to the estimates for each budget.
             writer = csv.writer(stream)
             writer.writerow(REMAINING_HEADER)
             for model in MODELS:
@@ -121,6 +130,8 @@ def write_tables(cells, output):
                     writer.writerow((model, k, *counts, *(cells[prefix + (m,)][0] for m in METHODS),
                                      *cells[prefix + (CONTRASTS[0],)]))
         with (complete / "fixed22plus_model_budgets.csv").open("w", encoding="utf-8", newline="") as stream:
+            # Every budget in this table is evaluated on the same 45 participants
+            # and windows from recorded date 22 onward.
             writer = csv.writer(stream)
             names = METHODS + CONTRASTS[:2]
             columns = [name.replace(" minus ", "_minus_") + "_" + stat + "_mmHg"

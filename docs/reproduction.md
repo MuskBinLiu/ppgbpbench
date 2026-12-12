@@ -1,6 +1,6 @@
 # Reproducing the analyses
 
-The public repository contains protocols, analysis code, configuration templates, and synthetic tests. Rerunning the study on its original cohorts requires access to the corresponding recordings, model implementations, and trained checkpoints. See the [project overview](../README.md) for the four evaluation tasks.
+Two analyses run directly on the included group summaries. The [rank-transfer example](../examples/rank_transfer/README.md) recomputes four correlations and their intervals from model-level SBP errors. The [matched-calibration example](../examples/matched_calibration/README.md) rebuilds the two 13-model tables from estimates and paired intervals. Going further upstream to generate the original predictions requires the corresponding recordings, implementations, and model weights. See the [project overview](../README.md) for the four evaluation tasks.
 
 ## Initial calibration
 

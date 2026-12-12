@@ -107,13 +107,13 @@
     },
     {
       "path": "code/calibration_statistics_complete/merge_tables.py",
-      "bytes": 7841,
-      "sha256": "a6beb1fd98ee1b62eeda97da0a828ce3d0f1a67eabad65f39e695e22010e8261"
+      "bytes": 8773,
+      "sha256": "fadbedd4c24dbb22a7962d917ac1310d52465180e61c239f6bffbcd4c8d6d7d4"
     },
     {
       "path": "code/calibration_statistics_complete/README.md",
-      "bytes": 5400,
-      "sha256": "0a1884c12ec927470cdac24ac004d210a567367e68d4dfdb2f762707fe7981e4"
+      "bytes": 5656,
+      "sha256": "229bfe11b8dde9bb7091984e8b674d213fa6be98a69af3e778977a17a8871a68"
     },
     {
       "path": "code/calibration_statistics_complete/test_merge_tables.py",
@@ -402,8 +402,43 @@
     },
     {
       "path": "docs/reproduction.md",
-      "bytes": 3611,
-      "sha256": "1c42e381314c8d92cb343eedd77e5095799e7c5fdbb78e5bbd4b43c3a92b5888"
+      "bytes": 3851,
+      "sha256": "d1b73b22a1917ab6574bac81603ebd8d919a0b9c19860fd405d3103cb88e537b"
+    },
+    {
+      "path": "examples/matched_calibration/model_estimates.json",
+      "bytes": 670493,
+      "sha256": "c9547afd794ebf7cd7ebc36fe4c425f98825080efddd4332179f7658cca3382f"
+    },
+    {
+      "path": "examples/matched_calibration/README.md",
+      "bytes": 3967,
+      "sha256": "90c7dc3f264cf01af2074eb945da72a80673f1ccb52a3629d9200c67934c2ba9"
+    },
+    {
+      "path": "examples/matched_calibration/test_tables.py",
+      "bytes": 1433,
+      "sha256": "0cd7b1e82798f124a024c7d63ff74c201823b88ffad6f23e13548ba404573b73"
+    },
+    {
+      "path": "examples/rank_transfer/model_scores.csv",
+      "bytes": 3037,
+      "sha256": "9185bb1207a4aa0934d6b8fe5eb4f15e2c6d5fa01141552d436f186b946ccaa8"
+    },
+    {
+      "path": "examples/rank_transfer/README.md",
+      "bytes": 2727,
+      "sha256": "1fbcfdd73a740230426ba3606a2f210eef8d9856821d40bbf9e60b509dc82abc"
+    },
+    {
+      "path": "examples/rank_transfer/reproduce.py",
+      "bytes": 3402,
+      "sha256": "9452be8ce8da4b7e6e213af5fedca58fc197d035c6de2d28b1640677d7776f5e"
+    },
+    {
+      "path": "examples/rank_transfer/test_reproduce.py",
+      "bytes": 1526,
+      "sha256": "521ee25fb00e5e884b0165468badeadb1a9d1693fa41ffbd9411d4240abfad62"
     },
     {
       "path": "LICENSE",
@@ -442,8 +477,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6358,
-      "sha256": "562e04bee0be3e02dad34b411d02b45449890761d9cc878c946bf70abc161c9d"
+      "bytes": 7179,
+      "sha256": "8e2de80840b1cae3c8e3e2ff47694e76066a6990570d210301bf3d8bf82da2df"
     },
     {
       "path": "REVIEW_QUESTIONS.md",

@@ -9,6 +9,8 @@ The manuscript reports a separate full fine-tuning fit for each eligible partici
 
 ## Rebuild the two tables
 
+For the paper’s results, use the [included model-level summaries and reproduction command](../../examples/matched_calibration/README.md). The instructions below describe how to supply equivalent aggregates from another audited run of the same protocol.
+
 The [bootstrap core](../calibration_statistics_partial/aggregate.py) produces 198 estimate and contrast cells per model, spanning both protocols, three methods, three method contrasts, and three endpoints (SBP, DBP, and Mean). It expects authorized, audited per-participant metrics and the associated canonical groups. The [table builder](merge_tables.py) accepts its JSON arrays, or JSON objects with an `estimates` array. For the original ResNet analysis it also accepts the `summary` and `paired_method_differences` arrays from the separately audited output. Supply all 13 models across one or more files.
 
 ```sh
