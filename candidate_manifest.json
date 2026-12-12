@@ -396,6 +396,16 @@
       "sha256": "5e2ade38a4cc758c9a3817c4ee689c286155fc225a549782bdcf5be9d6b303fc"
     },
     {
+      "path": "docs/rank-transfer.png",
+      "bytes": 79962,
+      "sha256": "425c571763bbab0e9cc4e1e64c4de1fb54fb2686f14d0f1ccc6b15cec65fab49"
+    },
+    {
+      "path": "docs/reproduction.md",
+      "bytes": 3611,
+      "sha256": "1c42e381314c8d92cb343eedd77e5095799e7c5fdbb78e5bbd4b43c3a92b5888"
+    },
+    {
       "path": "LICENSE",
       "bytes": 1081,
       "sha256": "9d6d605d509f6788d9945ea7407776c3e9e35af09bd69b7a7ecff4159f34e519"
@@ -432,8 +442,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5494,
-      "sha256": "ad1acfeb4ca974494a555ce6226aba2565fd2d1356ab5e8f97ef4e0d08b59be1"
+      "bytes": 6358,
+      "sha256": "562e04bee0be3e02dad34b411d02b45449890761d9cc878c946bf70abc161c9d"
     },
     {
       "path": "REVIEW_QUESTIONS.md",

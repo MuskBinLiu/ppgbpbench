@@ -1,29 +1,79 @@
-# PPGBP-Bench: evaluation protocols and analysis tools
+# PPGBP-Bench
 
-PPGBP-Bench evaluation protocols and analysis tools supporting Sensors manuscript sensors-4735669. This package is not a turnkey reproduction of all 25 model implementations.
+**Rethinking Evaluation for Cuffless Blood Pressure Estimation—Architecture, Generalization, and Personalization**
 
-## Scope
+Bin Liu · Jiarong Chen · Min Wang · Wenqi Shi · Siufung Sze · Cheng Chen · Guoxing Wang
 
-The package includes protocol construction, matched ResNet personalization evaluation and analysis, patient-level historical analyses, 25-model timing tools, selected adaptation tools, and tests. Code for the consecutive-prepared-date sensitivity analysis is included under `code/next_day_sensitivity_001/`. The manuscript reports matched full fine-tuning, personal-mean and frozen-source comparisons for all 13 VitalDB-initialized models. The remaining-date analysis contains 78 model–budget comparisons. The fixed-test sensitivity analysis contains 65 comparisons on the same 45 participants and 26,224 test windows at every budget. The 13 models contributed 354 fits each across eligible budgets. The fixed-test comparisons reuse fitted models.
+Accepted for publication in *Sensors*.
 
-The completed analysis combines the separately audited original ResNet replay with twelve additional implementations. For FEDformer, 276 audited fits were recovered and 78 were newly completed. The original interrupted run retained its status. See [completed calibration analysis](code/calibration_statistics_complete/README.md) for the portable FEDformer checks and final table builder. The [bootstrap core](code/calibration_statistics_partial/) calculates equal-participant means and paired bootstrap intervals from previously audited metrics. The earlier `code/calibration_statistics_all13/` analyzer assumes that every additional model finished through the original queue. It cannot consume the recovered FEDformer evidence.
+[Benchmark](#benchmark) · [Quick start](#quick-start) · [Data and code](#data-and-code) · [Citation](#citation)
 
-The scripts in `code/prepared_time_group/` and `code/ewc_history_audit/` support the timestamp-group sensitivity check and historical EWC log audit. Timestamp groups are proxies, not verified measurement sessions or cuff events. Restricted inputs are not included, and the coefficient used in the historical EWC runs cannot be established from the available logs.
+How should we choose a model that estimates blood pressure from a photoplethysmogram (PPG)? PPGBP-Bench compares **25 model implementations** on VitalDB and four external datasets to see how model rankings change with the error metric and the population. In a separate longitudinal cohort of **86 ring wearers**, it asks how much personal data a model needs for calibration and what it retains as new measurements arrive.
 
-The [held-out E68 aggregation code](code/e68_aggregate/) provides paired participant-bootstrap estimates from independently audited inputs. Its availability does not itself establish a completed or independently reproduced evaluation. The [adaptation loss-ratio analysis](code/adaptation_loss_ratios/) calculates each fit's coefficient-weighted penalty relative to its task loss and summarizes the ratios separately by method and fit stage for Reviewer 1, Comment 6.
+This repository provides the evaluation protocols, analysis code, configuration templates, and synthetic tests used to study those questions.
 
-The historical ResNet calibration replay and the 18-participant adaptation development selection were completed. The 13-model calibration results concern full fine-tuning from VitalDB weights. Historical DANN used offline target inputs and target-label selection. The separate held-out evaluation of four ResNet adaptation methods is outside this calibration analysis. See `protocol_status.json` for the scope of the reported results.
+## Benchmark
 
-## Inputs and access
+| Research question | Evaluation protocol |
+| --- | --- |
+| **Architecture** · How does model choice depend on the error metric? | Compare 25 implementations from eight architecture families on the same 193,531 VitalDB windows from 665 surgical test cases. Assess both error in each case's average pressure and errors on individual windows. |
+| **Generalization** · Do source rankings transfer? | Apply the VitalDB-trained models to MIMIC-III, CAS-BP, Aurora-BP, and Ring-BP-Dynamic without fitting on the target dataset. Compare model rankings across datasets. |
+| **Calibration scaling** · How much personal history helps? | Fit separately using each participant's first 1, 3, 7, 14, 21, or 30 recorded dates. Evaluate on later dates. A fixed-test analysis uses the same participants and test windows across five budgets. |
+| **Continual adaptation** · What happens as new measurements arrive? | Start with three recorded dates, then update ResNet on subsequent dates. Measure error on held-out windows from the update date and test the final model on held-out windows from earlier dates to assess retention. |
 
-This package does not include clinical waveforms, participant or case identities, reference labels, individual predictions, model checkpoints, private keys or credentials. Dataset and checkpoint access must be obtained separately from the relevant custodians. The 191-file implementation snapshot needed for the full historical workflow is also excluded; its path-and-hash inventory is in `prerequisites/implementation_snapshot_files.json`. Its original licenses and notices, and authorization to obtain it, must be established independently. The inventory alone does not supply the implementations or prove redistribution rights. See `NOTICE`.
+On VitalDB, two ways of scoring systolic blood pressure (SBP) produced different model rankings. One scores how closely a model estimates each case's mean SBP. The other scores each window's absolute error before averaging within and then across cases. The correlation between the two rankings was **Spearman’s ρ = 0.20**. Even with the first metric held fixed, agreement with the VitalDB ranking varied across the four external datasets.
 
-Execution of historical analyses requires the exact authorized inputs, configuration, manifest and original audit receipts, as well as the corresponding external model code, dependencies and checkpoints. SHA-pinned production checks deliberately reject substitutes. The included sanitized example configurations are illustrative and do not reproduce exact byte-bound historical runs. The `next_day` script expects the protected `experiments/completed_runs/...` tree relative to the package root and writes a `results` directory beside itself. Run a copy in an authorized scratch area. Reconstructing the final calibration tables from audited aggregate estimates requires no raw waveforms or checkpoints.
+![Agreement between the VitalDB model ranking and each external ranking. Spearman correlations and 95% bootstrap intervals were 0.60 (0.32 to 0.79) for MIMIC-III, 0.30 (−0.15 to 0.66) for CAS-BP, −0.08 (−0.51 to 0.38) for Aurora-BP, and 0.42 (0.02 to 0.70) for Ring-BP-Dynamic.](docs/rank-transfer.png)
 
-## Checks
+*Each point compares rankings of the same 25 models by absolute error in mean SBP, grouped by surgical case on VitalDB and by the supplied identifier on each external dataset. Intervals use 2,000 bootstrap resamples over models. Aurora-BP denotes its ambulatory oscillometric subset.*
 
-With Python, NumPy, pandas and PyYAML installed, `python tools/run_clean_checks.py` exercises the protocol, statistics and recovery implementations on synthetic inputs. It also runs the adaptation loss-ratio unit tests and command-line help checks. Install CPU PyTorch to exercise the optional CPU optimization tests. Run `python code/adaptation_loss_ratios/loss_ratios.py --help` for the expected inputs to the method- and stage-level summary. The [calibration provenance](code/calibration_statistics_complete/README.md) records the independent comparison against the tables used in the manuscript. Run `python tools/verify_candidate.py` to verify the current package inventory and Python syntax. The earlier `validation/clean_validation.json` is retained as historical evidence and does not certify this update.
+The best-performing calibration method varied with the amount of personal history available. In continual adaptation, fine-tuning had the lowest observed same-date error among four update methods, both from VitalDB-pretrained weights and after offline adaptation of those weights to the target cohort. Training and test windows could share PPG samples or cuff labels, which limits what same-date error can tell us about future measurements.
 
-## License and reproducibility limitations
+## Quick start
 
-The MIT license covers original code and documentation that the PPGBP-Bench contributors have the right to license. Third-party code, packages, data and model artifacts have their own terms; see `NOTICE`. Repository: https://github.com/MuskBinLiu/ppgbpbench.
+Try the longitudinal error calculation with two synthetic participants. The example runs on CPU with Python 3.11 and NumPy.
+
+```sh
+git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
+cd ppgbpbench
+python -m pip install numpy
+python code/e68_aggregate/test_e68_aggregate.py -v SyntheticTests.test_weighting_paired_and_shared_draws
+```
+
+The test prints `OK` when the expected values match. One participant has an SBP error of 1 mmHg on one date. The other has errors of 3, 5, and 7 mmHg on three dates. Giving each observed participant-date equal weight yields **4 mmHg**. Averaging within each participant first gives the two people equal weight and yields **3 mmHg**.
+
+Run the full suite of synthetic tests and command-line checks with the additional dependencies below.
+
+```sh
+python -m pip install pandas PyYAML
+python tools/run_clean_checks.py
+```
+
+CPU PyTorch enables the optional optimization tests. See the [reproduction guide](docs/reproduction.md) for the inputs needed to rerun study analyses.
+
+## Data and code
+
+| To work on… | Start here |
+| --- | --- |
+| Source evaluation and patient-level error | [Source protocols](code/source_v3/) and [patient-level analyses](code/historical_source_patient/) |
+| Inference timing | [Latency measurements](code/latency/) |
+| Personal calibration | [Calibration protocol](code/core/) and [matched comparisons across 13 models](code/calibration_statistics_complete/) |
+| Repeated personal updates | [Adaptation methods](code/adaptation/methods_004/) and [paired analysis of held-out results](code/e68_aggregate/) |
+
+[VitalDB](https://vitaldb.net/) and the [MIMIC-III Waveform Database](https://physionet.org/content/mimic3wdb/1.0/) are distributed by their respective providers. Access to the other external cohorts follows the original providers' terms. Access to longitudinal ring recordings is subject to participant consent and can be discussed with the paper's corresponding authors. Model training and inference require separately obtained implementations, data, and checkpoints. The [implementation inventory](prerequisites/implementation_snapshot_files.json) records the external files used in the study.
+
+## Citation
+
+```bibtex
+@article{liu2026ppgbpbench,
+  title   = {{PPGBP-Bench}: Rethinking Evaluation for Cuffless Blood Pressure Estimation---Architecture, Generalization, and Personalization},
+  author  = {Liu, Bin and Chen, Jiarong and Wang, Min and Shi, Wenqi and Sze, Siufung and Chen, Cheng and Wang, Guoxing},
+  journal = {Sensors},
+  year    = {2026},
+  note    = {Accepted for publication}
+}
+```
+
+## License
+
+Contributor-owned code and documentation are available under the [MIT License](LICENSE). See [NOTICE](NOTICE) for third-party software, datasets, and model artifacts.
