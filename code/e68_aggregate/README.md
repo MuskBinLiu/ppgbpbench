@@ -1,4 +1,6 @@
-# E68 aggregate arithmetic addendum
+# Comparing personalization methods on 68 held-out participants
+
+Start with `calculate` in [e68_aggregate.py](e68_aggregate.py). It uses the same participant-bootstrap draws across methods to summarize the calibration and continual-update errors in Table A25. For the supplied per-fit ratios underlying Table A26, see `aggregate_penalties` in the same script. [Published results, Tables A25 and A26](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=71)
 
 This directory contains the paired participant-bootstrap estimator used in the held-out four-method ResNet adaptation analysis. It takes precomputed metrics and can also summarize supplied per-fit loss ratios. The [loss-ratio tool](../adaptation_loss_ratios/loss_ratios.py) checks the corresponding per-epoch objective arithmetic. To repeat the study aggregation, first verify the provenance of the predictions, evaluation windows and update history used to produce the inputs. For an example that trains and evaluates all four methods using generated windows, see [continual adaptation on synthetic data](../../examples/continual_adaptation/README.md).
 

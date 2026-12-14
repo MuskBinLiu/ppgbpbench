@@ -1,4 +1,34 @@
-# 从一个校准测试读懂 PPGBP-Bench
+# PPGBP-Bench 中文代码导读
+
+这里的 `source` 是**源域 VitalDB**，就是研究用来训练起始模型的数据集。`v3`、`004` 和 `001` 是原实验路径中的标识。第一次阅读可以按论文问题找目录。下表的脚本都能直接点开阅读；要在自己的电脑上运行，先看[四个公开示例及其所需输入](reproduction.md)。[英文代码目录总览](../code/README.md)
+
+## 按论文问题找脚本
+
+| 想了解什么 | 目录 | 从哪里开始 |
+| --- | --- | --- |
+| RQ1，表 A13–A14：如何重新划分 VitalDB，让同一个患者的多次手术都留在同一集合？ | `source_v3` | [identity.py](../code/source_v3/identity.py) 负责按患者划分。[run_seed_job.py](../code/source_v3/run_seed_job.py) 对四个模型各用三个优化种子独立训练，在同一批测试患者上评估。 |
+| RQ1，表 A13–A14：如何把这 12 次复核的预测变成患者等权的误差和区间？ | `source_statistics_v3` | [analyze_source12_v3.py](../code/source_statistics_v3/analyze_source12_v3.py) 读取已完成的预测，按患者汇总，再与训练集均值预测比较。 |
+| RQ1–RQ2，表 A12、A27–A28：原来 25 个模型按手术病例划分，改为按患者汇总会怎样？ | `historical_source_patient` | [prepare_identity_subset.py](../code/historical_source_patient/prepare_identity_subset.py) 区分全部测试患者和未出现在训练或验证集的患者。这项分析沿用原预测按手术病例保存的汇总统计。 |
+| §4.5，表 4、A7：不同模型推理一次要多久？ | `latency` | [run_unified_latency.py](../code/latency/run_unified_latency.py) 展示同一输入下的预热、GPU 同步以及计时范围。 |
+| RQ3–RQ4：哪些日期用于拟合，哪些窗口用于评估？ | `core` | [canonical_manifest.py](../code/core/canonical_manifest.py) 生成窗口分配清单。在同目录分别读 `run_calibration_ft.py`（按预算独立拟合）和 `run_ft_prepost.py`（沿日期连续更新）。 |
+| RQ3，§4.3：13 个校准模型各自调用什么实现？ | `model_factory_13` | [revision_model_factory_v2.py](../code/model_factory_13/revision_model_factory_v2.py) 将配置中的模型名映射到外部实现的构造函数。 |
+| RQ3，表 A9、A22：如何由原始 ResNet 校准预测得到配对统计？ | `calibration_statistics` | [analyze_calibration_full.py](../code/calibration_statistics/analyze_calibration_full.py) 核对已完成的运行，计算剩余日期和固定测试集的结果。 |
+| RQ3：原 13 模型运行队列怎样核验？ | `calibration_statistics_all13` | [analyze_all13.py](../code/calibration_statistics_all13/analyze_all13.py) 依赖整批原始任务完成。若要用公开材料重建表格，直接用下方的 `complete`。 |
+| RQ3：怎样从一个模型已核验的逐人误差得到配对区间？ | `calibration_statistics_partial` | [aggregate.py](../code/calibration_statistics_partial/aggregate.py) 实现参与者重采样；下节用一个可手算的测试讲解。 |
+| RQ3，表 A9、A24 和 A22 上半部分：怎样从公开汇总重建两张 CSV？ | `calibration_statistics_complete` | [merge_tables.py](../code/calibration_statistics_complete/merge_tables.py) 将 13 个模型的汇总组装成表。[运行命令](../examples/matched_calibration/README.md) |
+| RQ3–RQ4，表 A19、A21：18 名开发参与者用于什么环节？ | `adaptation` | [campaign_tools.py](../code/adaptation/campaign_tools.py) 定义候选配置和选择步骤，包括批归一化对照。 |
+| §3.2.3、附录 G/I：微调、EWC、LwF、LoRA 更新哪些参数，用什么损失？ | `adaptation/methods_004` | 先看 [methods.py](../code/adaptation/methods_004/methods.py) 的参数和损失，再看 [run_adaptation.py](../code/adaptation/methods_004/run_adaptation.py) 怎样把方法应用到日期序列。 |
+| RQ3–RQ4：更新代码如何按指定次序读入正确的窗口？ | `adaptation/utils` | [manifest_data.py](../code/adaptation/utils/manifest_data.py) 将清单中的窗口身份对应到模型实际读取的数组。 |
+| 附录 I，表 A25–A26：如何在未参与选参的 68 人中汇总四种方法？ | `e68_aggregate` | [e68_aggregate.py](../code/e68_aggregate/e68_aggregate.py) 在同一人内配对，并在重采样时保留其各日期。 |
+| 表 A20、A26：EWC 和 LwF 的惩罚项相对任务损失有多大？ | `adaptation_loss_ratios` | [loss_ratios.py](../code/adaptation_loss_ratios/loss_ratios.py) 从每轮损失累加得到每次拟合的比值。 |
+| §3.2.3、附录 A：历史 EWC 日志能说明实际用了什么系数吗？ | `ewc_history_audit` | [audit.py](../code/ewc_history_audit/audit.py) 对照日志和汇总。日志中的配置值不能单独证实当次训练实际施加的权重。 |
+| RQ4，§4.4.1：测试窗口的时间戳在拟合窗口中出现过吗？ | `prepared_time_group` | [audit.py](../code/prepared_time_group/audit.py) 统计时间戳重合情况。相同的预处理时间戳不能单独确认同一次袖带测量。 |
+| RQ4，§4.4.1：只看与前一个记录日相隔一天的日期，更新前误差如何？ | `next_day_sensitivity_001` | [analyze_next_day.py](../code/next_day_sensitivity_001/analyze_next_day.py) 筛选日期并重算已存预测的误差。导入时也会读取原运行文件并创建结果目录，阅读时直接打开源码即可。 |
+| 各实验共用：怎样给配置模板填入本机目录？ | `portable` | [configure_paths.py](../code/portable/configure_paths.py) 展开数据、权重和输出目录的占位符，自带 `--self-test`。 |
+
+如果关心论文主文的**跨数据集排名**（RQ2），从 [examples/rank_transfer/reproduce.py](../examples/rank_transfer/reproduce.py) 开始。它从表 9 中 25 个模型在五个数据集上的得分出发，重算表 7 中四个 Spearman 相关系数和区间。这里的抽样单位是模型，与 `source_statistics_v3` 按患者估计误差区间是两个问题。
+
+## 跟着一个校准测试读代码
 
 如果你正在看 `test_aggregate.py`，可以先跳到最后一个测试。它构造了一个能手算的例子，前两个测试再检查统计程序的细节。你可以在仓库根目录用 Python 和 NumPy 运行这三个测试。[校准测试源码](../code/calibration_statistics_partial/test_aggregate.py)
 

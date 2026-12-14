@@ -1,5 +1,7 @@
 # Prepared-time-group coverage for retrospective ResNet FT
 
+Start with [audit.py](audit.py). It counts held-out windows whose prepared timestamp is absent from the same person’s fitting history, before and after a ResNet fine-tuning update. Section 4.4.1 uses this count to explain the limited evidence for performance on independent recording sessions. [Published paper, p. 37](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=37)
+
 This author-contributed analysis is adapted from the manuscript validation audit. It complements `code/next_day_sensitivity_001/analyze_next_day.py`: that script studies consecutive prepared dates; this one examines whether test windows' prepared timestamps appear among accumulated individualization fitting windows. It does not train a model or calculate predictive performance.
 
 Requirements: Python 3.8 or later, standard library. Run without `-O` or `PYTHONOPTIMIZE`; the audit intentionally rejects optimized execution because checks use assertions. In an authorized scratch area run:

@@ -1,5 +1,7 @@
 # Historical EWC audit: parameterized aggregate comparison
 
+Start with `audit_pair` in [audit.py](audit.py) to see how archived calibration log entries are matched to the reported scores. Section 3.2.3 describes why the available records could identify the configured EWC coefficient but could not establish the multiplier applied during those historical fits. [Published paper, p. 13](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=13)
+
 This is a portable extraction of the project's historical EWC audit. It reads
 caller-supplied archived calibration logs, summary CSVs, the manuscript
 appendix, a continual log/summary and inspected source files. It reports

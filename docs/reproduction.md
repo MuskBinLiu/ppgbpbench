@@ -2,6 +2,8 @@
 
 Two analyses from the paper can be reproduced from the group summaries in this repository. Two further examples run training and evaluation on CPU. Each guide below gives the dependencies, commands, and expected results. Run the commands from the repository root with Python 3.11.
 
+To trace a published result into the implementation, use the [code directory guide](../code/README.md). It pairs each directory with its paper section or table and a first script to read. [中文目录导读](code-guide.zh-CN.md)
+
 | Goal | Inputs | What the example produces |
 | --- | --- | --- |
 | [Recompute cross-dataset rankings](../examples/rank_transfer/README.md) | Included systolic blood pressure (SBP) errors for 25 models on five datasets | Four Spearman correlations between the VitalDB model ranking and each external ranking, with 95% intervals from resampling models |

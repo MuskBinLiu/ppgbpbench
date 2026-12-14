@@ -6,7 +6,7 @@ Bin Liu · Jiarong Chen · Min Wang · Wenqi Shi · Siufung Sze · Cheng Chen ·
 
 *Sensors* **26**(24), 7848 · Published 11 December 2026 · [DOI 10.3390/s26247848](https://doi.org/10.3390/s26247848)
 
-[Paper (PDF)](https://www.mdpi.com/1424-8220/26/24/7848/pdf) · [Dataset S1 (ZIP)](https://www.mdpi.com/article/10.3390/s26247848/s1) · [Quick start](#quick-start) · [Reproduction guide](docs/reproduction.md) · [中文代码导读](docs/code-guide.zh-CN.md) · [Citation](#citation)
+[Paper (PDF)](https://www.mdpi.com/1424-8220/26/24/7848/pdf) · [Dataset S1 (ZIP)](https://www.mdpi.com/article/10.3390/s26247848/s1) · [Quick start](#quick-start) · [Code directory guide](code/README.md) · [Reproduction guide](docs/reproduction.md) · [中文代码导读](docs/code-guide.zh-CN.md) · [Citation](#citation)
 
 How should we choose a model that estimates blood pressure from a photoplethysmogram (PPG)? PPGBP-Bench compares **25 model implementations** on VitalDB and four external datasets to see how model rankings change with the error metric and the population. In a separate longitudinal cohort of **86 ring wearers**, it asks how much personal data a model needs for calibration and what it retains as new measurements arrive.
 
@@ -47,6 +47,8 @@ On VitalDB, two ways of scoring systolic blood pressure (SBP) produced different
 The best-performing calibration method varied with the amount of personal history available. In continual adaptation, fine-tuning had the lowest observed same-date error among four update methods, both from VitalDB-pretrained weights and after offline adaptation of those weights to the target cohort. Training and test windows could share PPG samples or cuff labels, which limits what same-date error can tell us about future measurements.
 
 ## Data and code
+
+Looking for the implementation behind a result? The [code directory guide](code/README.md) maps each folder to the paper and links to the first script to read.
 
 | To work on… | Start here |
 | --- | --- |

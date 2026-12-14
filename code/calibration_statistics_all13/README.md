@@ -1,0 +1,5 @@
+# Original 13-model calibration queue analysis
+
+Start with [analyze_all13.py](analyze_all13.py). Read `validate_complete_campaign` to see which completed fits the analysis expects, then `calculate_all13` to see how it reuses the same participant-bootstrap draws across models. The inputs include the audited original ResNet fit outputs and completed training records for the other twelve models. The script checks that test windows, labels and personal-mean predictions match across models.
+
+This is the original queue-based analysis for RQ3 (§4.3). It requires the whole queue to report successful completion in its original format. The published comparison incorporates independently recovered FEDformer fits alongside newly completed fits. To rebuild the results underlying Tables A9 and A24 or the five ResNet rows in the upper panel of Table A22, follow the [public table example](../../examples/matched_calibration/README.md). The [completed analysis guide](../calibration_statistics_complete/README.md) documents how those fits were combined.

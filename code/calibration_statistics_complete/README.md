@@ -1,5 +1,7 @@
 # Matched calibration across 13 models
 
+Start with [merge_tables.py](merge_tables.py). It checks the group estimates and writes the two RQ3 analysis CSVs (§4.3). The remaining-date rows appear in Tables A9 and A24. The fixed-test CSV includes the ResNet rows in the upper panel of Table A22. The [public example](../../examples/matched_calibration/README.md) supplies the input, commands and links to the published tables.
+
 The manuscript reports a separate full fine-tuning fit for each eligible participant and initial calibration budget. All three predictors use the same test-window identities and reference labels within a comparison. The personal mean uses all window labels from the first *k* recorded dates, including the validation portion. Mean MAE in mmHg averages SBP and DBP absolute errors within each participant and gives participants equal weight. The paired percentile intervals use 2,000 participant-cluster resamples and are pointwise and unadjusted.
 
 | Test protocol | Calibration dates | Participants at each budget | Model–budget comparisons |

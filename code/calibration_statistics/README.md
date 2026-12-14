@@ -1,0 +1,5 @@
+# Original ResNet calibration statistics
+
+Start with [analyze_calibration_full.py](analyze_calibration_full.py). Its `main` function verifies the completed ResNet fits, matches their predictions to the expected windows and labels, and recomputes errors per participant. The `calculate` function gives each participant equal weight and uses paired participant-bootstrap draws to compare fine-tuning, frozen weights and the personal mean.
+
+This analysis supports RQ3 (§4.3). Table A9 reports the remaining-date comparisons. Table A22 uses a fixed test set and includes a within-method comparison of the 21-date and one-date budgets. Running the historical analysis requires the audited ResNet outputs and matching manifests. The [synthetic tests](test_calibration_statistics.py) illustrate the arithmetic, and the [public calibration example](../../examples/matched_calibration/README.md) rebuilds the two model–budget CSVs from group summaries. [Table A9](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=58) · [Table A22](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=68)
