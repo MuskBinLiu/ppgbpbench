@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use PPGBP-Bench, please cite the published article below."
+title: "PPGBP-Bench"
+type: software
+authors:
+  - name: "PPGBP-Bench contributors"
+repository-code: "https://github.com/MuskBinLiu/ppgbpbench"
+license: MIT
+preferred-citation:
+  type: article
+  title: "PPGBP-Bench: Rethinking Evaluation for Cuffless Blood Pressure Estimation—Architecture, Generalization, and Personalization"
+  authors:
+    - given-names: Bin
+      family-names: Liu
+    - given-names: Jiarong
+      family-names: Chen
+    - given-names: Min
+      family-names: Wang
+    - given-names: Wenqi
+      family-names: Shi
+    - given-names: Siufung
+      family-names: Sze
+    - given-names: Cheng
+      family-names: Chen
+    - given-names: Guoxing
+      family-names: Wang
+  journal: Sensors
+  year: 2026
+  month: 12
+  volume: 26
+  issue: 24
+  start: 7848
+  doi: "10.3390/s26247848"

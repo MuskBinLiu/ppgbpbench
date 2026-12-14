@@ -1,6 +1,6 @@
 # Rebuild the two matched calibration tables
 
-How does calibration error change as more personal history becomes available? This example rebuilds the two analysis CSVs underlying the manuscript’s comparison of full fine-tuning, a personal-mean baseline, and frozen VitalDB weights across 13 model implementations. It starts from full-precision group estimates and runs with the Python standard library.
+How does calibration error change as more personal history becomes available? This example rebuilds the two analysis CSVs underlying the paper’s comparison of full fine-tuning, a personal-mean baseline, and frozen VitalDB weights across 13 model implementations. It starts from full-precision group estimates and runs with the Python standard library.
 
 ## Run
 
@@ -20,7 +20,9 @@ The [table builder](../../code/calibration_statistics_complete/merge_tables.py) 
 
 ## Where the results appear in the paper
 
-In the author proof, Appendix Tables A9 and A24 report all 78 remaining-date comparisons. The upper panel of Table A22 reports the five fixed-test rows for ResNet. Across all 65 fixed-test comparisons, the estimated error for fine-tuning exceeds the personal mean’s by 0.03–1.19 mmHg. In 49 comparisons the paired interval lies entirely above zero. The lower panel of Table A22 reports a separate within-model comparison of two calibration budgets. Recomputing that panel would require the corresponding paired cross-budget estimates.
+For the remaining-date analysis, Table A9 reports the six ResNet budgets and Table A24 reports the same six budgets for the other 12 models. Together they cover all 78 rows of `remaining_dates.csv`. [Table A9, p. 58](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=58) · [Table A24, pp. 69–71](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=69)
+
+For the fixed-test analysis, the upper panel of Table A22 reports the five ResNet rows. The public CSV covers all 65 model–budget comparisons. Fine-tuning exceeds the personal mean’s estimated error by 0.03–1.19 mmHg, with the paired interval lying entirely above zero in 49 comparisons. The lower panel of Table A22 separately compares two budgets within each method. Recomputing it requires paired cross-budget estimates. [Table A22, p. 68](https://www.mdpi.com/1424-8220/26/24/7848/pdf#page=68)
 
 ## What goes into each row
 

@@ -6,6 +6,11 @@
   "derived_from_archive_sha256": "514cb6967f6a465415d9997161db4d077ecce1e42c32c1e3b623fde2e54d7fff",
   "files": [
     {
+      "path": "CITATION.cff",
+      "bytes": 893,
+      "sha256": "676cca120b92235ac6eed4b063160e72b8126439223f95e36fbaef66b3006e1e"
+    },
+    {
       "path": "code/adaptation/base_calibration.json",
       "bytes": 1173,
       "sha256": "b07ba3eabf29d9e17c3047a998095cbf34fa9340ce2bf870c265827f7322b94a"
@@ -222,8 +227,8 @@
     },
     {
       "path": "code/e68_aggregate/README.md",
-      "bytes": 5856,
-      "sha256": "3355f582b1f7eff0c1c1f1501454b167bc5f8ec915a5caeaeb0d7572588a35f2"
+      "bytes": 5750,
+      "sha256": "24ab36921b3283c7423fd3bf58a4ea9f08f3936e5e9a94020d136dcfd012035c"
     },
     {
       "path": "code/e68_aggregate/test_e68_aggregate.py",
@@ -401,14 +406,19 @@
       "sha256": "fadfe3e773cc76202768db8a1edf19f28915c64a8da60ac3c6880241fd6a1a65"
     },
     {
+      "path": "docs/data-access.md",
+      "bytes": 2020,
+      "sha256": "4725d3beba50b457550503f23ed82a249a2632e45da1906d6881ccbc3612497e"
+    },
+    {
       "path": "docs/rank-transfer.png",
       "bytes": 79962,
       "sha256": "425c571763bbab0e9cc4e1e64c4de1fb54fb2686f14d0f1ccc6b15cec65fab49"
     },
     {
       "path": "docs/reproduction.md",
-      "bytes": 4326,
-      "sha256": "013fdf57ef8f8acb7aefb0e0efe700d5c92bf6193178a3fd2ea925b481340b23"
+      "bytes": 6358,
+      "sha256": "e86c2046e093401a8c7b1b9346bf882c5796614def949ada32a391384ed0b77c"
     },
     {
       "path": "examples/continual_adaptation/group_results.txt",
@@ -442,8 +452,8 @@
     },
     {
       "path": "examples/matched_calibration/README.md",
-      "bytes": 3967,
-      "sha256": "90c7dc3f264cf01af2074eb945da72a80673f1ccb52a3629d9200c67934c2ba9"
+      "bytes": 4283,
+      "sha256": "0ec78517780fee324cbb6779dde9625ccfbb373da56180bfff929455930ce4cc"
     },
     {
       "path": "examples/matched_calibration/test_tables.py",
@@ -537,13 +547,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8080,
-      "sha256": "939492b080053e91680d79b22f6242c58d8e932c356b98871aa3a0ac60c6a565"
-    },
-    {
-      "path": "REVIEW_QUESTIONS.md",
-      "bytes": 964,
-      "sha256": "a3f2d8e540e8edde0a147b671f61fd906af77510ed2142aa2ddb85517f9ce0d8"
+      "bytes": 7038,
+      "sha256": "cd9ba4d920d98bad9afe2a28b2a7db6c2d39ee9a538bb3acd1acf35f871078a2"
     },
     {
       "path": "templates/calibration_resnet_ft.json",

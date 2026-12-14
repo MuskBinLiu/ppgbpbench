@@ -1,6 +1,6 @@
 # E68 aggregate arithmetic addendum
 
-This data-free code provides the numerical aggregation used for the held-out four-method ResNet adaptation analysis. The review-code package already includes `code/adaptation_loss_ratios/loss_ratios.py`: it validates per-epoch objective arithmetic and summarizes per-fit ratios from an authorized run. This addendum supplies the missing paired participant-bootstrap estimator and, optionally, the same grouped distribution of supplied fit ratios. It does not execute models or audit raw predictions, calibration and update membership, historical runs, checkpoints, provenance, or D18 selection. The user must obtain and independently audit all inputs. Successful arithmetic is not evidence that supplied inputs are the E68 dataset or reproduce the manuscript.
+This directory contains the paired participant-bootstrap estimator used in the held-out four-method ResNet adaptation analysis. It takes precomputed metrics and can also summarize supplied per-fit loss ratios. The [loss-ratio tool](../adaptation_loss_ratios/loss_ratios.py) checks the corresponding per-epoch objective arithmetic. To repeat the study aggregation, first verify the provenance of the predictions, evaluation windows and update history used to produce the inputs. For an example that trains and evaluates all four methods using generated windows, see [continual adaptation on synthetic data](../../examples/continual_adaptation/README.md).
 
 Requires Python 3.8+ and NumPy. From an authorized scratch location:
 

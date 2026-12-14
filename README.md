@@ -4,13 +4,30 @@
 
 Bin Liu · Jiarong Chen · Min Wang · Wenqi Shi · Siufung Sze · Cheng Chen · Guoxing Wang
 
-Accepted for publication in *Sensors*.
+*Sensors* **26**(24), 7848 · Published 11 December 2026 · [DOI 10.3390/s26247848](https://doi.org/10.3390/s26247848)
 
-[Benchmark](#benchmark) · [Quick start](#quick-start) · [Data and code](#data-and-code) · [中文代码导读](docs/code-guide.zh-CN.md) · [Citation](#citation)
+[Paper (PDF)](https://www.mdpi.com/1424-8220/26/24/7848/pdf) · [Dataset S1 (ZIP)](https://www.mdpi.com/article/10.3390/s26247848/s1) · [Quick start](#quick-start) · [Reproduction guide](docs/reproduction.md) · [中文代码导读](docs/code-guide.zh-CN.md) · [Citation](#citation)
 
 How should we choose a model that estimates blood pressure from a photoplethysmogram (PPG)? PPGBP-Bench compares **25 model implementations** on VitalDB and four external datasets to see how model rankings change with the error metric and the population. In a separate longitudinal cohort of **86 ring wearers**, it asks how much personal data a model needs for calibration and what it retains as new measurements arrive.
 
-This repository includes the model-level scores and calibration summaries needed to reproduce two paper results, along with evaluation protocols, analysis code, configuration templates, and synthetic tests.
+## Quick start
+
+To reproduce a paper result with Python 3.11 and its standard library, rebuild the two 13-model calibration tables. The test writes the tables to a temporary directory and checks that both match the archived study CSVs byte for byte.
+
+```sh
+git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
+cd ppgbpbench
+python examples/matched_calibration/test_tables.py -v
+```
+
+| What would you like to run? | Input and output |
+| --- | --- |
+| [Rebuild the calibration tables](examples/matched_calibration/README.md) | Included group estimates and paired intervals → two CSVs covering 78 remaining-date and 65 fixed-test model–budget comparisons. |
+| [Recompute cross-dataset rank correlations](examples/rank_transfer/README.md) | Included systolic blood pressure errors for 25 models on five datasets → four Spearman correlations and their 95% bootstrap intervals, plotted below. |
+| [Train a baseline from public VitalDB waveforms](examples/vitaldb_baseline/README.md) | A fresh download from VitalDB → a small ridge-regression baseline with patients held out for testing. |
+| [Compare four continual update methods on synthetic pulses](examples/continual_adaptation/README.md) | Generated follow-up data → same-date errors before and after each update, plus errors on earlier dates when the final model revisits them. |
+
+The first two examples reproduce published analyses from aggregate inputs. The VitalDB and synthetic examples teach the training and evaluation protocols on smaller, separate datasets. For each example's dependencies, outputs, and the inputs needed to repeat the original training runs, see the [reproduction guide](docs/reproduction.md).
 
 ## Benchmark
 
@@ -29,45 +46,6 @@ On VitalDB, two ways of scoring systolic blood pressure (SBP) produced different
 
 The best-performing calibration method varied with the amount of personal history available. In continual adaptation, fine-tuning had the lowest observed same-date error among four update methods, both from VitalDB-pretrained weights and after offline adaptation of those weights to the target cohort. Training and test windows could share PPG samples or cuff labels, which limits what same-date error can tell us about future measurements.
 
-## Quick start
-
-Clone the repository and run the four CPU examples from its root with Python 3.11. The first two use the included group summaries. The third downloads public VitalDB waveforms to a separate local directory. The fourth generates synthetic pulses in memory.
-
-```sh
-git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
-cd ppgbpbench
-```
-
-**1. Recompute the four cross-dataset rank correlations.** The [rank-transfer example](examples/rank_transfer/README.md) starts from 25 models’ SBP errors on five datasets. It prints Spearman’s ρ and a 95% interval for each external dataset.
-
-```sh
-python -m pip install numpy scipy
-python examples/rank_transfer/reproduce.py
-```
-
-**2. Rebuild the two 13-model calibration tables.** The [matched-calibration example](examples/matched_calibration/README.md) uses only the Python standard library. Choose a new output directory. The two CSVs contain 78 model–budget comparisons on remaining dates and 65 on a fixed test set. The example lists the SHA-256 checksums of the manuscript analysis tables.
-
-```sh
-python code/calibration_statistics_complete/merge_tables.py --output ../ppgbp_calibration_tables examples/matched_calibration/model_estimates.json
-```
-
-**3. Train a small model from public VitalDB waveforms.** The [PPG-only baseline](examples/vitaldb_baseline/README.md) prepares paired PPG and arterial-pressure windows, splits by patient, fits a ridge regression on CPU, and compares it with a training-mean reference on held-out patients. The guide includes commands, the local run's results, and the distinction from the paper's architecture comparisons.
-
-**4. Follow four continual update methods over time.** The [synthetic continual adaptation example](examples/continual_adaptation/README.md) applies fine-tuning, EWC, LwF, and LoRA to the same sequence. Follow one date to see how an update changes today's error, then revisit its held-out windows with the final model. With NumPy and CPU PyTorch installed, use the command below.
-
-```sh
-python examples/continual_adaptation/run.py --by-date
-```
-
-The [two-participant weighting test](code/e68_aggregate/test_e68_aggregate.py) also provides a hand-calculated example of the longitudinal error aggregation. Run the benchmark protocol tests and command-line checks with the additional dependencies below.
-
-```sh
-python -m pip install pandas PyYAML
-python tools/run_clean_checks.py
-```
-
-CPU PyTorch enables the optional optimization tests. See the [reproduction guide](docs/reproduction.md) for the inputs needed to rerun study analyses.
-
 ## Data and code
 
 | To work on… | Start here |
@@ -77,7 +55,7 @@ CPU PyTorch enables the optional optimization tests. See the [reproduction guide
 | Personal calibration | [Calibration protocol](code/core/) and [matched comparisons across 13 models](code/calibration_statistics_complete/) |
 | Repeated personal updates | [Runnable synthetic example](examples/continual_adaptation/README.md), [adaptation methods](code/adaptation/methods_004/) and [paired analysis of held-out results](code/e68_aggregate/) |
 
-[VitalDB](https://vitaldb.net/) and the [MIMIC-III Waveform Database](https://physionet.org/content/mimic3wdb/1.0/) are distributed by their respective providers. Access to the other external cohorts follows the original providers' terms. Access to longitudinal ring recordings is subject to participant consent and can be discussed with the paper's corresponding authors. Model training and inference require separately obtained implementations, data, and checkpoints. The [implementation inventory](prerequisites/implementation_snapshot_files.json) records the external files used in the study.
+Dataset S1 archives the code and protocols supplied with the article. This repository also provides runnable examples and model-level summaries. Access to the original recordings and checkpoints follows the terms of each provider. [Data and model access](docs/data-access.md) · [VitalDB](https://vitaldb.net/) · [MIMIC-III Waveform Database](https://physionet.org/content/mimic3wdb/1.0/)
 
 ## Citation
 
@@ -87,7 +65,10 @@ CPU PyTorch enables the optional optimization tests. See the [reproduction guide
   author  = {Liu, Bin and Chen, Jiarong and Wang, Min and Shi, Wenqi and Sze, Siufung and Chen, Cheng and Wang, Guoxing},
   journal = {Sensors},
   year    = {2026},
-  note    = {Accepted for publication}
+  volume  = {26},
+  number  = {24},
+  pages   = {7848},
+  doi     = {10.3390/s26247848}
 }
 ```
 

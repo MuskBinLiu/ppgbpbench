@@ -1,23 +1,41 @@
-# Reproducing the analyses
+# Reproducing PPGBP-Bench
 
-Two analyses run directly on the included group summaries. The [rank-transfer example](../examples/rank_transfer/README.md) recomputes four correlations and their intervals from model-level SBP errors. The [matched-calibration example](../examples/matched_calibration/README.md) rebuilds the two 13-model tables from estimates and paired intervals. Going further upstream to generate the original predictions requires the corresponding recordings, implementations, and model weights. See the [project overview](../README.md) for the four evaluation tasks.
+Two analyses from the paper can be reproduced from the group summaries in this repository. Two further examples run training and evaluation on CPU. Each guide below gives the dependencies, commands, and expected results. Run the commands from the repository root with Python 3.11.
 
-## Initial calibration
+| Goal | Inputs | What the example produces |
+| --- | --- | --- |
+| [Recompute cross-dataset rankings](../examples/rank_transfer/README.md) | Included systolic blood pressure (SBP) errors for 25 models on five datasets | Four Spearman correlations between the VitalDB model ranking and each external ranking, with 95% intervals from resampling models |
+| [Rebuild the matched calibration tables](../examples/matched_calibration/README.md) | Included full-precision model-level estimates and paired intervals | Two study analysis CSVs covering 78 remaining-date and 65 fixed-test comparisons. The example verifies both against archived checksums. |
+| [Train a baseline on public VitalDB waveforms](../examples/vitaldb_baseline/README.md) | Pulse and arterial-pressure waveforms downloaded from VitalDB to a separate local directory | A ridge-regression model evaluated on held-out patients, with [aggregate results for the 36-patient example](../examples/vitaldb_baseline/summary.json). The paper’s 25-model benchmark used a different cohort and protocol. |
+| [Trace four continual update methods](../examples/continual_adaptation/README.md) | Synthetic pulse windows and labels generated in memory | [Group errors by method and date](../examples/continual_adaptation/group_results.txt) before each update, immediately after it, and when revisiting the same windows with the final model |
 
-The [matched calibration analysis](../code/calibration_statistics_complete/README.md) compares full fine-tuning, a personal-mean baseline, and frozen source weights for 13 VitalDB-initialized models. The remaining-date protocol comprises 78 model–budget comparisons across six budgets. The fixed-test protocol uses 45 participants and the same 26,224 test windows across five budgets (65 comparisons). Each model contributed 354 fits. The fixed-test comparisons reuse the fitted models.
+## How to interpret the reproductions
 
-Use the [participant-bootstrap estimator](../code/calibration_statistics_partial/) for estimates and paired intervals from audited participant-level metrics. Use the [table builder](../code/calibration_statistics_complete/merge_tables.py) to combine the separately audited ResNet replay with the twelve other implementations. Its detailed guide documents how 276 recovered FEDformer fits and 78 additional fits enter the analysis. The earlier [queue-based analyzer](../code/calibration_statistics_all13/) expects all fits to finish in the original queue.
+**Ranking.** Each observation in a correlation is a model implementation. The bootstrap draws a model’s source and target scores together. The intervals quantify variation across the sampled implementations. Generating the input scores from waveforms would require the original predictions and reference measurements.
 
-## Repeated updates and sensitivity analyses
+**Calibration.** Fine-tuning, a personal-mean predictor, and a frozen VitalDB model are compared on matched test windows. In the remaining-date analysis, eligibility changes with the calibration budget. In the fixed-test analysis, all five budgets use the same 45 participants and 26,224 windows from recorded date 22 onward. The table builder uses the supplied intervals. Re-estimating those intervals requires paired errors for individual participants. [Bootstrap estimator](../code/calibration_statistics_partial/) · [Calibration analysis and fit provenance](../code/calibration_statistics_complete/README.md)
 
-The historical ResNet calibration replay and the adaptation development selection on 18 participants were completed. Historical DANN initialization used offline access to target inputs and target-label selection. The [held-out aggregation code](../code/e68_aggregate/) estimates paired differences from independently audited four-method ResNet adaptation inputs. Running the aggregator on synthetic data checks the calculation. Reproducing the evaluation also requires the original inputs and fits.
+**Continual adaptation.** The synthetic example uses one shared source model and two dates of fitting history. The paper evaluates ResNet under two initializations with up to seven dates of fitting history. One initialization uses VitalDB weights and the other uses offline domain adaptation with access to target inputs and target labels for model selection. In the example, the earlier-date comparison excludes each person’s last update date. The study’s final-phase summary includes that date and reports both participant-equal and participant-date-equal estimates. Recomputing the study estimates requires the audited per-date metrics. [Four update methods](../code/adaptation/methods_004/) · [Study aggregation](../code/e68_aggregate/)
 
-The [loss-ratio analysis](../code/adaptation_loss_ratios/) summarizes each fit's coefficient-weighted penalty relative to its task loss. The [prepared timestamp analysis](../code/prepared_time_group/) uses timestamp groups as proxies for measurement sessions. The [EWC history audit](../code/ewc_history_audit/) records the limits of identifying the historical EWC coefficient from the available logs. The [consecutive-date sensitivity analysis](../code/next_day_sensitivity_001/) expects a protected `experiments/completed_runs/` tree relative to the package root and writes a results directory next to its script. Run a copy in an authorized scratch area.
+## From the examples to the study runs
 
-## Inputs and checks
+The original training and inference runs require the corresponding recordings, model implementations, weights, configurations, and split manifests. The implementation inventory identifies the external source files by path and hash. Access to longitudinal ring recordings is subject to participant consent. [Implementation inventory](../prerequisites/implementation_snapshot_files.json) · [Configuration templates](../templates/) · [Data and model access](data-access.md)
 
-For a worked introduction to the array dimensions, weighting schemes and paired resampling, see the [Chinese code walkthrough](code-guide.zh-CN.md). Archived run manifests identify exact script and input bytes. For a replay that checks those historical files, use the versions recorded by that run. The [public code before the explanatory annotations](https://github.com/MuskBinLiu/ppgbpbench/tree/8f8b61dec5af4ec595d41276e36a63af14b48b23/code) is available for comparison.
+For calibration, the original analysis used 354 fits per model. The fixed-test comparison reuses those fits. The published analysis includes 276 recovered FEDformer fits and 78 subsequently completed fits. For a fresh run of the original queue, the queue-based analyzer expects every fit to finish. [Table builder](../code/calibration_statistics_complete/merge_tables.py) · [Queue-based analyzer](../code/calibration_statistics_all13/)
 
-Historical execution requires authorized inputs, configurations, manifests, and model implementations at the recorded versions. The [implementation inventory](../prerequisites/implementation_snapshot_files.json) identifies 191 external files by path and hash. These files and their checkpoints must be obtained under their original terms. The [templates](../templates/) illustrate configuration and path conventions. The final matched-calibration tables can be assembled from audited aggregate estimates without raw waveforms or checkpoints.
+For continual adaptation, method selection used 18 development participants. The sensitivity analyses examine how large the training penalties were, whether timestamps suggest shared measurement sessions, which EWC settings can be identified from the historical logs, and what happens on consecutive dates. The consecutive-date script requires the study’s organized run outputs and writes its results alongside the script. [Loss ratios](../code/adaptation_loss_ratios/) · [Timestamp groups](../code/prepared_time_group/) · [EWC history](../code/ewc_history_audit/) · [Consecutive dates](../code/next_day_sensitivity_001/)
 
-From a clean checkout, run `python tools/verify_candidate.py` to verify the release inventory, file hashes, and Python syntax. Keep virtual environments and generated analysis files outside the checkout when running that integrity check. [Protocol status](../protocol_status.json) records coverage, and [the validation record](../validation/clean_validation.json) describes the package version on which those checks were run.
+## Verify a checkout
+
+The following two checks run offline with the Python standard library.
+
+```sh
+python tools/verify_candidate.py
+python examples/matched_calibration/test_tables.py -v
+```
+
+The first command checks the file inventory, hashes, and Python syntax. Keep virtual environments and generated data outside the checkout for this check. The second rebuilds both calibration CSVs in a temporary directory and compares their hashes with the archived tables. The four example guides list their own tests. [Protocol coverage](../protocol_status.json) · [Historical validation record](../validation/clean_validation.json)
+
+To exercise the protocol tests and command-line checks on a temporary checkout, run `python tools/run_clean_checks.py` in an environment with NumPy, SciPy, pandas and PyYAML. Installing CPU PyTorch enables the optional optimization tests. For a small worked example of participant weighting, see the [two-participant test](../code/e68_aggregate/test_e68_aggregate.py).
+
+For an introduction to array shapes, weighting and paired resampling, see the [Chinese code walkthrough](code-guide.zh-CN.md). To replay an archived run byte-for-byte, use the file versions recorded in its manifest. [Public code before the explanatory annotations](https://github.com/MuskBinLiu/ppgbpbench/tree/8f8b61dec5af4ec595d41276e36a63af14b48b23/code)
