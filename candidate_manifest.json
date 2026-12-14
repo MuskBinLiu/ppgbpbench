@@ -411,6 +411,31 @@
       "sha256": "013fdf57ef8f8acb7aefb0e0efe700d5c92bf6193178a3fd2ea925b481340b23"
     },
     {
+      "path": "examples/continual_adaptation/group_results.txt",
+      "bytes": 1946,
+      "sha256": "e55dbaba5489a2291a7eac2dfbd33f89475b44de345ccf14db91fd9dcb7d78d1"
+    },
+    {
+      "path": "examples/continual_adaptation/README.md",
+      "bytes": 6458,
+      "sha256": "6ee430c4688f76a306cb843a2b2b037a0275c86c8e0ba2e51950f5aac30a0221"
+    },
+    {
+      "path": "examples/continual_adaptation/run.py",
+      "bytes": 8333,
+      "sha256": "a3be356ad1af761164c3e0995cbc8227d85b43159ec935dd9d285df06aa79ad6"
+    },
+    {
+      "path": "examples/continual_adaptation/synthetic.py",
+      "bytes": 4597,
+      "sha256": "be676def2ccae46c7e0c1ee00e60551f4b85436e4ae6868daa388534ea029caa"
+    },
+    {
+      "path": "examples/continual_adaptation/test_example.py",
+      "bytes": 5579,
+      "sha256": "8ff8fe7bc22fb0bd9aaf85105116d5598600d8e6147da93453f210469dc557ab"
+    },
+    {
       "path": "examples/matched_calibration/model_estimates.json",
       "bytes": 670493,
       "sha256": "c9547afd794ebf7cd7ebc36fe4c425f98825080efddd4332179f7658cca3382f"
@@ -512,8 +537,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7726,
-      "sha256": "a3680dad7d19724f408f8d51683429a21210642b43df23e66f340fb2d74826d8"
+      "bytes": 8080,
+      "sha256": "939492b080053e91680d79b22f6242c58d8e932c356b98871aa3a0ac60c6a565"
     },
     {
       "path": "REVIEW_QUESTIONS.md",

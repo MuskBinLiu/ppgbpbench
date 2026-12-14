@@ -1,0 +1,32 @@
+Date-level MAE (mmHg); each pair is SBP, DBP
+Method      Date People      Pre            Post           Final
+finetune      4      4    1.35   1.04    0.60   0.66    1.52   0.95
+finetune      5      4    0.78   0.78    0.61   0.61    0.84   0.82
+finetune      6      4    1.13   0.68    0.58   0.61    0.58   0.72
+finetune      7      2    0.94   0.80    0.66   0.61    0.66   0.61
+ewc           4      4    1.35   1.04    0.60   0.66    1.51   0.94
+ewc           5      4    0.78   0.78    0.61   0.60    0.83   0.81
+ewc           6      4    1.14   0.68    0.58   0.62    0.58   0.71
+ewc           7      2    0.92   0.78    0.67   0.61    0.67   0.61
+lwf           4      4    1.24   1.07    0.59   0.54    1.09   0.78
+lwf           5      4    1.18   0.83    0.74   0.66    0.58   0.73
+lwf           6      4    1.39   0.91    0.84   0.65    0.67   0.68
+lwf           7      2    1.33   1.00    0.87   0.63    0.87   0.63
+lora          4      4    1.70   1.19    1.17   0.66    1.32   0.99
+lora          5      4    1.78   1.00    0.93   0.81    0.78   0.87
+lora          6      4    1.64   0.91    0.96   0.78    0.89   0.81
+lora          7      2    1.02   0.98    0.83   0.93    0.83   0.93
+
+Same-date MAE across all update dates (mmHg); each pair is SBP, DBP
+Method                 Pre             Post       Post - Pre
+finetune       1.09   0.85      0.60   0.63     -0.49  -0.22
+ewc            1.09   0.85      0.60   0.63     -0.49  -0.21
+lwf            1.26   0.94      0.74   0.63     -0.52  -0.31
+lora           1.57   1.02      0.96   0.77     -0.61  -0.26
+
+Retention MAE on earlier update dates (mmHg); each pair is SBP, DBP
+Method       Original post            Final     Final - Post
+finetune       0.59   0.60      1.07   0.81      0.48   0.21
+ewc            0.59   0.61      1.06   0.80      0.47   0.19
+lwf            0.70   0.59      0.78   0.70      0.08   0.11
+lora           0.99   0.72      0.99   0.87      0.00   0.15

@@ -31,7 +31,7 @@ The best-performing calibration method varied with the amount of personal histor
 
 ## Quick start
 
-Clone the repository and run the examples from its root with Python 3.11. All three run on CPU. The first two use the included group summaries. The third downloads public VitalDB waveforms to a separate local directory.
+Clone the repository and run the four CPU examples from its root with Python 3.11. The first two use the included group summaries. The third downloads public VitalDB waveforms to a separate local directory. The fourth generates synthetic pulses in memory.
 
 ```sh
 git clone --config core.autocrlf=false https://github.com/MuskBinLiu/ppgbpbench.git
@@ -53,13 +53,13 @@ python code/calibration_statistics_complete/merge_tables.py --output ../ppgbp_ca
 
 **3. Train a small model from public VitalDB waveforms.** The [PPG-only baseline](examples/vitaldb_baseline/README.md) prepares paired PPG and arterial-pressure windows, splits by patient, fits a ridge regression on CPU, and compares it with a training-mean reference on held-out patients. The guide includes commands, the local run's results, and the distinction from the paper's architecture comparisons.
 
-To explore the longitudinal error calculation, run the synthetic two-participant example below. Its test checks that weighting each observed participant-date equally gives 4 mmHg, while weighting each participant equally gives 3 mmHg.
+**4. Follow four continual update methods over time.** The [synthetic continual adaptation example](examples/continual_adaptation/README.md) applies fine-tuning, EWC, LwF, and LoRA to the same sequence. Follow one date to see how an update changes today's error, then revisit its held-out windows with the final model. With NumPy and CPU PyTorch installed, use the command below.
 
 ```sh
-python code/e68_aggregate/test_e68_aggregate.py -v SyntheticTests.test_weighting_paired_and_shared_draws
+python examples/continual_adaptation/run.py --by-date
 ```
 
-Run the full suite of synthetic tests and command-line checks with the additional dependencies below.
+The [two-participant weighting test](code/e68_aggregate/test_e68_aggregate.py) also provides a hand-calculated example of the longitudinal error aggregation. Run the benchmark protocol tests and command-line checks with the additional dependencies below.
 
 ```sh
 python -m pip install pandas PyYAML
@@ -75,7 +75,7 @@ CPU PyTorch enables the optional optimization tests. See the [reproduction guide
 | Source evaluation and patient-level error | [Source protocols](code/source_v3/) and [patient-level analyses](code/historical_source_patient/) |
 | Inference timing | [Latency measurements](code/latency/) |
 | Personal calibration | [Calibration protocol](code/core/) and [matched comparisons across 13 models](code/calibration_statistics_complete/) |
-| Repeated personal updates | [Adaptation methods](code/adaptation/methods_004/) and [paired analysis of held-out results](code/e68_aggregate/) |
+| Repeated personal updates | [Runnable synthetic example](examples/continual_adaptation/README.md), [adaptation methods](code/adaptation/methods_004/) and [paired analysis of held-out results](code/e68_aggregate/) |
 
 [VitalDB](https://vitaldb.net/) and the [MIMIC-III Waveform Database](https://physionet.org/content/mimic3wdb/1.0/) are distributed by their respective providers. Access to the other external cohorts follows the original providers' terms. Access to longitudinal ring recordings is subject to participant consent and can be discussed with the paper's corresponding authors. Model training and inference require separately obtained implementations, data, and checkpoints. The [implementation inventory](prerequisites/implementation_snapshot_files.json) records the external files used in the study.
 
