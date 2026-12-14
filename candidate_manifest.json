@@ -317,8 +317,8 @@
     },
     {
       "path": "code/latency/latency_package_manifest.json",
-      "bytes": 883,
-      "sha256": "589cc2844a0563f6d5d4823937e7930cec3d316496d854a0d20a016abecd4710"
+      "bytes": 1525,
+      "sha256": "32819f6a9c1e224234e8dd94d976566071f937b2316fb1049a0bfc35c89629a1"
     },
     {
       "path": "code/latency/latency_plan.json",
@@ -327,8 +327,8 @@
     },
     {
       "path": "code/latency/README.md",
-      "bytes": 789,
-      "sha256": "2b82a087c7ae922d9b9cabadcc619b947205089b9fc623c8b7f3d4dd3e7ffac7"
+      "bytes": 3433,
+      "sha256": "4b63f9ca4ecc46d0038e8a4a348784112d0de0283967f5eebfb5c9c28f5b4dc7"
     },
     {
       "path": "code/latency/ring_adapter.py",
@@ -342,13 +342,33 @@
     },
     {
       "path": "code/latency/run_unified_latency.py",
-      "bytes": 23261,
-      "sha256": "7c2bb85b0dab425bab72165eeb4c10afeffb419d2ecb52ef593716d3ba476ade"
+      "bytes": 26898,
+      "sha256": "323df9f1ff7f1919db5daf86781c1843b0099f7a709f32ebccf131dded4bff35"
     },
     {
       "path": "code/latency/test_latency.py",
-      "bytes": 11526,
-      "sha256": "7579a566775bc7aeefa638de59142e08e71066ed369364afbab144cb6768d56b"
+      "bytes": 11872,
+      "sha256": "a3962631250acbbf658625f9dc0e3f33274fc8c073c58ff64031eaa53269458d"
+    },
+    {
+      "path": "code/latency/test_latency_checkpoint.py",
+      "bytes": 13887,
+      "sha256": "4c11f826da30acf3be524e3ba1754c2dfd54f4b2b48eaf85b15be4ed691340d7"
+    },
+    {
+      "path": "code/latency/test_latency_forwards.py",
+      "bytes": 5449,
+      "sha256": "88ea61656a0dfbf1dbee75ee62bfa34002a53fdd527d747d384c154080ad2511"
+    },
+    {
+      "path": "code/latency/test_latency_preflight.py",
+      "bytes": 7045,
+      "sha256": "93a00ef9f6aefe5f64adec4440f9029d0cb998679972a36a15bd5584c93649a6"
+    },
+    {
+      "path": "code/latency/test_latency_reporting.py",
+      "bytes": 13121,
+      "sha256": "433ee644980dd377bfdcc1ed54c64ed61a38122dee881c973bc99f8ee0191977"
     },
     {
       "path": "code/model_factory_13/README.md",
@@ -472,8 +492,8 @@
     },
     {
       "path": "docs/code-guide.zh-CN.md",
-      "bytes": 10327,
-      "sha256": "2820440e0cb7e055bfdb848e960d49a62a096991e8fef7aa0168eb38c788e20e"
+      "bytes": 10518,
+      "sha256": "2f87675951abc06190e2d6c52ee2d2355066d46b5b464424a2630d8d07866552"
     },
     {
       "path": "docs/data-access.md",
@@ -487,8 +507,8 @@
     },
     {
       "path": "docs/reproduction.md",
-      "bytes": 8531,
-      "sha256": "c3fdc496831890c4bbc3ebb04bf36b951d250b85eba3816b311af5e9f4cc46e9"
+      "bytes": 8421,
+      "sha256": "6aa7c7d2acd79a11e1818da4512f62845e499e1949653148cf5df7a30b1f856a"
     },
     {
       "path": "examples/continual_adaptation/group_results.txt",
@@ -692,8 +712,8 @@
     },
     {
       "path": "tools/run_clean_checks.py",
-      "bytes": 4179,
-      "sha256": "3e311acba20681a12bd7a0acaf14c9fcbe8e34bb8c62123e82e7fb63bc827a35"
+      "bytes": 4300,
+      "sha256": "63f3449cb0cdcb11d6a6f99b726dc5073a75a8c8e485e77808f04e259bd2b272"
     },
     {
       "path": "tools/verify_candidate.py",

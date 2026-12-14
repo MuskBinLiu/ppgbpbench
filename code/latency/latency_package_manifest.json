@@ -19,13 +19,33 @@
     },
     {
       "path": "run_unified_latency.py",
-      "bytes": 23261,
-      "sha256": "7c2bb85b0dab425bab72165eeb4c10afeffb419d2ecb52ef593716d3ba476ade"
+      "bytes": 26898,
+      "sha256": "323df9f1ff7f1919db5daf86781c1843b0099f7a709f32ebccf131dded4bff35"
     },
     {
       "path": "test_latency.py",
-      "bytes": 11526,
-      "sha256": "7579a566775bc7aeefa638de59142e08e71066ed369364afbab144cb6768d56b"
+      "bytes": 11872,
+      "sha256": "a3962631250acbbf658625f9dc0e3f33274fc8c073c58ff64031eaa53269458d"
+    },
+    {
+      "path": "test_latency_checkpoint.py",
+      "bytes": 13887,
+      "sha256": "4c11f826da30acf3be524e3ba1754c2dfd54f4b2b48eaf85b15be4ed691340d7"
+    },
+    {
+      "path": "test_latency_forwards.py",
+      "bytes": 5449,
+      "sha256": "88ea61656a0dfbf1dbee75ee62bfa34002a53fdd527d747d384c154080ad2511"
+    },
+    {
+      "path": "test_latency_preflight.py",
+      "bytes": 7045,
+      "sha256": "93a00ef9f6aefe5f64adec4440f9029d0cb998679972a36a15bd5584c93649a6"
+    },
+    {
+      "path": "test_latency_reporting.py",
+      "bytes": 13121,
+      "sha256": "433ee644980dd377bfdcc1ed54c64ed61a38122dee881c973bc99f8ee0191977"
     }
   ]
 }

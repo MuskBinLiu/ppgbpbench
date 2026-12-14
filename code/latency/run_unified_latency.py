@@ -184,6 +184,117 @@ def build_latency_model(record, ring_deps):
     return model, model_config
 
 
+def load_verified_model(torch, record, ring_deps):
+    """Bind checkpoint bytes, architecture and weights on CPU before device transfer."""
+    checkpoint_path = Path(record['checkpoint'])
+    if sha256(checkpoint_path) != record['expected_checkpoint_sha256']:
+        raise ValueError('Checkpoint SHA does not match prepared historical best')
+    checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+    if checkpoint.get('epoch') != record['expected_epoch']:
+        raise ValueError('Checkpoint epoch differs from evidence')
+    model, model_config = build_latency_model(record, ring_deps)
+    if checkpoint.get('config', {}).get('model') != model_config:
+        raise ValueError('Embedded model config differs from prepared original config')
+    state = checkpoint.get('model_state_dict')
+    if state is None:
+        raise ValueError('Expected explicit model_state_dict; no fallback or partial loading')
+    state, stripped = normalize_state_keys(state, record['uniform_module_prefix_strip_allowed'])
+    incompatible = model.load_state_dict(state, strict=True)
+    if incompatible.missing_keys or incompatible.unexpected_keys:
+        raise ValueError('Strict state loading returned incompatible keys')
+    parameter_count = sum(p.numel() for p in model.parameters())
+    if record.get('expected_parameter_count') is not None and parameter_count != record['expected_parameter_count']:
+        raise ValueError('Parameter count differs from corrected architecture receipt')
+    load_info = {'strict': True, 'uniform_module_prefix_stripped': stripped,
+                 'checkpoint_sha256': record['expected_checkpoint_sha256']}
+    return model, parameter_count, load_info
+
+
+def check_checkpoint_unchanged(path, before_stat, expected_digest):
+    after_stat = path.stat()
+    if ((before_stat.st_size, before_stat.st_mtime_ns) != (after_stat.st_size, after_stat.st_mtime_ns)
+            or sha256(path) != expected_digest):
+        raise ValueError('Checkpoint file changed during measurement')
+
+
+def check_model_parameters(torch, model):
+    if any(p.dtype != torch.float32 for p in model.parameters() if p.is_floating_point()):
+        raise ValueError('Model floating parameters are not float32')
+    if not all(bool(torch.isfinite(p).all().item()) for p in model.parameters() if p.is_floating_point() or p.is_complex()):
+        raise ValueError('Nonfinite model parameter')
+
+
+def check_state_after_forwards(model, before_state):
+    """Reject changed parameters or registered buffers and record index metadata."""
+    after_state = state_digest(model.state_dict())
+    after_indices = non_state_index_digest(model)
+    if before_state != after_state:
+        raise ValueError('Evaluation changed model parameters or registered buffers')
+    return after_state, after_indices
+
+
+def make_cpu_input(torch, seed):
+    """Create the same float32 input bytes for each model without using the global RNG."""
+    generator = torch.Generator(device='cpu').manual_seed(seed)
+    tensor = torch.randn((1, 1, 1000), device='cpu', dtype=torch.float32, generator=generator)
+    return tensor, hashlib.sha256(tensor.numpy().tobytes()).hexdigest()
+
+
+def run_forward_passes(torch, model, prepared_input, *, include_cuda_events):
+    """Run the three measurement phases on the already prepared model and input."""
+    first_output = last_output = None
+    primary_ms, gpu_ms = [], []
+    with torch.no_grad():
+        # All input/model transfer and validity checks precede primary timing.
+        for _ in range(50):
+            output = model(prepared_input)
+            if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
+                raise ValueError('Invalid warmup output shape or values')
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats(0)
+        for repetition in range(200):
+            torch.cuda.synchronize()
+            start = time.perf_counter_ns()
+            output = model(prepared_input)
+            torch.cuda.synchronize()
+            elapsed = (time.perf_counter_ns() - start) / 1e6
+            primary_ms.append(elapsed)
+            # Host transfer/finite checks are outside the synchronized timer.
+            if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
+                raise ValueError('Invalid timed output shape or values')
+            if repetition == 0:
+                first_output = output.detach().cpu().numpy().copy()
+            last_output = output.detach().cpu().numpy().copy()
+        primary_memory = {'peak_allocated_bytes': torch.cuda.max_memory_allocated(0), 'peak_reserved_bytes': torch.cuda.max_memory_reserved(0)}
+        # Optional event measurements run separately after primary wall timing.
+        if include_cuda_events:
+            event_pairs = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(200)]
+            for first, last in event_pairs:
+                torch.cuda.synchronize()
+                first.record()
+                output = model(prepared_input)
+                last.record()
+                torch.cuda.synchronize()
+                gpu_ms.append(float(first.elapsed_time(last)))
+                if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
+                    raise ValueError('Invalid supplemental-event output')
+    return primary_ms, gpu_ms, primary_memory, first_output, last_output
+
+
+def summarize_forward_passes(primary_ms, gpu_ms, primary_memory, first_output, last_output):
+    """Summarize one completed run, keeping the two timing methods separate."""
+    import numpy as np
+    return {
+        'warmup_calls': 50, 'primary_timed_calls': 200,
+        'primary_wall_ms_raw_in_order': primary_ms, 'primary_wall_summary': summarize(primary_ms),
+        'supplemental_cuda_event_ms_raw_in_order': gpu_ms,
+        'supplemental_cuda_event_summary': summarize(gpu_ms) if gpu_ms else None,
+        'supplemental_event_pass_excluded_from_primary_timing': True,
+        'timed_peak_memory': primary_memory, 'all_outputs_finite_shape_1x2': True,
+        'first_last_timed_output_max_abs_delta': float(np.max(np.abs(first_output - last_output))),
+    }
+
+
 def child(args, plan):
     record = selected_models(plan, args.child_model)[0]
     output_file = Path(args.output_dir) / (record['model_key'] + '_latency.json')
@@ -213,93 +324,25 @@ def child(args, plan):
         sys.path.insert(0, str(stage / 'code_snapshot/src'))
         checkpoint_path = Path(record['checkpoint'])
         before_stat = checkpoint_path.stat()
-        if sha256(checkpoint_path) != record['expected_checkpoint_sha256']:
-            raise ValueError('Checkpoint SHA does not match prepared historical best')
-        checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
-        if checkpoint.get('epoch') != record['expected_epoch']:
-            raise ValueError('Checkpoint epoch differs from evidence')
-        model, model_config = build_latency_model(record, args.ring_deps)
-        if checkpoint.get('config', {}).get('model') != model_config:
-            raise ValueError('Embedded model config differs from prepared original config')
-        state = checkpoint.get('model_state_dict')
-        if state is None:
-            raise ValueError('Expected explicit model_state_dict; no fallback or partial loading')
-        state, stripped = normalize_state_keys(state, record['uniform_module_prefix_strip_allowed'])
-        incompatible = model.load_state_dict(state, strict=True)
-        if incompatible.missing_keys or incompatible.unexpected_keys:
-            raise ValueError('Strict state loading returned incompatible keys')
-        parameter_count = sum(p.numel() for p in model.parameters())
-        if record.get('expected_parameter_count') is not None and parameter_count != record['expected_parameter_count']:
-            raise ValueError('Parameter count differs from corrected architecture receipt')
+        model, parameter_count, load_info = load_verified_model(torch, record, args.ring_deps)
         result['parameter_count'] = parameter_count
         result['numpy_version_runtime'] = np.__version__
-        result['checkpoint_state_load'] = {'strict': True, 'uniform_module_prefix_stripped': stripped,
-                                           'checkpoint_sha256': record['expected_checkpoint_sha256']}
-        del checkpoint, state
+        result['checkpoint_state_load'] = load_info
         gc.collect()
         model = model.float().to('cuda:0').eval()
-        if any(p.dtype != torch.float32 for p in model.parameters() if p.is_floating_point()):
-            raise ValueError('Model floating parameters are not float32')
-        if not all(bool(torch.isfinite(p).all().item()) for p in model.parameters() if p.is_floating_point() or p.is_complex()):
-            raise ValueError('Nonfinite model parameter')
-        generator = torch.Generator(device='cpu').manual_seed(plan['protocol']['input_seed'])
-        cpu_input = torch.randn((1, 1, 1000), dtype=torch.float32, generator=generator)
-        result['input_sha256'] = hashlib.sha256(cpu_input.numpy().tobytes()).hexdigest()
+        check_model_parameters(torch, model)
+        cpu_input, result['input_sha256'] = make_cpu_input(torch, plan['protocol']['input_seed'])
         prepared_input = cpu_input.to('cuda:0')
         torch.cuda.synchronize()
         result['environment_before'] = environment(torch)
         before_state = state_digest(model.state_dict())
         before_indices = non_state_index_digest(model)
-        first_output = last_output = None
-        primary_ms, gpu_ms = [], []
-        with torch.no_grad():
-            # All input/model transfer and validity checks precede primary timing.
-            for _ in range(50):
-                output = model(prepared_input)
-                if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
-                    raise ValueError('Invalid warmup output shape or values')
-            torch.cuda.synchronize()
-            torch.cuda.reset_peak_memory_stats(0)
-            for repetition in range(200):
-                torch.cuda.synchronize()
-                start = time.perf_counter_ns()
-                output = model(prepared_input)
-                torch.cuda.synchronize()
-                elapsed = (time.perf_counter_ns() - start) / 1e6
-                primary_ms.append(elapsed)
-                # Host transfer/finite checks are outside the synchronized timer.
-                if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
-                    raise ValueError('Invalid timed output shape or values')
-                if repetition == 0:
-                    first_output = output.detach().cpu().numpy().copy()
-                last_output = output.detach().cpu().numpy().copy()
-            primary_memory = {'peak_allocated_bytes': torch.cuda.max_memory_allocated(0), 'peak_reserved_bytes': torch.cuda.max_memory_reserved(0)}
-            # Optional event measurements run separately after primary wall timing.
-            if not args.no_cuda_event_supplement:
-                event_pairs = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(200)]
-                for first, last in event_pairs:
-                    torch.cuda.synchronize()
-                    first.record()
-                    output = model(prepared_input)
-                    last.record()
-                    torch.cuda.synchronize()
-                    gpu_ms.append(float(first.elapsed_time(last)))
-                    if tuple(output.shape) != (1, 2) or not bool(torch.isfinite(output).all().item()):
-                        raise ValueError('Invalid supplemental-event output')
-        after_state = state_digest(model.state_dict())
-        after_indices = non_state_index_digest(model)
-        if before_state != after_state:
-            raise ValueError('Evaluation changed model parameters or registered buffers')
-        after_stat = checkpoint_path.stat()
-        if (before_stat.st_size, before_stat.st_mtime_ns) != (after_stat.st_size, after_stat.st_mtime_ns) or sha256(checkpoint_path) != record['expected_checkpoint_sha256']:
-            raise ValueError('Checkpoint file changed during measurement')
-        result.update({'status': 'complete', 'warmup_calls': 50, 'primary_timed_calls': 200,
-                       'primary_wall_ms_raw_in_order': primary_ms, 'primary_wall_summary': summarize(primary_ms),
-                       'supplemental_cuda_event_ms_raw_in_order': gpu_ms,
-                       'supplemental_cuda_event_summary': summarize(gpu_ms) if gpu_ms else None,
-                       'supplemental_event_pass_excluded_from_primary_timing': True,
-                       'timed_peak_memory': primary_memory, 'all_outputs_finite_shape_1x2': True,
-                       'first_last_timed_output_max_abs_delta': float(np.max(np.abs(first_output - last_output))),
+        primary_ms, gpu_ms, primary_memory, first_output, last_output = run_forward_passes(
+            torch, model, prepared_input, include_cuda_events=not args.no_cuda_event_supplement)
+        after_state, after_indices = check_state_after_forwards(model, before_state)
+        check_checkpoint_unchanged(checkpoint_path, before_stat, record['expected_checkpoint_sha256'])
+        result.update({'status': 'complete',
+                       **summarize_forward_passes(primary_ms, gpu_ms, primary_memory, first_output, last_output),
                        'registered_model_state_sha256_before': before_state, 'registered_model_state_sha256_after': after_state,
                        'non_state_index_digest_before': before_indices, 'non_state_index_digest_after': after_indices,
                        'model_state_unchanged': True, 'checkpoint_file_unchanged': True,
@@ -314,6 +357,49 @@ def child(args, plan):
     write_new(output_file, result)
     print(json.dumps({'model': record['model_key'], 'status': result['status']}, allow_nan=False), flush=True)
     return 0 if result['status'] == 'complete' else 1
+
+
+REPORT_STATISTICS = ('mean_ms', 'sample_SD_ms_ddof1', 'median_ms', 'p10_ms_linear',
+                     'p90_ms_linear', 'p95_ms_linear', 'n')
+
+
+def read_child_result(path, model_key, returncode):
+    """Keep a failed child in the comparison, even if it left an unusable file."""
+    failure = {'model_key': model_key, 'status': 'failed', 'exit_code': returncode}
+    try:
+        row = read_json(path)
+    except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+        return dict(failure, error='Child exited without a readable result record')
+    if not isinstance(row, dict) or row.get('model_key') != model_key:
+        return dict(failure, error='Child result does not identify the requested model')
+    if row.get('status') == 'failed':
+        return row
+    if returncode != 0 or row.get('status') != 'complete':
+        return dict(failure, error='Child exit code and result do not confirm completion')
+    # Validate the inputs to the cross-model checks and CSV before counting
+    # this record as complete. A damaged child must not prevent its peers
+    # from appearing in the report.
+    required_blocks = {
+        'binding': ('expected_checkpoint_sha256',),
+        'primary_wall_summary': REPORT_STATISTICS,
+        'environment_before': ('torch_version_runtime', 'CUDA_VISIBLE_DEVICES', 'torch_threads',
+                               'torch_interop_threads', 'cudnn_benchmark', 'cudnn_deterministic',
+                               'cuda_matmul_allow_tf32', 'cudnn_allow_tf32', 'autocast_enabled'),
+    }
+    for block, fields in required_blocks.items():
+        data = row.get(block)
+        if not isinstance(data, dict) or any(field not in data for field in fields):
+            return dict(failure, error='Incomplete child result field: ' + block)
+    env = row['environment_before']
+    context = (row.get('input_sha256'), row.get('numpy_version_runtime'),
+               env['torch_version_runtime'], env['CUDA_VISIBLE_DEVICES'])
+    if not all(isinstance(value, str) and value for value in context):
+        return dict(failure, error='Incomplete child comparison context')
+    if not isinstance(row.get('primary_wall_ms_raw_in_order'), list):
+        return dict(failure, error='Missing primary timing series')
+    if 'display_name' not in row or 'parameter_count' not in row:
+        return dict(failure, error='Missing model description or parameter count')
+    return row
 
 
 def main():
@@ -355,7 +441,7 @@ def main():
         environment_variables.update({'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'PYTHONHASHSEED': '42', 'PYTHONDONTWRITEBYTECODE': '1'})
         process = subprocess.run(command, env=environment_variables)
         path = output / (record['model_key'] + '_latency.json')
-        rows.append(read_json(path) if path.exists() else {'model_key': record['model_key'], 'status': 'failed', 'exit_code': process.returncode, 'error': 'Child exited without a complete result record'})
+        rows.append(read_child_result(path, record['model_key'], process.returncode))
     successful = [r for r in rows if r['status'] == 'complete']
     comparability = {
         'identical_input_bytes_for_completed_models': len({r['input_sha256'] for r in successful}) == 1,
@@ -375,12 +461,13 @@ def main():
     write_new(output / 'latency_summary.json', {'status': 'complete' if complete else 'partial_failure_or_context_difference', 'selected_models': len(selected), 'completed_models': len(successful), 'comparability_checks': comparability, 'models': rows, 'old_latency_values_imported': False, 'interpretation': plan['interpretation']})
     import csv
     with (output / 'latency_summary.csv').open('x', encoding='utf-8', newline='') as stream:
-        fields = ['model_key', 'display_name', 'status', 'parameter_count', 'mean_ms', 'sample_SD_ms_ddof1', 'median_ms', 'p10_ms_linear', 'p90_ms_linear', 'p95_ms_linear', 'n', 'checkpoint_sha256']
+        fields = ['model_key', 'display_name', 'status', 'parameter_count', *REPORT_STATISTICS, 'checkpoint_sha256']
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for row in rows:
             values = {k: row.get(k, '') for k in ['model_key', 'display_name', 'status', 'parameter_count']}
-            values.update(row.get('primary_wall_summary', {}))
+            if row['status'] == 'complete':
+                values.update(row['primary_wall_summary'])
             values = {k: v for k, v in values.items() if k in fields}
             values['checkpoint_sha256'] = row.get('binding', {}).get('expected_checkpoint_sha256', '')
             writer.writerow(values)

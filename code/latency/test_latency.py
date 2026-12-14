@@ -106,12 +106,16 @@ class ProtocolTests(unittest.TestCase):
                 "def build_ringbp(params):\n    return ('toy_ring', params.pop('width'))\n",
                 encoding='utf-8',
             )
-            with patch.object(tool, 'HERE', package), patch.dict(sys.modules, {
+            ring_deps = str(package / 'optional-ring-deps')
+            with patch.object(tool, 'HERE', package), patch.object(sys, 'path', sys.path.copy()), patch.dict(sys.modules, {
                 'yaml': SimpleNamespace(safe_load=json.loads), 'training.factories': None,
             }):
-                model, config = tool.build_latency_model(ring, ring_deps=None)
-            self.assertEqual(model, ('toy_ring', 3))
-            self.assertEqual(config, expected)
+                for dependency_dir in (None, ring_deps):
+                    with self.subTest(extra_dependencies=dependency_dir is not None):
+                        model, config = tool.build_latency_model(ring, ring_deps=dependency_dir)
+                        self.assertEqual(model, ('toy_ring', 3))
+                        self.assertEqual(config, expected)
+                self.assertEqual(sys.path[0], ring_deps)
 
     def test_shared_factory_names_in_pinned_external_source(self):
         source_path = HERE / 'external_implementation/src/training/factories.py'

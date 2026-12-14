@@ -9,7 +9,7 @@
 | RQ1，表 A13–A14：如何重新划分 VitalDB，让同一个患者的多次手术都留在同一集合？ | `source_v3` | [identity.py](../code/source_v3/identity.py) 负责按患者划分。[run_seed_job.py](../code/source_v3/run_seed_job.py) 对四个模型各用三个优化种子独立训练，在同一批测试患者上评估。 |
 | RQ1，表 A13–A14：如何把这 12 次复核的预测变成患者等权的误差和区间？ | `source_statistics_v3` | [analyze_source12_v3.py](../code/source_statistics_v3/analyze_source12_v3.py) 读取已完成的预测，按患者汇总，再与训练集均值预测比较。 |
 | RQ1–RQ2，表 A12、A27–A28：原来 25 个模型按手术病例划分，改为按患者汇总会怎样？ | `historical_source_patient` | [prepare_identity_subset.py](../code/historical_source_patient/prepare_identity_subset.py) 区分全部测试患者和未出现在训练或验证集的患者。这项分析沿用原预测按手术病例保存的汇总统计。 |
-| §4.5，表 4、A7：不同模型推理一次要多久？ | `latency` | [run_unified_latency.py](../code/latency/run_unified_latency.py) 展示同一输入下的预热、GPU 同步以及计时范围。 |
+| §4.5，表 4、A7：不同模型推理一次要多久？ | `latency` | 从 `run_forward_passes` 看同一输入的 50 次预热和 200 次计时。用 CPU 可检查同步和计时的调用顺序，复测论文中的毫秒数还需要原模型、权重和可比的 GPU 环境。[计时代码](../code/latency/run_unified_latency.py) · [测试命令与复现条件](../code/latency/README.md) |
 | RQ3–RQ4：哪些日期用于拟合，哪些窗口用于评估？ | `core` | [canonical_manifest.py](../code/core/canonical_manifest.py) 生成窗口分配清单。在同目录分别读 `run_calibration_ft.py`（按预算独立拟合）和 `run_ft_prepost.py`（沿日期连续更新）。 |
 | RQ3，§4.3：13 个校准模型各自调用什么实现？ | `model_factory_13` | [revision_model_factory_v2.py](../code/model_factory_13/revision_model_factory_v2.py) 将配置中的模型名映射到外部实现的构造函数。 |
 | RQ3，表 A9、A22：如何由原始 ResNet 校准预测得到配对统计？ | `calibration_statistics` | [analyze_calibration_full.py](../code/calibration_statistics/analyze_calibration_full.py) 核对已完成的运行，计算剩余日期和固定测试集的结果。 |
