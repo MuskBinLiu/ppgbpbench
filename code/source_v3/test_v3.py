@@ -83,6 +83,79 @@ class IdentityTests(unittest.TestCase):
         self.assertTrue(all(value == 0 for value in manifest['true_patient_intersections'].values()))
         self.assertTrue(manifest['identity_only']);self.assertFalse(manifest['labels_opened'])
 
+    def test_identity_manifest_from_generated_cases_to_verified_partitions(self):
+        # Match the study-sized count checks with invented IDs. Window counts
+        # are integers in the audit; no waveforms or BP labels are generated.
+        patient_ids = np.arange(800_000_000, 800_003_203)
+        base_windows, extra_windows = divmod(4_026_219, 3_318)
+        case_counts = {split: {} for split in i.PARTITIONS}
+        expected_cases = {}
+        for index in range(3_318):
+            case = str(900_000_000 + index)
+            # The last 115 visits belong to returning patients and are placed
+            # in a different legacy split from each patient's first visit.
+            patient = str(patient_ids[index % len(patient_ids)])
+            legacy_split = i.PARTITIONS[index % 3]
+            windows = base_windows + int(index < extra_windows)
+            case_counts[legacy_split][case] = windows
+            expected_cases[case] = (patient, legacy_split, windows)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clinical, audit, output = root / 'clinical.csv', root / 'audit.json', root / 'identity'
+            clinical_rows = [{'caseid': case, 'subjectid': fields[0]}
+                             for case, fields in reversed(expected_cases.items())]
+            # An unobserved patient in the clinical table must not enter the split.
+            clinical_rows.append({'caseid': '990000000', 'subjectid': '880000000'})
+            csv_write(clinical, ['caseid', 'subjectid'], clinical_rows)
+            dump(audit, {
+                'prepared_subject_id_matches_caseid_for_every_window': True,
+                'clinical_csv_sha256': i.sha(clinical),
+                'clinical_csv_url': 'synthetic fixture',
+                'splits': {split: {'case_to_window_count': counts,
+                                   'observed_case_identifiers': len(counts),
+                                   'observed_windows': sum(counts.values())}
+                           for split, counts in case_counts.items()},
+            })
+
+            i.materialize(clinical, audit, output, expected_clinical_sha=i.sha(clinical))
+            manifest, cases = m.verified_cases(output, i.sha(output / 'identity_manifest.json'))
+            patient_rows = list(m.csv_rows(output / 'patients.csv'))
+            # Replay the documented split independently of partition_patients:
+            # seed 42 shuffles the unique sorted patients exactly once.
+            shuffled = np.random.RandomState(42).permutation(patient_ids)
+            groups = np.split(shuffled, [2_242, 2_242 + 320])
+            expected_split = {str(patient): split for split, ids in zip(i.PARTITIONS, groups)
+                              for patient in ids}
+            self.assertEqual(len(patient_rows), len(expected_split))
+            self.assertEqual({r['patient_id']: r['partition'] for r in patient_rows}, expected_split)
+            self.assertEqual(set(cases), set(expected_cases))
+            for case, (patient, legacy_split, windows) in expected_cases.items():
+                row = cases[case]
+                self.assertEqual((row['patient_id'], row['legacy_split'], int(row['windows']),
+                                  row['partition']), (patient, legacy_split, windows, expected_split[patient]))
+            self.assertEqual(manifest['patient_counts'], {'train': 2242, 'val': 320, 'test': 641})
+            self.assertEqual(manifest['true_patient_intersections'],
+                             {'train__val': 0, 'train__test': 0, 'val__test': 0})
+            self.assertTrue(manifest['identity_only'])
+            self.assertFalse(manifest['labels_opened'])
+            self.assertFalse(manifest['waveforms_opened'])
+
+    def test_identity_manifest_rejects_audit_bound_to_different_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clinical, audit, output = root / 'clinical.csv', root / 'audit.json', root / 'identity'
+            csv_write(clinical, ['caseid', 'subjectid'], [{'caseid': '90001', 'subjectid': '80001'}])
+            dump(audit, {'clinical_csv_sha256': i.sha(clinical)})
+            # Default study settings must reject a synthetic map, even if the
+            # audit that accompanies it has the right digest for those bytes.
+            with self.assertRaisesRegex(ValueError, 'Official clinical CSV differs'):
+                i.materialize(clinical, audit, output)
+            csv_write(clinical, ['caseid', 'subjectid'], [{'caseid': '90001', 'subjectid': '80002'}])
+            with self.assertRaisesRegex(ValueError, 'audit refers to another clinical map'):
+                i.materialize(clinical, audit, output, expected_clinical_sha=i.sha(clinical))
+            self.assertFalse(output.exists())
+
     def test_permutation_independent_of_input_order_case_multiplicity_and_labels(self):
         patients = [str(n) for n in range(1, 101)]
         self.assertEqual(i.partition_patients(patients), i.partition_patients(list(reversed(patients)) + patients * 3))
@@ -150,7 +223,13 @@ class WindowTests(unittest.TestCase):
             f = Fixture(Path(tmp));path = f.identity / 'cases.csv';rows = list(m.csv_rows(path));same = [r for r in rows if r['patient_id'] == '1'];self.assertEqual(len(same), 3)
             same[0]['partition'] = next(s for s in i.PARTITIONS if s != same[1]['partition'])
             csv_write(path, ['caseid', 'patient_id', 'partition', 'legacy_split', 'windows'], rows)
+            # Changing a case row first fails the file-integrity check. Even
+            # if the file and manifest hashes are updated, the split must fail.
+            with self.assertRaisesRegex(ValueError, 'assignment artifact changed'):
+                m.verified_cases(f.identity, f.identity_sha)
             manifest = i.read(f.identity / 'identity_manifest.json');manifest['artifacts']['cases.csv']['sha256'] = i.sha(path);dump(f.identity / 'identity_manifest.json', manifest)
+            with self.assertRaisesRegex(ValueError, 'identity manifest changed'):
+                m.verified_cases(f.identity, f.identity_sha)
             with self.assertRaisesRegex(ValueError, 'Patient split leakage'):m.verified_cases(f.identity, i.sha(f.identity / 'identity_manifest.json'))
 
     def test_concat_subset_overlay_preserves_exact_reader_values_and_true_patient_metadata(self):

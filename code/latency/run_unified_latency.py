@@ -164,6 +164,26 @@ def non_state_index_digest(model):
     return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
 
 
+def build_latency_model(record, ring_deps):
+    """Construct the model and return the config to compare with the checkpoint."""
+    if record['builder'] == 'isolated_ring_adapter':
+        # The child has already imported the common torch before adding optional Ring dependencies.
+        if ring_deps:
+            sys.path.insert(0, ring_deps)
+        import yaml
+        config = yaml.safe_load((HERE / record['config_file']).read_text(encoding='utf-8'))
+        model_config = config['model']
+        spec = importlib.util.spec_from_file_location('_latency_original_ring_adapter', HERE / 'ring_adapter.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        model = module.build_ringbp(dict(model_config.get('params', {})))
+    else:
+        model_config = record['model_config']
+        from training.factories import build_model_registry
+        model = build_model_registry().build(model_config['name'], dict(model_config.get('params', {})))
+    return model, model_config
+
+
 def child(args, plan):
     record = selected_models(plan, args.child_model)[0]
     output_file = Path(args.output_dir) / (record['model_key'] + '_latency.json')
@@ -198,21 +218,7 @@ def child(args, plan):
         checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
         if checkpoint.get('epoch') != record['expected_epoch']:
             raise ValueError('Checkpoint epoch differs from evidence')
-        if record['builder'] == 'isolated_ring_adapter':
-            # Load torch first from the common environment, then optional vision dependency.
-            if args.ring_deps:
-                sys.path.insert(0, args.ring_deps)
-            import yaml
-            config = yaml.safe_load((HERE / record['config_file']).read_text(encoding='utf-8'))
-            model_config = config['model']
-            spec = importlib.util.spec_from_file_location('_latency_original_ring_adapter', HERE / 'ring_adapter.py')
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            model = module.build_ringbp(dict(model_config.get('params', {})))
-        else:
-            model_config = record['model_config']
-            from training.factories import build_model_registry
-            model = build_model_registry().build(model_config['name'], dict(model_config.get('params', {})))
+        model, model_config = build_latency_model(record, args.ring_deps)
         if checkpoint.get('config', {}).get('model') != model_config:
             raise ValueError('Embedded model config differs from prepared original config')
         state = checkpoint.get('model_state_dict')

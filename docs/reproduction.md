@@ -41,3 +41,19 @@ The first command checks the file inventory, hashes, and Python syntax. Keep vir
 To exercise the protocol tests and command-line checks on a temporary checkout, run `python tools/run_clean_checks.py` in an environment with NumPy, SciPy, pandas and PyYAML. Installing CPU PyTorch enables the optional optimization tests. For a small worked example of participant weighting, see the [two-participant test](../code/e68_aggregate/test_e68_aggregate.py).
 
 For an introduction to array shapes, weighting and paired resampling, see the [Chinese code walkthrough](code-guide.zh-CN.md). To replay an archived run byte-for-byte, use the file versions recorded in its manifest. [Public code before the explanatory annotations](https://github.com/MuskBinLiu/ppgbpbench/tree/8f8b61dec5af4ec595d41276e36a63af14b48b23/code)
+
+### What the two skipped tests check
+
+With CPU PyTorch installed, a public checkout skips two checks that need original study inputs. All four public examples above run independently of these checks.
+
+| Study result | What the public tests exercise | What requires the original input |
+| --- | --- | --- |
+| Four-model, three-seed VitalDB retraining, Tables A13–A14 | Generated case IDs include repeat operations for the same fictional patient. The tests build and reread the split files, check every case against its expected patient and partition, and reject a changed mapping or a patient crossing partitions. | Given the original identity files, the optional test checks that 3,318 cases cover 3,203 patients, that the train/validation/test patient counts are 2,242/320/641, and that no patient spans two partitions. Verifying the actual patient membership requires the original files. Recomputing the published errors also requires the corresponding predictions and references. [Identity tests](../code/source_v3/test_v3.py) |
+| Synchronized inference timing, Table 4 and Appendix Table A7 | A stand-in registry receives all 24 shared model configurations, including the iTransformer alias. A separate fixture exercises the Ring-BP construction path. Other tests check that modified snapshot files are rejected and that timing statistics are calculated correctly on supplied durations. | The optional check compares the external registry source file with its published hash and checks the 24 registration names. Measuring the original models also requires the matching implementations, checkpoints and GPU timing setup. The synthetic tests produce no latency measurements. [Timing tests](../code/latency/test_latency.py) |
+
+With NumPy installed, run these two modules from the repository root.
+
+```sh
+python -m unittest discover -s code/source_v3 -p test_v3.py -v
+python -m unittest discover -s code/latency -p test_latency.py -v
+```

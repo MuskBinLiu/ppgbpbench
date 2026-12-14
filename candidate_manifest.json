@@ -317,8 +317,8 @@
     },
     {
       "path": "code/latency/latency_package_manifest.json",
-      "bytes": 882,
-      "sha256": "ad45b0993f04851479c2082290fa1100f5f88b2a61c84946fc6b88b2e71f393d"
+      "bytes": 883,
+      "sha256": "589cc2844a0563f6d5d4823937e7930cec3d316496d854a0d20a016abecd4710"
     },
     {
       "path": "code/latency/latency_plan.json",
@@ -342,13 +342,13 @@
     },
     {
       "path": "code/latency/run_unified_latency.py",
-      "bytes": 23085,
-      "sha256": "de0ae666b767cd8af86a9b2db304ca2870bd5a0771ab993d67b945a5125626f1"
+      "bytes": 23261,
+      "sha256": "7c2bb85b0dab425bab72165eeb4c10afeffb419d2ecb52ef593716d3ba476ade"
     },
     {
       "path": "code/latency/test_latency.py",
-      "bytes": 6042,
-      "sha256": "5e4ceb39bbebbd802aca22993cf9a8503f5f8c918062fedfd2716549904c7b4f"
+      "bytes": 11526,
+      "sha256": "7579a566775bc7aeefa638de59142e08e71066ed369364afbab144cb6768d56b"
     },
     {
       "path": "code/model_factory_13/README.md",
@@ -467,8 +467,8 @@
     },
     {
       "path": "code/source_v3/test_v3.py",
-      "bytes": 13930,
-      "sha256": "5e2ade38a4cc758c9a3817c4ee689c286155fc225a549782bdcf5be9d6b303fc"
+      "bytes": 19173,
+      "sha256": "0f11c4654a9fdef05f3557fb8bee86175d4b00f5ab41b83fd7d11e2e96bbb8d1"
     },
     {
       "path": "docs/code-guide.zh-CN.md",
@@ -487,8 +487,8 @@
     },
     {
       "path": "docs/reproduction.md",
-      "bytes": 6589,
-      "sha256": "3515c38323eca4d75220edc8f5e0123f860d9725d887895b9b5401028edf634a"
+      "bytes": 8531,
+      "sha256": "c3fdc496831890c4bbc3ebb04bf36b951d250b85eba3816b311af5e9f4cc46e9"
     },
     {
       "path": "examples/continual_adaptation/group_results.txt",
